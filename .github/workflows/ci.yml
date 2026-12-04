@@ -1,0 +1,81 @@
+name: CI
+
+# Cada carpeta es un workspace de Cargo independiente: se compila por separado.
+# Los workflows que hay dentro de cada app (<app>/.github) no se ejecutan en este repositorio.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: Ejecutar también las pruebas (lento)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+
+jobs:
+  check:
+    name: check ${{ matrix.project }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - photonova
+          - lightnova
+          - vectornova
+          - designnova
+          - filmnova
+          - effectnova
+          - fignova
+          - soundnova
+          - cadnova
+          - pdfnova
+          - nova-libs
+          - indd-utils
+          - winprint.rs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.project }}
+      # winprint.rs no versiona Cargo.lock
+      - run: cargo check --workspace --all-targets ${{ matrix.project != 'winprint.rs' && '--locked' || '' }}
+        working-directory: ${{ matrix.project }}
+
+  # Solo a mano: hay fallos conocidos en Windows (rutas, privilegios, GPU, fuentes).
+  test:
+    name: test ${{ matrix.project }}
+    if: github.event_name == 'workflow_dispatch' && inputs.tests
+    needs: check
+    runs-on: windows-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [photonova, lightnova, vectornova, designnova, filmnova, effectnova, fignova, soundnova, cadnova, pdfnova]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.project }}
+      - run: cargo test --workspace --no-fail-fast --locked
+        working-directory: ${{ matrix.project }}

@@ -101,6 +101,9 @@ Copy-Item (Join-Path $Root 'assets\app-icon\LICENSE-document.txt') $Stage
 # the MSI and the portable zip take the whole folder, so new models ship without naming them here.
 $Models = Join-Path $Stage 'models'
 New-Item -ItemType Directory -Force -Path $Models | Out-Null
+# PDFNOVA_MODELS_DIR: a local copy of the models, for when their host can't be reached. xtask
+# still checks each file's SHA-256 and downloads whatever is missing or doesn't match.
+if ($env:PDFNOVA_MODELS_DIR) { Copy-Item (Join-Path $env:PDFNOVA_MODELS_DIR '*') $Models -Force }
 Push-Location $Root
 try { Invoke-Native 'cargo xtask models' { cargo xtask models $Models } } finally { Pop-Location }
 Remove-Item -Force (Join-Path $Models '*.part') -ErrorAction SilentlyContinue

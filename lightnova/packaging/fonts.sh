@@ -8,17 +8,7 @@ prepare_fonts() {
     *) font_dir="$ROOT/$font_dir" ;;
   esac
 
-  if [ -z "${NOVA_FONTS_DIR:-}" ] && [ ! -e "$font_dir" ]; then
-    # Same revision as release.yml. Never update or reset an existing checkout.
-    local revision=3d9ab3a132ed0eff457e424226a435a901da30d3
-    echo "==> downloading nova-fonts ($revision) to $font_dir"
-    if ! git clone --no-checkout https://github.com/Gorgogito/NovaApps "$font_dir" ||
-       ! git -C "$font_dir" checkout --detach "$revision"; then
-      echo "error: could not prepare nova-fonts; provide a complete checkout with NOVA_FONTS_DIR" >&2
-      return 1
-    fi
-  fi
-
+  # nova-fonts is part of this repository; there is nothing to download.
   if [ ! -f "$font_dir/fonts/manifest.txt" ]; then
     echo "error: missing $font_dir/fonts/manifest.txt; set NOVA_FONTS_DIR to a complete nova-fonts checkout" >&2
     return 1
