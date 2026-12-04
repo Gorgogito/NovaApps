@@ -11,9 +11,10 @@
 //! stereo is untouched.
 //!
 //! Channel order follows the WAVE / SMPTE convention by channel count (what FilmNova's AC-3, PCM,
-//! FLAC and Opus readers deliver): 3 = L R C, 4 = quad L R Ls Rs, 5 = L R C Ls Rs,
-//! 6 = L R C LFE Ls Rs, 7 = L R C LFE Cs Ls Rs, 8 = L R C LFE Lb Rb Ls Rs. FilmNova's AAC-LC
-//! decoder instead delivers AAC's own order (C L R first, LFE last), so AAC gets its own tables.
+//! FLAC, Opus and AAC readers deliver): 3 = L R C, 4 = quad L R Ls Rs, 5 = L R C Ls Rs,
+//! 6 = L R C LFE Ls Rs, 7 = L R C LFE Cs Ls Rs, 8 = L R C LFE Lb Rb Ls Rs. The exception is
+//! eight-channel AAC (channel configuration 7), which FilmNova leaves in AAC's own order (C first,
+//! LFE last) and so gets its own table.
 //! More than 8 channels carry no known layout: only the first two (front L/R) are used.
 
 use std::f32::consts::FRAC_1_SQRT_2;
@@ -30,22 +31,19 @@ const SR: Pair = [0.0, FRAC_1_SQRT_2];
 const CS: Pair = [0.5, 0.5];
 
 /// The per-channel `[left, right]` gains for `count` channels in the given order, normalised.
-/// `aac` selects AAC's native channel order. Empty for zero channels.
+/// `aac` marks an AAC source, whose eight channels come in AAC's own order. Empty for zero channels.
 pub fn stereo_gains(count: usize, aac: bool) -> Vec<Pair> {
     let raw: &[Pair] = match (count, aac) {
         (0, _) => &[],
         (1, _) => &[[1.0, 1.0]],
         (2, _) => &[FL, FR],
-        (3, false) => &[FL, FR, FC],
-        (3, true) => &[FC, FL, FR],
+        (3, _) => &[FL, FR, FC],
+        // AAC's four channels are C L R and a back centre; other codecs' are quad.
         (4, false) => &[FL, FR, SL, SR],
-        (4, true) => &[FC, FL, FR, CS],
-        (5, false) => &[FL, FR, FC, SL, SR],
-        (5, true) => &[FC, FL, FR, SL, SR],
-        (6, false) => &[FL, FR, FC, LFE, SL, SR],
-        (6, true) => &[FC, FL, FR, SL, SR, LFE],
-        (7, false) => &[FL, FR, FC, LFE, CS, SL, SR],
-        (7, true) => &[FC, FL, FR, SL, SR, CS, LFE],
+        (4, true) => &[FL, FR, FC, CS],
+        (5, _) => &[FL, FR, FC, SL, SR],
+        (6, _) => &[FL, FR, FC, LFE, SL, SR],
+        (7, _) => &[FL, FR, FC, LFE, CS, SL, SR],
         (8, false) => &[FL, FR, FC, LFE, SL, SR, SL, SR],
         (8, true) => &[FC, FL, FR, SL, SR, SL, SR, LFE],
         _ => &[FL, FR],
@@ -107,10 +105,13 @@ mod tests {
         assert_eq!(g[3], [0.0, 0.0], "LFE is left out");
         assert!((g[4][0] - k * FRAC_1_SQRT_2).abs() < 1e-6 && g[4][1] == 0.0);
         assert!((g[5][1] - k * FRAC_1_SQRT_2).abs() < 1e-6 && g[5][0] == 0.0);
-        // AAC order: the centre is first, LFE last
-        let a = stereo_gains(6, true);
-        assert_eq!((a[0], a[5]), (g[2], g[3]));
-        assert_eq!((a[1], a[2]), (g[0], g[1]));
+        // 5.1 AAC arrives from FilmNova already in WAVE order
+        assert_eq!(stereo_gains(6, true), g);
+        // eight-channel AAC keeps its own order: the centre is first, LFE last
+        let a = stereo_gains(8, true);
+        let w = stereo_gains(8, false);
+        assert_eq!((a[0], a[7]), (w[2], w[3]));
+        assert_eq!((a[1], a[2]), (w[0], w[1]));
     }
 
     #[test]
