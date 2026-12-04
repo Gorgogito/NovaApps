@@ -62,12 +62,12 @@ use crate::{DocState, EngineError, Result, Session, TextEdit, ViewState, bad, sp
 /// The server files are shared through online unless Preferences name another: the only place
 /// its address is written.
 ///
-/// A build can ship another one, or none: set `FIGNOVA_DEFAULT_SERVER` when compiling to a
-/// server's address (`wss://host/`), or to nothing (`FIGNOVA_DEFAULT_SERVER=`) for a build whose
-/// online sharing stays off until the user enters a server in Preferences.
+/// FigNova ships without one: online sharing stays off until the user enters a server in
+/// Preferences (sharing on the local network needs none). A build can ship its own: set
+/// `FIGNOVA_DEFAULT_SERVER` to the server's address (`wss://host/`) when compiling.
 pub const DEFAULT_SERVER: &str = match option_env!("FIGNOVA_DEFAULT_SERVER") {
     Some(server) => server,
-    None => "wss://collab.craftapps.dev/",
+    None => "",
 };
 
 /// Most selected ids one presence update carries (the rest aren't shown to others).

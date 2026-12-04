@@ -270,9 +270,9 @@ FigNova works offline: it has no account and no telemetry, and it contacts no se
 share or join a file. Live sessions are a **preview**. Before you share anything that matters,
 know what sharing does:
 
-- **Share ▸ Online uploads the file to a server.** By default that is the public server at
-  `collab.craftapps.dev`; you can set another one, or your own, in Preferences (and a build can
-  ship without it: [`docs/releasing.md`](docs/releasing.md#the-default-server)). The file stays on
+- **Share ▸ Online uploads the file to a server.** FigNova comes with none: it stays off until you
+  enter a server (for example your own) in Preferences (a build can
+  ship with one: [`docs/releasing.md`](docs/releasing.md#the-default-server)). The file stays on
   the server after you stop sharing, until you remove it (Share ▸ Advanced ▸ Remove from server…)
   or nobody has opened it for 30 days, when a public server deletes it.
 - **It is not end-to-end encrypted.** The connection to the server is encrypted (TLS), but the
@@ -284,10 +284,7 @@ know what sharing does:
   them and disconnects everyone else.
 - **Share ▸ Local network involves no server**, but it is not encrypted either: your app hosts
   the session and others connect to it directly, so use it on networks you trust.
-- **No guarantees.** The public server is offered as is, without backups or uptime promises, and
-  files on it can be removed. Keep your own saved copy of anything you share.
-
-The default server's terms are in [`docs/online-sharing-terms.md`](docs/online-sharing-terms.md).
+- **Keep your own saved copy** of anything you share.
 
 ## The Nova Apps
 

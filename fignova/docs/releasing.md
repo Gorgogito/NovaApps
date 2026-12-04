@@ -54,19 +54,13 @@ environment refuses them (0 steps) and no release is created. The `version` inpu
 
 ## The default server
 
-Share ▸ Online uses the server in Preferences, which starts as the public one built into the app
-(`fignova_engine::live::DEFAULT_SERVER`). Distributions that would rather not ship that default
-set `FIGNOVA_DEFAULT_SERVER` when building: to their own server's address (`wss://host/`), or to
-nothing for a build with no default, where online sharing stays off until the user enters a
-server (sharing on the local network works either way):
+FigNova ships without a collaboration server: Share ▸ Online stays off until the user enters one in
+Preferences (sharing on the local network works either way). A build can include its own by setting
+`FIGNOVA_DEFAULT_SERVER` (`fignova_engine::live::DEFAULT_SERVER`) to the server's address:
 
 ```sh
-FIGNOVA_DEFAULT_SERVER= cargo build --release -p fignova          # no default server
 FIGNOVA_DEFAULT_SERVER=wss://design.example.org/ cargo build --release -p fignova
 ```
-
-The release workflow leaves it unset. The public server's terms are in
-[`online-sharing-terms.md`](online-sharing-terms.md).
 
 ## What gets built
 
