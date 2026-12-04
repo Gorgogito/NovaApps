@@ -1,8 +1,8 @@
 # Font attribution
 
 Every font in `fonts/`, with its source and licence. The files are byte-identical to the pinned
-upstream sources (checked by `craft-fonts-tests`, which verifies each SHA-256 in
-`fonts/manifest.txt`).
+upstream sources (checked by `nova-fonts-tests`, which verifies each SHA-256 in
+`fonts/manifest.txt`; the Inter files are listed in the opt-in `fonts/latin-manifest.txt`).
 
 | File | Family / style | Author | Source (pinned) | Licence |
 |---|---|---|---|---|
@@ -13,6 +13,10 @@ upstream sources (checked by `craft-fonts-tests`, which verifies each SHA-256 in
 | `fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf` | Noto Sans CJK SC Regular | The Noto Project Authors (Adobe, Google) | [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese) | OFL-1.1 (`fonts/noto-sans-cjk-sc/OFL.txt`) |
 | `fonts/noto-sans-arabic/NotoSansArabic.ttf` | Noto Sans Arabic (variable) | The Noto Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/notosansarabic) | OFL-1.1 (`fonts/noto-sans-arabic/OFL.txt`) |
 | `fonts/noto-sans-thai/NotoSansThai.ttf` | Noto Sans Thai (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosansthai) | OFL-1.1 (`fonts/noto-sans-thai/OFL.txt`) |
+| `fonts/inter/Inter-Regular.ttf` | Inter Regular | The Inter Project Authors (Rasmus Andersson) | [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) | OFL-1.1 (`fonts/inter/OFL.txt`) |
+| `fonts/inter/Inter-Italic.ttf` | Inter Italic | The Inter Project Authors (Rasmus Andersson) | [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) | OFL-1.1 (`fonts/inter/OFL.txt`) |
+| `fonts/inter/Inter-SemiBold.ttf` | Inter SemiBold | The Inter Project Authors (Rasmus Andersson) | [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) | OFL-1.1 (`fonts/inter/OFL.txt`) |
+| `fonts/inter/Inter-Bold.ttf` | Inter Bold | The Inter Project Authors (Rasmus Andersson) | [rsms/inter v4.1](https://github.com/rsms/inter/releases/tag/v4.1) | OFL-1.1 (`fonts/inter/OFL.txt`) |
 
 The OFL allows these fonts to be bundled, embedded and redistributed with software, provided the
 licence text travels with them and the fonts are not sold on their own. "Shippori Mincho",
