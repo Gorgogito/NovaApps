@@ -1654,10 +1654,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         ["Delete Text Variable", "Supprimer la variable de texte", "Delete Text Variable", "Delete Text Variable", "删除文本变量"],
     ),
     ("Delete Workspace…", ["Delete Workspace…", "Supprimer l'espace de travail…", "Delete Workspace…", "Delete Workspace…", "删除工作区…"]),
-    (
-        "DesignNova Website…",
-        ["DesignNova Website…", "Site web de DesignNova…", "DesignNova Website…", "DesignNova Website…", "DesignNova 网站…"],
-    ),
+    ("DesignNova Website…", ["DesignNova Website…", "Site web de DesignNova…", "DesignNova Website…", "DesignNova Website…", "DesignNova 网站…"]),
     (
         "DesignNova on GitHub…",
         ["DesignNova on GitHub…", "DesignNova sur GitHub…", "DesignNova on GitHub…", "DesignNova on GitHub…", "DesignNova 在 GitHub 上…"],
@@ -1851,16 +1848,6 @@ const TABLE: &[(&str, [&str; 5])] = &[
     (
         "Interface Color Theme",
         ["Interface Color Theme", "Thème de couleur de l'interface", "Interface Color Theme", "Interface Color Theme", "界面颜色主题"],
-    ),
-    (
-        "Join the NovaApps Discord…",
-        [
-            "Join the NovaApps Discord…",
-            "Rejoindre le Discord d'NovaApps…",
-            "Join the NovaApps Discord…",
-            "Join the NovaApps Discord…",
-            "加入 NovaApps Discord…",
-        ],
     ),
     ("Last Object Below", ["Last Object Below", "Dernier objet en dessous", "Last Object Below", "Last Object Below", "下方最后一个对象"]),
     ("Library Contents", ["Library Contents", "Contenu de la bibliothèque", "Library Contents", "Library Contents", "库内容"]),
@@ -3744,7 +3731,6 @@ const TABLE: &[(&str, [&str; 5])] = &[
         "Include Stroke Weight",
         ["Include Stroke Weight", "Inclure l'épaisseur du contour", "Include Stroke Weight", "Include Stroke Weight", "包含描边粗细"],
     ),
-    ("Join our Discord", ["Join our Discord", "Rejoindre notre Discord", "Join our Discord", "Join our Discord", "加入我们的 Discord 社区"]),
     ("Keep Violations", ["Keep Violations", "Infractions d'enchaînement", "Keep Violations", "Keep Violations", "保持选项违规"]),
     (
         "Overprint [Black] Swatch at 100%",

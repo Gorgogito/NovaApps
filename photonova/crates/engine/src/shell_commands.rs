@@ -83,7 +83,6 @@ pub const SHELL_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("window.theme.softDark", "Soft Dark Theme", &["Window", "Theme"], None),
     ("window.theme.system", "Sync with system", &["Window", "Theme"], None),
     ("edit.search", "Search…", &["Edit"], Some("Cmd+F")),
-    ("help.discord", "Join the NovaApps Discord…", &["Help"], None),
     ("help.website", "PhotoNova Website", &["Help"], None),
     ("help.novaappsWebsite", "NovaApps Website", &["Help"], None),
     ("help.github", "PhotoNova on GitHub", &["Help"], None),

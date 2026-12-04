@@ -614,7 +614,6 @@ fn about(app: &mut SoundApp, ctx: &egui::Context) {
                 ui.label("An open-source digital audio workstation from the NovaApps team.");
                 ui.label("Dual-licensed MIT OR Apache-2.0. Made with Rust and egui.");
                 ui.hyperlink_to("github.com/Gorgogito/NovaApps", "https://github.com/Gorgogito/NovaApps");
-                ui.hyperlink_to("Join us on Discord", "https://github.com/Gorgogito/NovaApps");
             }
         }
     });

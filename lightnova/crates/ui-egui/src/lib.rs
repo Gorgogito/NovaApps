@@ -278,7 +278,7 @@ pub struct Services {
     pub pick_folder: Option<PickFolder>,
     /// Open a Lightroom Classic `.lrcat` catalog for read-only import.
     pub pick_lightroom_catalog: Option<PickFolder>,
-    /// Open a web link in the browser (Help menu, About, Discord button).
+    /// Open a web link in the browser (Help menu, About).
     pub open_url: Option<OpenUrlFn>,
     /// Open a file in an external editor (Edit in External Editor; desktop only).
     pub open_with: Option<OpenWithFn>,
@@ -1842,11 +1842,7 @@ impl Caches {
     }
     /// The people named on faces among the photos the filter lets through (its own `person` aside),
     /// with photo counts.
-    pub fn people(
-        &mut self,
-        cat: &lightnova_catalog::Catalog,
-        filter: &lightnova_catalog::Filter,
-    ) -> std::sync::Arc<Vec<lightnova_catalog::Person>> {
+    pub fn people(&mut self, cat: &lightnova_catalog::Catalog, filter: &lightnova_catalog::Filter) -> std::sync::Arc<Vec<lightnova_catalog::Person>> {
         let key = lightnova_catalog::Filter { person: None, ..filter.clone() };
         match &self.people {
             Some((r, f, t)) if *r == cat.revision && *f == key => t.clone(),

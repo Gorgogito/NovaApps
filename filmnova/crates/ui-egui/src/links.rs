@@ -1,13 +1,11 @@
-//! Community and project links (Help menu, About dialog, header Discord button, Home screen).
+//! Community and project links (Help menu, About dialog, Home screen).
 //!
-//! FilmNova is part of the NovaApps family: the community lives on the NovaApps Discord, every
-//! app has a page on the NovaApps website and a public GitHub repository.
+//! FilmNova is part of the NovaApps family: every app has a page
+//! on the NovaApps website and a public GitHub repository.
 
 /// The app's short name, used in the website and repository URLs.
 pub const APP: &str = "filmnova";
 
-/// The NovaApps community Discord.
-pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
 /// The NovaApps website.
 pub const WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
 /// FilmNova's page on the NovaApps website.
@@ -18,8 +16,7 @@ pub const GITHUB: &str = "https://github.com/Gorgogito/NovaApps";
 pub const ISSUES: &str = "https://github.com/Gorgogito/NovaApps/issues";
 
 /// (command id, label, url) for every link, in menu order.
-pub const ALL: [(&str, &str, &str); 5] = [
-    ("help.discord", "Join the NovaApps Discord…", DISCORD),
+pub const ALL: [(&str, &str, &str); 4] = [
     ("help.website", "NovaApps Website", WEBSITE),
     ("help.appPage", "FilmNova on github.com/Gorgogito/NovaApps", APP_PAGE),
     ("help.github", "FilmNova on GitHub", GITHUB),
@@ -129,13 +126,12 @@ mod tests {
         assert_eq!(APP_PAGE, format!("{WEBSITE}/tree/main/{APP}"));
         assert_eq!(GITHUB, "https://github.com/Gorgogito/NovaApps");
         assert!(ALL.iter().all(|(id, _, u)| id.starts_with("help.") && u.starts_with("https://")));
-        assert_eq!(url_for("help.discord"), Some(DISCORD));
         assert_eq!(url_for("help.nope"), None);
     }
 
     #[test]
     fn links_open_through_the_host_hook() {
-        // #642: on the desktop every link (Help menu, About, Discord button, Import screen) must
+        // #642: on the desktop every link (Help menu, About, Import screen) must
         // reach the host's browser opener; `ctx.open_url` alone is a no-op natively.
         use std::cell::RefCell;
         use std::rc::Rc;
@@ -152,8 +148,8 @@ mod tests {
             assert_eq!(r["url"], url, "{id}");
             assert_eq!(opened.borrow().last().map(String::as_str), Some(url), "{id}");
         }
-        open(&mut app, &ctx, DISCORD);
-        assert_eq!(opened.borrow().last().map(String::as_str), Some(DISCORD));
+        open(&mut app, &ctx, GITHUB);
+        assert_eq!(opened.borrow().last().map(String::as_str), Some(GITHUB));
         assert_eq!(opened.borrow().len(), ALL.len() + 1);
 
         // A failing opener falls back to `ctx.open_url` instead of losing the click.

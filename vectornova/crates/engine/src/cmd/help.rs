@@ -1,5 +1,5 @@
-//! Help → community and project links (the NovaApps Discord, website, this app's page and its
-//! GitHub repository). The commands return the URL; the frontend opens it.
+//! Help → community and project links (website, this app's page and its GitHub
+//! repository). The commands return the URL; the frontend opens it.
 
 use serde_json::{Value, json};
 
@@ -7,7 +7,6 @@ use super::*;
 
 /// The app's id on github.com/Gorgogito/NovaApps and GitHub.
 pub const APP_ID: &str = "vectornova";
-pub const DISCORD_URL: &str = "https://github.com/Gorgogito/NovaApps";
 pub const WEBSITE_URL: &str = "https://github.com/Gorgogito/NovaApps";
 
 /// This app's page on the website.
@@ -22,12 +21,11 @@ pub fn github_url() -> String {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        cmd!(query "help.discord", "Join Our Discord", ["Help"], None, "{} → {url} the NovaApps community Discord", always, |_, _| url(DISCORD_URL.into())),
         cmd!(query "help.website", "NovaApps Website", ["Help"], None, "{} → {url}", always, |_, _| url(WEBSITE_URL.into())),
         cmd!(query "help.appPage", "VectorNova on github.com/Gorgogito/NovaApps", ["Help"], None, "{} → {url} this app's page", always, |_, _| url(app_page_url())),
         cmd!(query "help.github", "VectorNova on GitHub", ["Help"], None, "{} → {url} source code, issues and releases", always, |_, _| url(github_url())),
-        cmd!(query "help.links", "Links", [], None, "{} → {discord, website, appPage, github}", always, |_, _| {
-            Ok(json!({ "discord": DISCORD_URL, "website": WEBSITE_URL, "appPage": app_page_url(), "github": github_url() }))
+        cmd!(query "help.links", "Links", [], None, "{} → {website, appPage, github}", always, |_, _| {
+            Ok(json!({ "website": WEBSITE_URL, "appPage": app_page_url(), "github": github_url() }))
         }),
     ]
 }
@@ -43,7 +41,6 @@ mod tests {
     #[test]
     fn links() {
         let mut s = Session::new();
-        assert_eq!(s.execute("help.discord", &json!({})).unwrap()["url"], "https://github.com/Gorgogito/NovaApps");
         assert_eq!(s.execute("help.appPage", &json!({})).unwrap()["url"], "https://github.com/Gorgogito/NovaApps/tree/main/vectornova");
         assert_eq!(s.execute("help.github", &json!({})).unwrap()["url"], "https://github.com/Gorgogito/NovaApps");
         assert_eq!(s.execute("help.links", &json!({})).unwrap()["website"], "https://github.com/Gorgogito/NovaApps");

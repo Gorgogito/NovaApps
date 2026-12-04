@@ -1222,7 +1222,7 @@ PERCENT  P ER0 S EH1 N T
             ("fives", "fˈIvz"),
             // Letter-to-sound for unknown words.
             ("kokoro", "kˈɑkɑɹɑ"),
-            ("filmnova", "fˈɪlmkɹæft"),
+            ("filmnova", "fˈɪlmnɑvæ"),
             ("knight", "nˈIt"),
             // Punctuation attachment, kept and dropped.
             ("hello, world.", "həlˈO, wˈɜɹld."),
@@ -1266,7 +1266,7 @@ PERCENT  P ER0 S EH1 N T
     #[test]
     fn letter_to_sound_cases() {
         let cases: [(&str, &str); 36] = [
-            ("filmnova", "fˈɪlmkɹæft"),
+            ("filmnova", "fˈɪlmnɑvæ"),
             ("narration", "næɹˈæʃən"),
             ("kokoro", "kˈɑkɑɹɑ"),
             ("phone", "fˈOn"),

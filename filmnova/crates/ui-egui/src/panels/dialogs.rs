@@ -444,11 +444,9 @@ fn about(app: &mut FilmnovaApp, ui: &mut egui::Ui) {
     }
 }
 
-/// About ▸ About: version, licence and the NovaApps community links. Joining the Discord is the
-/// first, accented button.
+/// About ▸ About: version, licence and the NovaApps community links.
 ///
-/// Automation ids: `about.discord`, `about.website`, `about.appPage`, `about.github`,
-/// `about.reportIssue`.
+/// Automation ids: `about.website`, `about.appPage`, `about.github`, `about.reportIssue`.
 fn about_tab(app: &mut FilmnovaApp, ui: &mut egui::Ui) {
     use crate::icons::{self, Icon};
     use crate::links;
@@ -462,39 +460,25 @@ fn about_tab(app: &mut FilmnovaApp, ui: &mut egui::Ui) {
     ui.label(tlf!("Version {version}", version = env!("CARGO_PKG_VERSION")));
     ui.label(tl!("A clean-room, pure-Rust non-linear video editor. Part of the NovaApps family."));
     ui.add_space(10.0);
-    let mut link = |ui: &mut egui::Ui, id: &str, icon: Icon, label: &str, url: &str, primary: bool| {
-        let size = egui::vec2(ui.available_width(), if primary { 36.0 } else { 28.0 });
+    let mut link = |ui: &mut egui::Ui, id: &str, icon: Icon, label: &str, url: &str| {
+        let size = egui::vec2(ui.available_width(), 28.0);
         let (r, resp) = ui.allocate_exact_size(size, egui::Sense::click());
         let resp = resp.on_hover_text(url);
         app.auto.add(&format!("about.{id}"), r, label);
-        let bg = if primary {
-            if resp.hovered() { t.accent_hover } else { t.accent }
-        } else if resp.hovered() {
-            t.hover
-        } else {
-            egui::Color32::TRANSPARENT
-        };
+        let bg = if resp.hovered() { t.hover } else { egui::Color32::TRANSPARENT };
         ui.painter().rect_filled(r, 6.0, bg);
-        let fg = if primary { egui::Color32::WHITE } else { t.text };
+        let fg = t.text;
         let ir = egui::Rect::from_center_size(egui::pos2(r.min.x + 20.0, r.center().y), egui::vec2(18.0, 18.0));
         icons::paint(ui.painter(), ir, icon, fg);
-        ui.painter().text(
-            egui::pos2(r.min.x + 40.0, r.center().y),
-            egui::Align2::LEFT_CENTER,
-            label,
-            crate::theme::Tokens::ui(if primary { 14.0 } else { 13.0 }),
-            fg,
-        );
+        ui.painter().text(egui::pos2(r.min.x + 40.0, r.center().y), egui::Align2::LEFT_CENTER, label, crate::theme::Tokens::ui(13.0), fg);
         if resp.clicked() {
             links::open(app, ui.ctx(), url);
         }
     };
-    link(ui, "discord", Icon::Chat, tl!("Join the NovaApps Discord"), links::DISCORD, true);
-    ui.add_space(6.0);
-    link(ui, "website", Icon::Globe, "github.com/Gorgogito/NovaApps", links::WEBSITE, false);
-    link(ui, "appPage", Icon::Globe, tl!("FilmNova on github.com/Gorgogito/NovaApps"), links::APP_PAGE, false);
-    link(ui, "github", Icon::Code, tl!("Source code on GitHub"), links::GITHUB, false);
-    link(ui, "reportIssue", Icon::Code, tl!("Report an issue"), links::ISSUES, false);
+    link(ui, "website", Icon::Globe, "github.com/Gorgogito/NovaApps", links::WEBSITE);
+    link(ui, "appPage", Icon::Globe, tl!("FilmNova on github.com/Gorgogito/NovaApps"), links::APP_PAGE);
+    link(ui, "github", Icon::Code, tl!("Source code on GitHub"), links::GITHUB);
+    link(ui, "reportIssue", Icon::Code, tl!("Report an issue"), links::ISSUES);
     ui.add_space(10.0);
     ui.label(egui::RichText::new(tl!("MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).")).small().color(t.text_dim));
 }

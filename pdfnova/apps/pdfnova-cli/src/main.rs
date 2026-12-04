@@ -158,7 +158,6 @@ fn stdout_line(line: std::fmt::Arguments<'_>) -> Result<(), CliError> {
 
 fn version() -> Result<(), CliError> {
     stdout_line(format_args!("pdfnova-cli {}", pdfnova_engine::build_info::version()))?;
-    stdout_line(format_args!("Discord: {}  (help and feedback)", pdfnova_engine::links::DISCORD))?;
     stdout_line(format_args!("Web:     {}", pdfnova_engine::links::APP_PAGE))?;
     stdout_line(format_args!("Source:  {}", pdfnova_engine::links::GITHUB))?;
     Ok(())

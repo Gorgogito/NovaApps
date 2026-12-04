@@ -31,7 +31,6 @@ fn docs(s: &mut Session, p: &Value) -> Result<Value> {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         cmd!("help.docs", "EffectNova Help...", [], Some("F1"), "{page?: help|scripting|expressions|effects|agents}", always, docs),
-        cmd!("help.discord", "Join the NovaApps Discord...", ["Help"], None, "{}", always, |s, _| open(s, links::DISCORD.into())),
         cmd!("help.website", "NovaApps Website", ["Help"], None, "{}", always, |s, _| open(s, links::WEBSITE.into())),
         cmd!("help.appPage", "EffectNova Home Page", ["Help"], None, "{}", always, |s, _| open(s, links::APP_PAGE.into())),
         cmd!("help.github", "EffectNova on GitHub", ["Help"], None, "{}", always, |s, _| open(s, links::GITHUB.into())),

@@ -370,7 +370,6 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("page.split", "Split document…", PAGES, None, Assembly, "scissors"),
     c("page.number", "Number pages…", PAGES, None, Assembly, "hash"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.discord", "Join the NovaApps Discord", HELP, None, Nothing, "messages-square"),
     c("help.app_page", "PdfNova web page", HELP, None, Nothing, "globe"),
     c("help.github", "PdfNova on GitHub", HELP, None, Nothing, "code-xml"),
     c("help.website", "NovaApps website", HELP, None, Nothing, "external-link"),

@@ -15,7 +15,7 @@
 //! designnova-cli perf [--pages N] [--frames N] [--chars N] [--images N] [--runs N] [--strict]  # budgets on a synthetic stress document
 //! designnova-cli bench FILE [--runs N]  # the same measurements on one document
 //! designnova-cli validate-pdf FILE.pdf    # run the built-in PDF/X-4 conformance checks
-//! designnova-cli links                   # Discord, website, app page and GitHub links
+//! designnova-cli links                   # website, app page and GitHub links
 //! designnova-cli --version               # print the version
 //! ```
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -76,12 +76,7 @@ non-zero exit when a step fails."#;
 
 /// The links line under the usage block.
 fn usage_footer() -> String {
-    format!(
-        "\nCommunity: {}  ·  {}  ·  {}",
-        designnova_engine::links::DISCORD,
-        designnova_engine::links::APP_PAGE,
-        designnova_engine::links::GITHUB
-    )
+    format!("\nLinks: {}  ·  {}", designnova_engine::links::APP_PAGE, designnova_engine::links::GITHUB)
 }
 
 /// stdout went away. A reader that stopped early (a closed pipe) ends the program quietly, as
@@ -124,7 +119,7 @@ fn main() -> ExitCode {
         Some("validate-pdf") => report(validate_pdf(args.get(1).map(String::as_str))),
         Some("links") => {
             use designnova_engine::links::*;
-            outln!("Discord   {DISCORD}\nWebsite   {WEBSITE}\nApp page  {APP_PAGE}\nGitHub    {GITHUB}\nIssues    {ISSUES}");
+            outln!("Website   {WEBSITE}\nApp page  {APP_PAGE}\nGitHub    {GITHUB}\nIssues    {ISSUES}");
             ExitCode::SUCCESS
         }
         // Asking for help is not an error: it goes to stdout and succeeds. An unknown command

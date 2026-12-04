@@ -326,7 +326,6 @@ fn about(ctx: &egui::Context, open: &mut bool) {
                     ui.add_space(6.0);
                     ui.label(RichText::new(crate::tl!("One of the Nova Apps by the NovaApps team and community.")).color(t.text_dim));
                     ui.hyperlink_to("github.com/Gorgogito/NovaApps", "https://github.com/Gorgogito/NovaApps");
-                    ui.hyperlink_to(crate::tl!("Join us on Discord"), "https://github.com/Gorgogito/NovaApps");
                     ui.add_space(6.0);
                     ui.label(RichText::new(crate::tl!("MIT OR Apache-2.0. Not affiliated with Autodesk, Inc.")).small().color(t.text_faint));
                 }

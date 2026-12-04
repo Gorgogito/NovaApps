@@ -136,7 +136,6 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("mode.import", "Import", [], None),
     uic!("mode.edit", "Edit", [], None),
     uic!("mode.export", "Export", ["File", "Export"], Some("Cmd+M")),
-    uic!("help.discord", "Join the NovaApps Discord…", ["Help"], None),
     uic!("help.website", "NovaApps Website", ["Help"], None),
     uic!("help.appPage", "FilmNova on github.com/Gorgogito/NovaApps", ["Help"], None),
     uic!("help.github", "FilmNova on GitHub", ["Help"], None),

@@ -136,9 +136,8 @@ impl Server {
                     "capabilities": {"tools": {}, "resources": {}},
                     "serverInfo": {"name": "designnova", "title": "DesignNova", "version": env!("CARGO_PKG_VERSION"), "websiteUrl": designnova_engine::links::APP_PAGE},
                     "instructions": format!(
-                        "{INSTRUCTIONS} Backend: {}. Community: {} (Discord), {} (app page), {} (source). The `app.links` command returns these links.",
+                        "{INSTRUCTIONS} Backend: {}. Links: {} (app page), {} (source). The `app.links` command returns these links.",
                         self.backend.describe(),
-                        designnova_engine::links::DISCORD,
                         designnova_engine::links::APP_PAGE,
                         designnova_engine::links::GITHUB
                     ),

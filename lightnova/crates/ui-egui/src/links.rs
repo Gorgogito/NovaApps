@@ -1,9 +1,7 @@
-//! Community and project links (Help menu, About dialog, top-bar Discord button).
+//! Community and project links (Help menu, About dialog).
 
 /// The app's id in NovaApps URLs.
 pub const APP: &str = "lightnova";
-/// The NovaApps community Discord.
-pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
 /// The NovaApps website.
 pub const WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
 /// This app's page on the NovaApps website.
@@ -17,7 +15,6 @@ pub const HELP: &str = "https://github.com/Gorgogito/NovaApps/tree/main/lightnov
 
 pub const LINKS: &[(&str, &str, &str)] = &[
     ("app.help", "LightNova Help", HELP),
-    ("app.discord", "Join the NovaApps Discord…", DISCORD),
     ("app.website", "LightNova Website", APP_PAGE),
     ("app.github", "LightNova on GitHub", GITHUB),
     ("app.novaapps", "NovaApps Website", WEBSITE),

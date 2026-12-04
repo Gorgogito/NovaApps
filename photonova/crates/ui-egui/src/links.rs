@@ -6,7 +6,6 @@ use serde_json::{Value, json};
 
 use crate::PhotonovaApp;
 
-pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
 pub const NOVAAPPS_WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
 pub const APP_PAGE: &str = "https://github.com/Gorgogito/NovaApps/tree/main/photonova";
 pub const GITHUB: &str = "https://github.com/Gorgogito/NovaApps";
@@ -14,7 +13,7 @@ pub const ISSUES: &str = "https://github.com/Gorgogito/NovaApps/issues";
 
 /// Help-menu link commands: (id, url). Labels live in `menus::UI_COMMANDS`.
 pub const COMMANDS: &[(&str, &str)] =
-    &[("help.discord", DISCORD), ("help.website", APP_PAGE), ("help.novaappsWebsite", NOVAAPPS_WEBSITE), ("help.github", GITHUB), ("help.reportIssue", ISSUES)];
+    &[("help.website", APP_PAGE), ("help.novaappsWebsite", NOVAAPPS_WEBSITE), ("help.github", GITHUB), ("help.reportIssue", ISSUES)];
 
 pub fn url_for(id: &str) -> Option<&'static str> {
     COMMANDS.iter().find(|c| c.0 == id).map(|c| c.1)
@@ -30,15 +29,6 @@ pub fn open(app: &mut PhotonovaApp, ctx: &egui::Context, url: &str) -> Value {
     let template = "Opened {url}";
     app.ui.status = crate::i18n::fmt(tl!(template), &[("url", url)]);
     json!({"url": url})
-}
-
-/// The prominent "Join us on Discord" button.
-pub fn discord_button(app: &mut PhotonovaApp, ui: &mut egui::Ui, min_width: f32) -> egui::Response {
-    let r = crate::widgets::primary_button(ui, tl!("Join us on Discord"), min_width).on_hover_text(DISCORD);
-    if r.clicked() {
-        open(app, ui.ctx(), DISCORD);
-    }
-    r
 }
 
 /// "PhotoNova website · GitHub · NovaApps" as links, centred. Clicks route through [`open`] (the
@@ -74,7 +64,7 @@ mod tests {
 
     #[test]
     fn links_open_through_the_platform_service() {
-        // Issue #14: links (Help menu, Discord button, start-page links) must open in the browser.
+        // Issue #14: links (Help menu, start-page links) must open in the browser.
         // They route through the `open_url` service rather than the unreliable `ctx.open_url`.
         use std::sync::{Arc, Mutex};
         let opened: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
@@ -93,16 +83,16 @@ mod tests {
             crate::menus::invoke(&mut app, &ctx, id, json!({})).unwrap();
             assert_eq!(opened.lock().unwrap().last().map(String::as_str), Some(*url), "{id}");
         }
-        // The direct open() helper (Discord button / start-page links) also uses it.
-        open(&mut app, &ctx, DISCORD);
-        assert_eq!(opened.lock().unwrap().last().map(String::as_str), Some(DISCORD));
+        // The direct open() helper (start-page links) also uses it.
+        open(&mut app, &ctx, GITHUB);
+        assert_eq!(opened.lock().unwrap().last().map(String::as_str), Some(GITHUB));
     }
 
     #[test]
     fn help_menu_lists_links_then_separator_then_system_info_and_about() {
         let app = PhotonovaApp::new(photonova_engine::Session::new(), Default::default());
         let help: Vec<String> = crate::menus::menu_items(&app).into_iter().filter(|i| i.path == ["Help"]).map(|i| i.id).collect();
-        assert_eq!(help, ["help.discord", "help.website", "help.novaappsWebsite", "help.github", "help.reportIssue", "---", "help.systemInfo", "help.about"]);
+        assert_eq!(help, ["help.website", "help.novaappsWebsite", "help.github", "help.reportIssue", "---", "help.systemInfo", "help.about"]);
         for (id, _) in COMMANDS {
             assert!(crate::menus::is_live(id) && crate::menus::is_enabled(&app, id), "{id}");
         }
@@ -112,11 +102,9 @@ mod tests {
     fn link_commands_open_their_urls() {
         let mut app = PhotonovaApp::new(photonova_engine::Session::new(), Default::default());
         let ctx = egui::Context::default();
-        for (id, url) in [
-            ("help.discord", "https://github.com/Gorgogito/NovaApps"),
-            ("help.website", "https://github.com/Gorgogito/NovaApps/tree/main/photonova"),
-            ("help.github", "https://github.com/Gorgogito/NovaApps"),
-        ] {
+        for (id, url) in
+            [("help.website", "https://github.com/Gorgogito/NovaApps/tree/main/photonova"), ("help.github", "https://github.com/Gorgogito/NovaApps")]
+        {
             let r = crate::menus::invoke(&mut app, &ctx, id, serde_json::json!({})).unwrap();
             assert_eq!(r["url"], url);
             assert_eq!(app.ui.status, format!("Opened {url}"));

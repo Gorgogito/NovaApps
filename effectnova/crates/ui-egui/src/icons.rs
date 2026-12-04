@@ -111,7 +111,6 @@ pub enum Icon {
     Channel,
     Exposure,
     // links
-    Chat,
     Globe,
     Code,
     Sparkle,
@@ -645,12 +644,6 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
         Exposure => {
             pen.circle(8.0, 8.0, 5.5);
             pen.fill(&[(8.0, 2.5), (13.5, 8.0), (8.0, 13.5)]);
-        }
-        Chat => {
-            pen.closed(&[(2.0, 3.0), (14.0, 3.0), (14.0, 11.0), (7.0, 11.0), (4.0, 14.0), (4.5, 11.0), (2.0, 11.0)]);
-            pen.dot(5.3, 7.0, 0.95);
-            pen.dot(8.0, 7.0, 0.95);
-            pen.dot(10.7, 7.0, 0.95);
         }
         Globe => {
             pen.circle(8.0, 8.0, 6.0);

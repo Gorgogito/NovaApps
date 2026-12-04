@@ -125,7 +125,6 @@ fn about_body(ui: &mut egui::Ui, t: &Tokens) {
     ));
     ui.add_space(8.0);
     ui.hyperlink_to("github.com/Gorgogito/NovaApps", "https://github.com/Gorgogito/NovaApps");
-    ui.hyperlink_to(tr("Join us on Discord"), "https://github.com/Gorgogito/NovaApps");
     ui.add_space(8.0);
     ui.label(
         RichText::new(tr("Dual-licensed MIT OR Apache-2.0. Made by the NovaApps team and community.")).color(t.text_secondary).font(regular(11.0)),
@@ -210,11 +209,7 @@ pub fn show(app: &mut FigApp, ctx: &Context) {
                 if crate::widgets::checkbox(ui, on, tr("Open invite links in FigNova")) {
                     app.run("collab.registerLinks", json!({"on": !on}));
                 }
-                crate::widgets::label(
-                    ui,
-                    tr("fignova:// links from a browser, chat or email open this app and join the session."),
-                    t.text_secondary,
-                );
+                crate::widgets::label(ui, tr("fignova:// links from a browser, chat or email open this app and join the session."), t.text_secondary);
             }
             ui.add_space(8.0);
             ui.horizontal(|ui| {

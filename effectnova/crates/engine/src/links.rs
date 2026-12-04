@@ -1,9 +1,8 @@
 //! Community and project links (shown in Help ▸, the About dialog, the start screen and the
-//! header's Discord button).
+//! header).
 
 pub const APP_NAME: &str = "EffectNova";
 pub const APP_SLUG: &str = "effectnova";
-pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
 pub const WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
 pub const APP_PAGE: &str = "https://github.com/Gorgogito/NovaApps/tree/main/effectnova";
 pub const GITHUB: &str = "https://github.com/Gorgogito/NovaApps";

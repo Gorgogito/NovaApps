@@ -278,7 +278,6 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
         "{on?: bool, at?: [x, y] (points from the canvas's top-left)} — the Contextual Task Bar stays where it is (or at `at`) instead of following the selection; with neither, toggles",
     ),
     ("window.taskBarReset", "Reset Bar Position", None, "{} — the Contextual Task Bar follows the selection again, under it"),
-    ("help.discord", "Join the NovaApps Discord…", None, "{} — opens https://github.com/Gorgogito/NovaApps in the browser"),
     ("help.appPage", "DesignNova Website…", None, "{} — opens https://github.com/Gorgogito/NovaApps"),
     ("help.github", "DesignNova on GitHub…", None, "{} — opens https://github.com/Gorgogito/NovaApps"),
     ("help.issues", "Report an Issue…", None, "{} — opens the GitHub issue tracker"),
@@ -904,21 +903,7 @@ pub const MENUS: &[(&str, &[&str])] = &[
             "ui:window.brightness",
         ],
     ),
-    (
-        "Help",
-        &[
-            "ui:help.discord",
-            "-",
-            "ui:help.appPage",
-            "ui:help.github",
-            "ui:help.issues",
-            "ui:help.website",
-            "-",
-            "cmd:file.newSample",
-            "-",
-            "ui:help.about",
-        ],
-    ),
+    ("Help", &["ui:help.appPage", "ui:help.github", "ui:help.issues", "ui:help.website", "-", "cmd:file.newSample", "-", "ui:help.about"]),
 ];
 
 /// The built-in workspaces, in InDesign's order.
@@ -2294,7 +2279,6 @@ pub enum AppMenuItem {
 /// The macOS application menu. Settings… is `app.preferences`, which `native_menu_tree` leaves out of Edit.
 pub const MAC_APP_MENU: &[AppMenuItem] = &[
     AppMenuItem::Cmd { id: "dc-about", label: "About DesignNova", command: "help.about" },
-    AppMenuItem::Cmd { id: "dc-discord", label: "Join the NovaApps Discord…", command: "help.discord" },
     AppMenuItem::Sep,
     AppMenuItem::Cmd { id: "dc-settings", label: "Settings…", command: "app.preferences" },
     AppMenuItem::Sep,

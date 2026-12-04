@@ -7,7 +7,6 @@ use std::path::{Path, PathBuf};
 /// The app's name in NovaApps URLs (`github.com/Gorgogito/NovaApps/tree/main/{APP}`).
 pub const APP: &str = "pdfnova";
 
-pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
 pub const WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
 pub const APP_PAGE: &str = "https://github.com/Gorgogito/NovaApps/tree/main/pdfnova";
 pub const GITHUB: &str = "https://github.com/Gorgogito/NovaApps";
@@ -22,9 +21,8 @@ pub struct Link {
     pub icon: &'static str,
 }
 
-/// In the order they are shown. Discord comes first: it is where people get help fastest.
+/// In the order they are shown.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.discord", label: "Join the NovaApps Discord", url: DISCORD, icon: "messages-square" },
     Link { command: "help.app_page", label: "PdfNova web page", url: APP_PAGE, icon: "globe" },
     Link { command: "help.github", label: "PdfNova on GitHub", url: GITHUB, icon: "code-xml" },
     Link { command: "help.website", label: "NovaApps website", url: WEBSITE, icon: "external-link" },

@@ -1244,7 +1244,6 @@ Help
   Enable Logging | help.enableLogging
   Reveal Logging File | help.revealLogFile
   ---
-  Join the NovaApps Discord... | help.discord
   Provide Feedback... | help.reportIssue
   ---
   NovaApps Website | help.website
