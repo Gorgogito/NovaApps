@@ -1,4 +1,4 @@
 NovaApps brand assets
 
-The files in this directory are a provisional logo for the NovaApps project.
+The files in this directory are the logo of the NovaApps project.
 All rights reserved by the NovaApps project owner.

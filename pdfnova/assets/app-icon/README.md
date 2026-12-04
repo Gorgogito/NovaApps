@@ -1,56 +1,11 @@
 # PdfNova app icon
 
-<img src="pdfnova-small.svg" alt="PdfNova app icon: an engraved lion's head on green" width="128">
+A signed document, in white on a rounded tile in the app's colour, with the NovaApps
+sparkle in the corner. Part of the NovaApps icon family (one symbol and colour per app).
 
-**Creature:** a lion, in a frontal head-and-shoulders portrait, mane running off the bottom of the tile.
+- Colours: `#f2494f` to `#a8121c`.
+- 512-unit tile (`viewBox="0 0 512 512"`), `rx=112`. macOS renders pad it onto Apple's icon grid.
+- Sizes of 48 px and below use the version without the sparkle.
 
-**Style:** an engraving (woodcut-weight line work) portrait in the Nova Apps "owl template" framing:
-a full-bleed colour field, no frame or roundel, the animal looking at the viewer and filling the tile.
-
-**Palette:** exactly three colours.
-
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and the figure's contour |
-| Paper | `#efe9dc` | the figure (the lion's silhouette) |
-| PdfNova green (app colour) | `#12a58a` | the full-bleed field |
-
-**Tile:** `viewBox="0 0 512 512"`, a rounded square with `rx=112` that clips everything. Windows and Linux
-icons use the full-bleed tile. macOS icons put it on Apple's grid (an 824 px body centred on a transparent
-1024 px canvas).
-
-**Provenance:** the project owner's original drawing, made in NovaApps (2880 px, keyed to the palette), then
-vectorised with novarules `assets/logo-options/_tools/vectorize_tile.py` (potrace; no filtering or
-warping). The source drawing is kept in novarules at `assets/app-icons/pdfnova/source.png`, not here.
-Licence: [LICENSE.txt](LICENSE.txt) (`MIT OR Apache-2.0`, like the repo).
-
-## Files
-
-| File | What it is |
-|---|---|
-| `pdfnova.svg` | the master vector (traced at 2048 px); every PNG, `.ico` and `.icns` is rendered from it |
-| `pdfnova-small.svg` | a lighter vector (traced at 1024 px) for places where size matters, such as this README |
-| `pdfnova-1024.png` | 1024 px on Apple's grid; also the runtime Dock icon on macOS |
-| `pdfnova.icns` | macOS icon (16–1024 px) |
-| `pdfnova.ico` | Windows icon (16–256 px), embedded in `pdfnova.exe` by `apps/pdfnova/build.rs` |
-| `pdfnova-document.svg` | Windows PDF file icon master: a Lucide document outline, green badge and outlined PDF lettering; no font dependency |
-| `pdfnova-document.ico` | Windows PDF file icon (16–256 px), embedded as resource 2 in `pdfnova.exe` |
-| `hicolor/<n>x<n>/apps/io.github.gorgogito.pdfnova.png` | Linux hicolor theme, 16–512 px; the 256 px one is the runtime icon on Windows and Linux |
-| `hicolor/scalable/apps/io.github.gorgogito.pdfnova.svg` | Linux scalable icon (copy of the master) |
-
-Where it shows: `apps/pdfnova/src/main.rs` sets the window icon (Dock, taskbar, Alt-Tab, launcher) and the
-Wayland app id `io.github.gorgogito.pdfnova`; `packaging/linux/io.github.gorgogito.pdfnova.desktop` names the
-hicolor icon.
-
-Windows PDF files use resource 2 (`"pdfnova.exe",-2`) when PdfNova is chosen as the default
-reader; the app keeps resource 1. The document outline is adapted from Lucide `file-text`
-1.49.0 (ISC); its badge and outlined lettering are original (`MIT OR Apache-2.0`), covered by
-[LICENSE-document.txt](LICENSE-document.txt). Both icons are embedded, requiring no runtime
-sidecar. This provides a file type icon; first-page thumbnails still need a thumbnail provider.
-
-## Regenerate
-
-```sh
-packaging/icons.sh        # needs resvg and python3; iconutil (macOS) for the .icns
-cargo xtask assets        # then update the sha256 values in ATTRIBUTION.toml and run with --write
-```
+Original work drawn for NovaApps as hand-written SVG shapes. License: MIT OR Apache-2.0.
+Every file here is committed, so building and packaging need no extra tools.

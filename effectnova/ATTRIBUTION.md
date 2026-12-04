@@ -16,23 +16,23 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `assets/fonts/Inter-Italic.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/NotoSerif-Regular.ttf` | The Noto Project Authors | https://github.com/notofonts/latin-greek-cyrillic | OFL-1.1 (`assets/fonts/OFL-NotoSerif.txt`) |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono | OFL-1.1 (`assets/fonts/OFL-JetBrainsMono.txt`) |
-| `apps/effectnova-web/web/favicon.svg` | EffectCraft contributors | Original work: web app icon, a copy of `assets/app-icon/effectnova-small.svg` (the unicorn app icon) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `apps/effectnova-web/web/favicon.svg` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
 | `packaging/macos/dmg/background.svg` | @XusBadia | Original work: macOS DMG Finder window background, derived from the EffectCraft app icon (`assets/app-icon/effectnova.svg`); rendered to a TIFF by `packaging/macos/package.sh` at package time | MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`) |
-| `assets/app-icon/effectnova-1024.png` | EffectCraft contributors | Original work: effectCraft app icon, 1024 px (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectnova-macos-512.png` | EffectCraft contributors | Original work: effectCraft runtime Dock icon (macOS) (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectnova-small.svg` | EffectCraft contributors | Original work: effectCraft app icon, light vector (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectnova.icns` | EffectCraft contributors | Original work: effectCraft macOS app icon (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectnova.ico` | EffectCraft contributors | Original work: effectCraft Windows app icon (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectnova.svg` | EffectCraft contributors | Original work: effectCraft app icon, master vector (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/128x128/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 128x128 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/16x16/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 16x16 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/24x24/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 24x24 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/256x256/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 256x256 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/32x32/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 32x32 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/48x48/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 48x48 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/512x512/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 512x512 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/64x64/apps/io.github.gorgogito.effectnova.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 64x64 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/scalable/apps/io.github.gorgogito.effectnova.svg` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor scalable (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova-1024.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova-macos-512.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova-small.svg` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova.icns` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova.ico` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/effectnova.svg` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/128x128/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/16x16/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/24x24/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/256x256/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/32x32/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/48x48/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/512x512/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/64x64/apps/io.github.gorgogito.effectnova.png` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `assets/app-icon/hicolor/scalable/apps/io.github.gorgogito.effectnova.svg` | NovaApps project | Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
 | `crates/lottie/tests/fixtures/bouncing-ball.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (bouncing ball, eased position keys) | MIT OR Apache-2.0 |
 | `crates/lottie/tests/fixtures/shapes-gradient.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (star, rectangle, gradient fill, dashed stroke, trim paths) | MIT OR Apache-2.0 |
 | `crates/lottie/tests/fixtures/precomp-matte-text.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (precomp, track matte, parented text) | MIT OR Apache-2.0 |
@@ -107,18 +107,18 @@ configuration from these Apache-2.0 projects:
 
 ## First-party brand marks
 
-The files in `docs/brand/` are a provisional logo for the NovaApps project, all rights reserved
+The files in `docs/brand/` are the logo of the NovaApps project, all rights reserved
 by its owner (see [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt)).
 
 | File | Author | Source | Licence |
 |---|---|---|---|
-| `docs/brand/novaapps-logo-white.png` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-logo-white.svg` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-logo.png` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-logo.svg` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-mark-black.png` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-mark-black.svg` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-mark.png` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/novaapps-mark.svg` | NovaApps project | Provisional logo generated for NovaApps | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-logo-white.png` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-logo-white.svg` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-logo.png` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-logo.svg` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-mark-black.png` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-mark-black.svg` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-mark.png` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
+| `docs/brand/novaapps-mark.svg` | NovaApps project | NovaApps logo supplied by the project owner, redrawn as vectors | All rights reserved (`docs/brand/LICENSE-brand.txt`) |
 
 - Appearance theme previews, drawn procedurally from original shapes: `crates/ui-egui/src/panels/settings.rs` (original work, MIT OR Apache-2.0).

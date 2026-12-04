@@ -1,6 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -19.42 136.34 136.34" role="img" aria-label="NovaApps">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34.5 -26.5 1112 1112" role="img" aria-label="NovaApps">
   <title>NovaApps</title>
-  <path fill="#4e7bfb" d="M8,0L34,0L34,97L8,97Z"/>
-  <path fill="#4e7bfb" d="M82,0L108,0L108,97L82,97Z"/>
-  <path fill="#4e7bfb" d="M8,0L40,0L108,97L76,97Z"/>
+<defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="32" y1="330" x2="32" y2="800"><stop offset="0" stop-color="#f70079"/><stop offset="0.68" stop-color="#fc9d02"/><stop offset="1" stop-color="#8cae74"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="32" y1="800" x2="270" y2="1024"><stop offset="0" stop-color="#8cae74"/><stop offset="0.45" stop-color="#02c0fd"/><stop offset="1" stop-color="#2f80f8"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="270" y1="1024" x2="545" y2="1024"><stop offset="0" stop-color="#2f80f8"/><stop offset="1" stop-color="#6812f0"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="787" y1="1024" x2="787" y2="660"><stop offset="0" stop-color="#6812f0"/><stop offset="0.6" stop-color="#3c64f8"/><stop offset="1" stop-color="#02c0fd"/></linearGradient>
+<linearGradient id="e" gradientUnits="userSpaceOnUse" x1="700" y1="150" x2="800" y2="360"><stop offset="0" stop-color="#f4165f"/><stop offset="1" stop-color="#fb9008"/></linearGradient>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="600" y1="300" x2="500" y2="465"><stop offset="0" stop-color="#f6384e"/><stop offset="1" stop-color="#fd9c00"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="880" y1="380" x2="840" y2="560"><stop offset="0" stop-color="#e0a70c"/><stop offset="1" stop-color="#6caf98"/></linearGradient>
+<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="610" y1="490" x2="715" y2="730"><stop offset="0" stop-color="#dfa80c"/><stop offset="1" stop-color="#02c0fd"/></linearGradient>
+<linearGradient id="i" gradientUnits="userSpaceOnUse" x1="477" y1="660" x2="477" y2="930"><stop offset="0" stop-color="#8aae7a"/><stop offset="0.45" stop-color="#06c1fb"/><stop offset="0.65" stop-color="#08b8fc"/><stop offset="1" stop-color="#3a6cf5"/></linearGradient>
+</defs>
+<path d="M422 271H270C138.6 271 32 377.6 32 509V801" fill="none" stroke="url(#a)" stroke-width="33"/>
+<path d="M32 799C32 914 138.6 1024 270 1024.5" fill="none" stroke="url(#b)" stroke-width="33"/>
+<path d="M268 1024.5H547" fill="none" stroke="url(#c)" stroke-width="33"/>
+<path d="M545 1024.5C676.4 1024.5 788 918 788 786V649" fill="none" stroke="url(#d)" stroke-width="33"/>
+<path d="M477 18C492 75 510 112 541 132C505 135 480 115 455 85Z" fill="#f70079"/>
+<path d="M335 159C385 150 425 130 450 97C448 140 432 165 402 183Z" fill="#f70079"/>
+<path d="M619 159C575 168 535 190 506 225C505 185 520 160 553 139Z" fill="#f70079"/>
+<path d="M477 303C470 260 450 215 413 190C455 188 480 205 500 238Z" fill="#f70079"/>
+<path d="M710 104C735 230 780 315 853 358C760 365 705 335 659 254Z" fill="url(#e)"/>
+<path d="M392 422C510 400 590 355 647 278C650 370 620 430 541 473Z" fill="url(#f)"/>
+<path d="M1027 422C920 442 830 485 774 566C770 470 800 405 879 372Z" fill="url(#g)"/>
+<path d="M710 741C685 620 640 530 567 486C665 480 710 515 760 592Z" fill="url(#h)"/>
+<path d="M477 650C492 737 533 778 620 793C533 808 492 849 477 936C462 849 421 808 335 793C421 778 462 737 477 650Z" fill="url(#i)"/>
 </svg>

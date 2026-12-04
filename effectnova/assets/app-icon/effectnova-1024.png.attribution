@@ -1,8 +1,8 @@
 asset:        effectnova-1024.png
-title:        EffectNova app icon, 1024 px
-author:       EffectNova contributors (drawing by the project owner in NovaApps)
-source:       original work
+title:        EffectNova app icon (effectnova-1024.png)
+author:       NovaApps project
+source:       Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes)
 license:      MIT OR Apache-2.0
 license-file: assets/app-icon/LICENSE.txt
-added:        2026-10-02 by EffectNova contributors (Claude agent, app icon)
-notes:        Rendered from effectnova.svg with resvg by packaging/icons.sh.
+added:        2026-12-04
+notes:        See assets/app-icon/README.md.

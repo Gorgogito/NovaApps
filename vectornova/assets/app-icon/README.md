@@ -1,51 +1,11 @@
 # VectorNova app icon
 
-**Creature:** a regal engraved dragon, VectorNova's mascot.
+A Bézier curve with its handles, in white on a rounded tile in the app's colour, with the NovaApps
+sparkle in the corner. Part of the NovaApps icon family (one symbol and colour per app).
 
-**Style:** an engraving-style portrait in the Nova Apps owl template (the FilmNova owl): a tight
-head-and-shoulders portrait on a full-bleed field, no frame or roundel, with the body running off the tile.
+- Colours: `#ff9a1f` to `#d65700`.
+- 512-unit tile (`viewBox="0 0 512 512"`), `rx=112`. macOS renders pad it onto Apple's icon grid.
+- Sizes of 48 px and below use the version without the sparkle.
 
-**Palette** (exactly three colours):
-
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and contour |
-| Paper | `#efe9dc` | the figure |
-| VectorNova colour | `#e8573f` | the full-bleed field |
-
-**Tile:** `viewBox="0 0 512 512"`, a rounded square with `rx=112`, clipped. The macOS files add Apple's
-transparent margin (tile = 824/1024 of the canvas); Windows and Linux use the tile edge to edge.
-
-**Provenance:** the owner's original NovaApps drawing (2880 px, keyed to the palette), vectorised with
-novarules `assets/logo-options/_tools/vectorize_tile.py`. The drawing is kept in novarules at
-`novarules/assets/app-icons/vectornova/source.png`, not here. `vectornova.svg` is the canonical
-artwork. Licence: see `LICENSE.txt`.
-
-## Files
-
-| File | What | Used by |
-|---|---|---|
-| `vectornova.svg` | master vector (traced at 2048 px, about 700 KB) | source for everything below |
-| `vectornova-small.svg` | lighter vector (traced at 1024 px, about 370 KB) | `hicolor/scalable` |
-| `vectornova-1024.png` | full tile, 1024 px | docs, store listings |
-| `vectornova-macos-512.png` | tile with Apple margin, 512 px | runtime Dock icon (`apps/vectornova/src/main.rs`) |
-| `vectornova.icns` | macOS icon set, 16 to 1024 px | `cargo xtask bundle` (`CFBundleIconFile`) |
-| `vectornova.ico` | Windows icon, 16 to 256 px | `apps/vectornova/build.rs` (embedded in the `.exe`) |
-| `hicolor/<size>/apps/io.github.gorgogito.vectornova.png` | Linux theme icons, 16 to 512 px; the 256 one is also the runtime icon on Windows and Linux, the 128 one the brand mark in the app bar and About box (`crates/ui-egui/src/brand.rs`) | `packaging/linux/io.github.gorgogito.vectornova.desktop` |
-| `hicolor/scalable/apps/io.github.gorgogito.vectornova.svg` | Linux scalable icon | as above |
-
-## How it reaches each OS
-
-- **macOS:** the app sets the Dock / app-switcher icon at runtime (`ViewportBuilder::with_icon`); the
-  `.app` from `cargo xtask bundle` carries `vectornova.icns`.
-- **Windows:** `build.rs` embeds `vectornova.ico` and VERSIONINFO with `winresource` (taskbar, Start
-  menu, Explorer, Alt-Tab); the runtime icon covers the title bar.
-- **Linux:** install `packaging/linux/io.github.gorgogito.vectornova.desktop` to `share/applications/` and
-  `hicolor/` to `share/icons/`. The app sets its Wayland app ID / X11 class to
-  `io.github.gorgogito.vectornova`, so the dock matches the window to the launcher.
-
-## Regenerate
-
-Edit or replace `vectornova.svg` (and `vectornova-small.svg`), then run `packaging/icons.sh`
-(needs `resvg`; `iconutil` on macOS for the `.icns`). It writes every PNG, the `.ico` (via
-`cargo xtask ico`) and the `.icns`.
+Original work drawn for NovaApps as hand-written SVG shapes. License: MIT OR Apache-2.0.
+Every file here is committed, so building and packaging need no extra tools.

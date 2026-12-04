@@ -1,8 +1,8 @@
 asset:        io.github.gorgogito.effectnova.png
-title:        EffectNova app icon, Linux hicolor 64x64
-author:       EffectNova contributors (drawing by the project owner in NovaApps)
-source:       original work
+title:        EffectNova app icon (io.github.gorgogito.effectnova.png)
+author:       NovaApps project
+source:       Original work drawn for NovaApps as hand-written SVG shapes (an animation path with keyframes)
 license:      MIT OR Apache-2.0
 license-file: assets/app-icon/LICENSE.txt
-added:        2026-10-02 by EffectNova contributors (Claude agent, app icon)
-notes:        Rendered from effectnova.svg with resvg by packaging/icons.sh.
+added:        2026-12-04
+notes:        See assets/app-icon/README.md.

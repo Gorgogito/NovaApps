@@ -1,31 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 1038.05 108" role="img" aria-label="NovaApps">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 950 128" role="img" aria-label="NovaApps">
   <title>NovaApps</title>
-  <path fill="#0b0b0c" d="M0.0,0L20.0,0L20.0,100L0.0,100Z"/>
-  <path fill="#0b0b0c" d="M60.0,0L80.0,0L80.0,100L60.0,100Z"/>
-  <path fill="#0b0b0c" d="M0.0,0L24.0,0L80.0,100L56.0,100Z"/>
-  <path fill="#0b0b0c" d="M96.0,0L116.0,0L116.0,100L96.0,100Z"/>
-  <path fill="#0b0b0c" d="M160.0,0L180.0,0L180.0,100L160.0,100Z"/>
-  <path fill="#0b0b0c" d="M116.0,0L160.0,0L160.0,20L116.0,20Z"/>
-  <path fill="#0b0b0c" d="M116.0,80L160.0,80L160.0,100L116.0,100Z"/>
-  <path fill="#0b0b0c" d="M196.0,0L218.0,0L252.0,100L230.0,100Z"/>
-  <path fill="#0b0b0c" d="M264.0,0L286.0,0L252.0,100L230.0,100Z"/>
-  <path fill="#0b0b0c" d="M336.0,0L358.0,0L324.0,100L302.0,100Z"/>
-  <path fill="#0b0b0c" d="M336.0,0L358.0,0L392.0,100L370.0,100Z"/>
-  <path fill="#0b0b0c" d="M326.0,58L368.0,58L368.0,76L326.0,76Z"/>
-  <path fill="#0b0b0c" d="M492.0,0L514.0,0L480.0,100L458.0,100Z"/>
-  <path fill="#0b0b0c" d="M492.0,0L514.0,0L548.0,100L526.0,100Z"/>
-  <path fill="#0b0b0c" d="M482.0,58L524.0,58L524.0,76L482.0,76Z"/>
-  <path fill="#0b0b0c" d="M564.0,0L584.0,0L584.0,100L564.0,100Z"/>
-  <path fill="#0b0b0c" d="M584.0,0L640.0,0L640.0,20L584.0,20Z"/>
-  <path fill="#0b0b0c" d="M584.0,42L640.0,42L640.0,62L584.0,62Z"/>
-  <path fill="#0b0b0c" d="M620.0,20L640.0,20L640.0,42L620.0,42Z"/>
-  <path fill="#0b0b0c" d="M656.0,0L676.0,0L676.0,100L656.0,100Z"/>
-  <path fill="#0b0b0c" d="M676.0,0L732.0,0L732.0,20L676.0,20Z"/>
-  <path fill="#0b0b0c" d="M676.0,42L732.0,42L732.0,62L676.0,62Z"/>
-  <path fill="#0b0b0c" d="M712.0,20L732.0,20L732.0,42L712.0,42Z"/>
-  <path fill="#0b0b0c" d="M748.0,0L824.0,0L824.0,20L748.0,20Z"/>
-  <path fill="#0b0b0c" d="M748.0,20L768.0,20L768.0,42L748.0,42Z"/>
-  <path fill="#0b0b0c" d="M748.0,40L824.0,40L824.0,60L748.0,60Z"/>
-  <path fill="#0b0b0c" d="M804.0,60L824.0,60L824.0,80L804.0,80Z"/>
-  <path fill="#0b0b0c" d="M748.0,80L824.0,80L824.0,100L748.0,100Z"/>
+  <g transform="translate(0 -12) scale(0.111511) translate(34.5 26.5)">
+<defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="32" y1="330" x2="32" y2="800"><stop offset="0" stop-color="#f70079"/><stop offset="0.68" stop-color="#fc9d02"/><stop offset="1" stop-color="#8cae74"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="32" y1="800" x2="270" y2="1024"><stop offset="0" stop-color="#8cae74"/><stop offset="0.45" stop-color="#02c0fd"/><stop offset="1" stop-color="#2f80f8"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="270" y1="1024" x2="545" y2="1024"><stop offset="0" stop-color="#2f80f8"/><stop offset="1" stop-color="#6812f0"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="787" y1="1024" x2="787" y2="660"><stop offset="0" stop-color="#6812f0"/><stop offset="0.6" stop-color="#3c64f8"/><stop offset="1" stop-color="#02c0fd"/></linearGradient>
+<linearGradient id="e" gradientUnits="userSpaceOnUse" x1="700" y1="150" x2="800" y2="360"><stop offset="0" stop-color="#f4165f"/><stop offset="1" stop-color="#fb9008"/></linearGradient>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="600" y1="300" x2="500" y2="465"><stop offset="0" stop-color="#f6384e"/><stop offset="1" stop-color="#fd9c00"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="880" y1="380" x2="840" y2="560"><stop offset="0" stop-color="#e0a70c"/><stop offset="1" stop-color="#6caf98"/></linearGradient>
+<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="610" y1="490" x2="715" y2="730"><stop offset="0" stop-color="#dfa80c"/><stop offset="1" stop-color="#02c0fd"/></linearGradient>
+<linearGradient id="i" gradientUnits="userSpaceOnUse" x1="477" y1="660" x2="477" y2="930"><stop offset="0" stop-color="#8aae7a"/><stop offset="0.45" stop-color="#06c1fb"/><stop offset="0.65" stop-color="#08b8fc"/><stop offset="1" stop-color="#3a6cf5"/></linearGradient>
+</defs>
+<path d="M422 271H270C138.6 271 32 377.6 32 509V801" fill="none" stroke="url(#a)" stroke-width="33"/>
+<path d="M32 799C32 914 138.6 1024 270 1024.5" fill="none" stroke="url(#b)" stroke-width="33"/>
+<path d="M268 1024.5H547" fill="none" stroke="url(#c)" stroke-width="33"/>
+<path d="M545 1024.5C676.4 1024.5 788 918 788 786V649" fill="none" stroke="url(#d)" stroke-width="33"/>
+<path d="M477 18C492 75 510 112 541 132C505 135 480 115 455 85Z" fill="#f70079"/>
+<path d="M335 159C385 150 425 130 450 97C448 140 432 165 402 183Z" fill="#f70079"/>
+<path d="M619 159C575 168 535 190 506 225C505 185 520 160 553 139Z" fill="#f70079"/>
+<path d="M477 303C470 260 450 215 413 190C455 188 480 205 500 238Z" fill="#f70079"/>
+<path d="M710 104C735 230 780 315 853 358C760 365 705 335 659 254Z" fill="url(#e)"/>
+<path d="M392 422C510 400 590 355 647 278C650 370 620 430 541 473Z" fill="url(#f)"/>
+<path d="M1027 422C920 442 830 485 774 566C770 470 800 405 879 372Z" fill="url(#g)"/>
+<path d="M710 741C685 620 640 530 567 486C665 480 710 515 760 592Z" fill="url(#h)"/>
+<path d="M477 650C492 737 533 778 620 793C533 808 492 849 477 936C462 849 421 808 335 793C421 778 462 737 477 650Z" fill="url(#i)"/>
+  </g>
+  <g transform="translate(160 0)" fill="none" stroke="#0b0b0c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 91V9L71 91V9" transform="translate(0 0)"/>
+    <path d="M44 9C67 9 79 26 79 50S67 91 44 91S9 74 9 50S21 9 44 9Z" transform="translate(100 0)"/>
+    <path d="M9 9L42 91L75 9" transform="translate(208 0)"/>
+    <path d="M9 91L42 9L75 91M23 62H61" transform="translate(312 0)"/>
+    <path d="M9 91L42 9L75 91M23 62H61" transform="translate(416 0)"/>
+    <path d="M9 91V9H43C73 9 73 57 43 57H9" transform="translate(520 0)"/>
+    <path d="M9 91V9H43C73 9 73 57 43 57H9" transform="translate(614 0)"/>
+    <path d="M64 19C52 4 12 5 12 29C12 52 65 46 65 71C65 96 20 98 9 80" transform="translate(708 0)"/>
+  </g>
 </svg>

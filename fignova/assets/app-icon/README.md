@@ -1,41 +1,11 @@
 # FigNova app icon
 
-A **chameleon**: an engraving portrait in profile with a curled tail, in the Nova Apps'
-owl-template framing (full-bleed field, head and body filling the tile, body running off the edges).
+A design frame with a cursor, in white on a rounded tile in the app's colour, with the NovaApps
+sparkle in the corner. Part of the NovaApps icon family (one symbol and colour per app).
 
-## Palette
+- Colours: `#17c27b` to `#06754a`.
+- 512-unit tile (`viewBox="0 0 512 512"`), `rx=112`. macOS renders pad it onto Apple's icon grid.
+- Sizes of 48 px and below use the version without the sparkle.
 
-Exactly three colours:
-
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and contours |
-| Paper | `#efe9dc` | the figure |
-| FigNova green (app colour) | `#02da96` | the full-bleed field |
-
-## Geometry
-
-A 512-unit tile (`viewBox="0 0 512 512"`), rounded square with `rx=112`, no border. The macOS
-renders pad it onto Apple's 824/1024 icon grid; Windows and Linux use the tile edge to edge, with
-its rounded corners, like the other Nova Apps.
-
-## Provenance
-
-The owner's original engraving-style drawing (1500 px, keyed to the palette), supplied for
-FigNova and vectorised with novarules `assets/logo-options/_tools/vectorize_tile.py`. The source
-image is not kept in this repo. License: see `LICENSE.txt`.
-
-## Files
-
-- `fignova.svg`: canonical master (traced at 1500 px, the source's size).
-- `fignova-small.svg`: lighter trace (traced at 1024 px); also the hicolor scalable icon.
-- `fignova-<size>.png` (16–1024): renders on the macOS grid; `packaging/macos/package.sh` builds
-  the `.icns` from them.
-- `fignova.ico`: Windows icon, 16–256 px, embedded in the `.exe` by `apps/fignova/build.rs`.
-- `hicolor/<size>/apps/io.github.gorgogito.fignova.png` (16–512) and `hicolor/scalable/...svg`:
-  Linux icon theme; the 256 px one is also the runtime window icon off macOS.
-
-## Regenerate
-
-Replace `fignova.svg` (and `fignova-small.svg`), then run `cargo xtask icon`. It needs `resvg`
-(`cargo install resvg`).
+Original work drawn for NovaApps as hand-written SVG shapes. License: MIT OR Apache-2.0.
+Every file here is committed, so building and packaging need no extra tools.
