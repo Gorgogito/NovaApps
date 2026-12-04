@@ -1,0 +1,48 @@
+[package]
+name = "vectornova-ui-egui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VectorNova egui frontend (menus, panels, tools and canvas); swappable — nothing below depends on it"
+
+[lints]
+workspace = true
+
+[dependencies]
+nova-ui = { workspace = true }
+vectornova-geom = { workspace = true }
+vectornova-color = { workspace = true }
+vectornova-doc = { workspace = true }
+vectornova-brush = { workspace = true }
+vectornova-render = { workspace = true }
+vectornova-text = { workspace = true }
+vectornova-tools = { workspace = true }
+vectornova-engine = { workspace = true }
+vectornova-svg = { workspace = true }
+vectornova-effects = { workspace = true }
+vectornova-three-d = { workspace = true }
+vectornova-plugins = { workspace = true }
+vectornova-pdf = { workspace = true }
+vectornova-cad = { workspace = true }
+vectornova-eps = { workspace = true }
+vectornova-format = { workspace = true }
+egui = { workspace = true }
+egui_extras = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# `now_ms` (src/lib.rs) reads the page's `performance.now()` with this crate in the web build. It is
+# MIT OR Apache-2.0 and already in the build through eframe.
+web-time = "1"
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+vectornova-testkit = { workspace = true }
+wat = { workspace = true }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

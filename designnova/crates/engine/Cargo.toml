@@ -1,0 +1,52 @@
+[package]
+name = "designnova-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova engine: session, documents, history, selection, command registry, tool hosting"
+
+[lints]
+workspace = true
+
+[dependencies]
+nova-print = { workspace = true }
+designnova-images = { workspace = true }
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-fonts = { workspace = true }
+designnova-compose = { workspace = true }
+designnova-render = { workspace = true }
+designnova-format = { workspace = true }
+designnova-epub = { workspace = true }
+designnova-pptx = { workspace = true }
+designnova-textimport = { workspace = true }
+designnova-pdf = { workspace = true }
+designnova-tools = { workspace = true }
+designnova-idml = { workspace = true }
+indd = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+quick-xml = { workspace = true }
+caseless = { workspace = true }
+unicode-segmentation = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+nova-atomic = { workspace = true }
+tempfile = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+same-file = { workspace = true }
+
+[dev-dependencies]
+designnova-fonts = { workspace = true, features = ["testing"] }
+zip = { workspace = true }
+hayro-syntax = "0.7.2"
+hayro-interpret = { version = "0.7.0", default-features = false, features = ["embed-fonts"] }
+hayro-cmap = "0.1"
+kurbo = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3"

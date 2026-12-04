@@ -1,0 +1,25 @@
+[package]
+name = "soundnova-mix"
+description = "SoundNova mix engine: renders a session's tracks, plugins, sends, busses and automation to audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+soundnova-time.workspace = true
+soundnova-audio-io.workspace = true
+soundnova-midi.workspace = true
+soundnova-dsp.workspace = true
+soundnova-clap-host.workspace = true
+soundnova-vst3-host.workspace = true
+soundnova-au-host.workspace = true
+soundnova-model.workspace = true
+log.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon.workspace = true
+
+[lints]
+workspace = true

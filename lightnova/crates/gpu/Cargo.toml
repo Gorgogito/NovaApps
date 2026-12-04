@@ -1,0 +1,36 @@
+[package]
+name = "lightnova-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "LightNova GPU develop pipeline: wgpu compute (WGSL) twin of the CPU pipeline, which stays the reference (L3)"
+
+[lints]
+workspace = true
+
+[dependencies]
+lightnova-denoise = { workspace = true, optional = true }
+lightnova-geom = { workspace = true }
+lightnova-color = { workspace = true }
+lightnova-raster = { workspace = true }
+lightnova-develop = { workspace = true }
+lightnova-faces = { workspace = true }
+lightnova-pipeline = { workspace = true }
+log = { workspace = true }
+
+# Native only: Metal / Vulkan / DX12 through wgpu (pure Rust; the drivers are the system's).
+# The browser build keeps the CPU pipeline (WebGPU needs async device creation: see docs/gpu-pipeline.md).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wgpu = { workspace = true }
+pollster = { workspace = true }
+bytemuck = { workspace = true }
+
+[features]
+default = []
+denoise = ["dep:lightnova-denoise", "lightnova-denoise/runtime"]
+
+[dev-dependencies]
+# tests record why they skip (`cargo xtask ci` lists the skips)
+lightnova-testkit = { workspace = true }
+lightnova-scenes = { workspace = true }
+lightnova-raw = { workspace = true }

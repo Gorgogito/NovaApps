@@ -1,0 +1,23 @@
+[package]
+name = "pdfnova-redact"
+description = "Redaction (architecture §11.2): marks, apply (glyphs, images, vectors, XObjects, annotations, fields), verification"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pdfnova-cos = { workspace = true }
+pdfnova-content = { workspace = true }
+pdfnova-fonts = { workspace = true }
+pdfnova-model = { workspace = true }
+pdfnova-forms = { workspace = true }
+pdfnova-edit = { workspace = true }
+pdfnova-annot = { workspace = true }
+pdfnova-xfa = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pdfnova-testkit = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "pdfnova-geom"
+description = "Geometry primitives for PdfNova (points, rects, page transforms)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

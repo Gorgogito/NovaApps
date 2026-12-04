@@ -1,0 +1,25 @@
+[package]
+name = "effectnova-interchange"
+description = "Premiere Pro interop through timeline interchange: Final Cut Pro 7 XML (xmeml), FCPXML, OpenTimelineIO and CMX 3600 EDL sequences to and from compositions (via filmnova-interchange)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-time = { workspace = true }
+effectnova-color = { workspace = true }
+effectnova-keyframe = { workspace = true }
+effectnova-project = { workspace = true }
+filmnova-interchange = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-time = { workspace = true }
+filmnova-geom = { workspace = true }
+filmnova-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

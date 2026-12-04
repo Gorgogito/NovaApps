@@ -1,0 +1,24 @@
+[package]
+name = "fignova-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "FigNova command line: info, export, convert, render, scripted commands, MCP server, perf"
+
+[[bin]]
+name = "fignova-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+fignova-engine = { workspace = true }
+fignova-doc = { workspace = true }
+fignova-render = { workspace = true }
+fignova-text = { workspace = true }
+fignova-svg = { workspace = true }
+fignova-format = { workspace = true }
+fignova-mcp = { workspace = true }
+serde_json = { workspace = true }

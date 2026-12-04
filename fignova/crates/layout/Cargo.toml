@@ -1,0 +1,13 @@
+[package]
+name = "fignova-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "FigNova layout: auto layout (horizontal, vertical, wrap, grid; hug/fill/fixed), constraints, layout grid geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+fignova-geom = { workspace = true }
+fignova-doc = { workspace = true }

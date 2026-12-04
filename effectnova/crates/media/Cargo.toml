@@ -1,0 +1,35 @@
+[package]
+name = "effectnova-media"
+description = "Footage import: probing, stills, image sequences, video and audio via FilmNova's pure-Rust codecs, memory-budgeted frame cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-time = { workspace = true }
+effectnova-project = { workspace = true }
+effectnova-raster = { workspace = true }
+effectnova-render = { workspace = true }
+effectnova-psd = { workspace = true }
+effectnova-svg = { workspace = true }
+effectnova-pdf = { workspace = true }
+effectnova-model = { workspace = true }
+filmnova-codecs = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-isobmff = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-time = { workspace = true }
+# AIFF import (#1428): enables the aiff reader of filmnova-codecs' symphonia.
+symphonia = { workspace = true }
+exr = { workspace = true }
+gif = { workspace = true }
+image = { workspace = true, features = ["gif", "webp", "tiff", "bmp", "exr", "tga", "hdr"] }
+rayon = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }

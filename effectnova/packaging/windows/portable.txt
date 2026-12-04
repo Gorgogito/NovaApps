@@ -1,0 +1,12 @@
+EffectNova portable mode
+
+While this file sits next to effectnova.exe, EffectNova keeps its settings, keyboard shortcuts,
+crash-recovery files, logs and plug-ins in the EffectNovaData folder beside it instead of
+%APPDATA%\EffectNova. Copy the whole folder to move EffectNova with its settings.
+
+The disk cache, media cache and conformed audio still go to %LOCALAPPDATA%\EffectNova unless
+you choose other folders in Edit > Preferences > Disk.
+
+Delete this file to use the normal per-user settings folder (%APPDATA%\EffectNova) instead.
+If EffectNovaData can't be written (for example on a read-only drive), EffectNova logs a
+warning and uses %APPDATA%\EffectNova instead.

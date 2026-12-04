@@ -1,0 +1,17 @@
+[package]
+name = "cadnova-cli"
+description = "CADNova command-line tool: info, convert, run scripts, export, commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+cadnova-engine = { workspace = true }
+cadnova-io = { workspace = true }
+cadnova-mcp = { workspace = true }
+cadnova-render = { workspace = true }
+serde_json = { workspace = true }

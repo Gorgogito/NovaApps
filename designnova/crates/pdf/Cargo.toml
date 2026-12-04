@@ -1,0 +1,31 @@
+[package]
+name = "designnova-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova PDF export (krilla): real text with embedded font subsets, CMYK/spot colour, bleed and printer's marks"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-fonts = { workspace = true }
+designnova-compose = { workspace = true }
+nova-pdf = { workspace = true, features = ["write-pdf"] }
+krilla-svg = { workspace = true }
+designnova-images = { workspace = true }
+image = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+# The placed-PDF version check names hayro's PdfVersion (krilla::pdf::Pdf::version returns it).
+hayro-syntax = "0.7.2"
+
+[dev-dependencies]
+hayro-interpret = { version = "0.7.0", default-features = false, features = ["embed-fonts"] }
+hayro-cmap = "0.1"
+kurbo = { workspace = true }
+tiff = { workspace = true }
+designnova-fonts = { workspace = true, features = ["testing"] }

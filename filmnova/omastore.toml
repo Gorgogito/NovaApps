@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["AudioVideo", "Video", "AudioVideoEditing"]
+icon = "assets/app-icon/hicolor/256x256/apps/io.github.gorgogito.filmnova.png"
+
+[linux.x86_64]
+asset = "filmnova-{version}-linux-x86_64.tar.gz"
+exec = "filmnova-{version}-linux-x86_64/bin/filmnova"
+
+[linux.aarch64]
+asset = "filmnova-{version}-linux-aarch64.tar.gz"
+exec = "filmnova-{version}-linux-aarch64/bin/filmnova"

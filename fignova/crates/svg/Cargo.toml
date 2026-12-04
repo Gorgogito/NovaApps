@@ -1,0 +1,21 @@
+[package]
+name = "fignova-svg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "FigNova SVG export (shapes, gradients, images, strokes, effects as filters, text as outlines) and import (via usvg)"
+
+[lints]
+workspace = true
+
+[dependencies]
+fignova-geom = { workspace = true }
+fignova-color = { workspace = true }
+fignova-doc = { workspace = true }
+fignova-render = { workspace = true }
+fignova-text = { workspace = true }
+fignova-pathops = { workspace = true }
+usvg = { workspace = true }
+base64 = { workspace = true }
+flate2 = { workspace = true }
+thiserror = { workspace = true }

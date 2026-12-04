@@ -1,0 +1,39 @@
+[package]
+name = "filmnova-export"
+description = "Export pipeline: parallel render → encode → mux, presets, progress/cancel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmnova-time = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-render = { workspace = true }
+filmnova-audio-dsp = { workspace = true }
+filmnova-geom = { workspace = true }
+filmnova-text = { workspace = true }
+filmnova-isobmff = { workspace = true }
+filmnova-prores = { workspace = true }
+filmnova-dnx = { workspace = true }
+filmnova-apv = { workspace = true }
+filmnova-mxf = { workspace = true }
+filmnova-aac = { workspace = true }
+filmnova-flac = { workspace = true }
+filmnova-h264enc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp"] }
+
+[dev-dependencies]
+filmnova-testkit = { workspace = true }
+filmnova-codecs = { workspace = true }

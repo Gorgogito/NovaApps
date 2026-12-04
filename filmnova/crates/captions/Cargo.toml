@@ -1,0 +1,21 @@
+[package]
+name = "filmnova-captions"
+description = "FilmNova captions: SRT, WebVTT, SCC, MCC, EBU STL and TTML/IMSC1/DFXP import/export, caption layout and burn-in rasterisation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmnova-time = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-text = { workspace = true }
+thiserror = { workspace = true }
+roxmltree = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

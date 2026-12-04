@@ -1,0 +1,16 @@
+[package]
+name = "pdfnova-preflight"
+description = "Standards: verify PDF/A (ISO 19005) conformance and convert documents to PDF/A-2b or 3b"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pdfnova-content = { workspace = true }
+pdfnova-cos = { workspace = true }
+pdfnova-model = { workspace = true }

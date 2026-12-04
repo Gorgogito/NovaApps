@@ -1,0 +1,39 @@
+[package]
+name = "effectnova-engine"
+description = "The EffectNova engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-time = { workspace = true }
+effectnova-geom = { workspace = true }
+effectnova-color = { workspace = true }
+effectnova-keyframe = { workspace = true }
+effectnova-project = { workspace = true }
+effectnova-raster = { workspace = true }
+effectnova-path = { workspace = true }
+effectnova-text = { workspace = true }
+effectnova-effects = { workspace = true }
+effectnova-render = { workspace = true }
+effectnova-segment = { workspace = true }
+effectnova-track = { workspace = true }
+effectnova-model = { workspace = true }
+effectnova-lottie = { workspace = true }
+effectnova-interchange = { workspace = true }
+effectnova-psd = { workspace = true }
+kurbo = { workspace = true }
+effectnova-svg = { workspace = true }
+effectnova-pdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+web-time = { workspace = true }
+exr = { workspace = true }

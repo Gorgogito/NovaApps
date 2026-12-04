@@ -1,0 +1,20 @@
+# Nightly backup of fignova-server's data directory (an example; docs/server.md, "Backups").
+# install.sh installs it with fignova-backup.timer; turn it on with
+#   sudo systemctl enable --now fignova-backup.timer
+# It checks there is room for the copy (twice the data directory's size free), stops the server
+# for the few seconds the copy takes (apps reconnect on their own), writes
+# /var/backups/fignova-server/fignova-YYYY-MM-DD.tar.gz (readable by root only) and keeps the last
+# 7 days. The archives hold every file, the addresses files came from, the reports and the server
+# key: keep them, and any copy off the machine, as private as the server itself.
+
+[Unit]
+Description=Back up fignova-server's data directory
+After=fignova-server.service
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+# `$$` and `%%` are a literal `$` and `%` for the shell (systemd expands the single ones).
+ExecStart=/bin/sh -ec 'dir=/var/backups/fignova-server; install -d -m 700 "$$dir"; need=$$(du -sk /var/lib/fignova-server | cut -f1); free=$$(df -k --output=avail "$$dir" | tail -n 1); if [ "$$free" -lt $$((need * 2)) ]; then echo "not enough free space for a backup ($$free KiB free, $$need KiB of data)" >&2; exit 1; fi; systemctl stop fignova-server; trap "systemctl start fignova-server" EXIT; tar -C /var/lib -czf "$$dir/fignova-$$(date +%%F).tar.gz" fignova-server; find "$$dir" -name "fignova-*.tar.gz" -mtime +7 -delete'

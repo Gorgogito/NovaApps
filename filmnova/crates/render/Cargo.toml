@@ -1,0 +1,31 @@
+[package]
+name = "filmnova-render"
+description = "Sequence evaluation and CPU reference compositor (linear-light premultiplied f32)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmnova-time = { workspace = true }
+filmnova-geom = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-audio-dsp = { workspace = true }
+filmnova-captions = { workspace = true }
+filmnova-text = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Thread CPU clock for load-robust performance tests.
+[target.'cfg(unix)'.dev-dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "time"] }

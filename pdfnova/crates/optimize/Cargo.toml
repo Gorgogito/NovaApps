@@ -1,0 +1,23 @@
+[package]
+name = "pdfnova-optimize"
+description = "The PDF Optimizer: image downsampling and recompression, discarding objects, clean-up"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pdfnova-cos = { workspace = true }
+pdfnova-content = { workspace = true }
+pdfnova-model = { workspace = true }
+pdfnova-annot = { workspace = true }
+thiserror.workspace = true
+# JPEG decoding (zune-jpeg) and encoding, and bicubic resampling; already in the tree.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[dev-dependencies]
+pdfnova-render = { workspace = true }

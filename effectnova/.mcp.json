@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "effectnova": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "effectnova-cli", "--", "mcp", "--demo"]
+    },
+    "effectnova-app": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "effectnova-cli", "--", "mcp", "--bridge", "9877"]
+    }
+  }
+}

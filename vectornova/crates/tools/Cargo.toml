@@ -1,0 +1,25 @@
+[package]
+name = "vectornova-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VectorNova tool state machines: pointer events in, commands and overlays out"
+
+[lints]
+workspace = true
+
+[dependencies]
+vectornova-geom = { workspace = true }
+vectornova-color = { workspace = true }
+vectornova-doc = { workspace = true }
+vectornova-pathops = { workspace = true }
+vectornova-effects = { workspace = true }
+vectornova-text = { workspace = true }
+kurbo = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true }
+# The tests lay type out in the bundled fonts (the workspace leaves turning them on to the engine).
+vectornova-text = { workspace = true, features = ["test-fonts", "bundled-fonts"] }

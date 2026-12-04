@@ -1,0 +1,51 @@
+[package]
+name = "filmnova-engine"
+description = "FilmNova engine façade: session, command registry, history, media pool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Speech-to-text with Whisper (candle, CPU). Off by default and in wasm builds.
+whisper = ["filmnova-speech/whisper"]
+# Speech-model downloads over HTTPS.
+speech-download = ["filmnova-speech/download"]
+# Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
+neural-voices = ["filmnova-tts/kokoro", "speech-download"]
+
+[dependencies]
+filmnova-time = { workspace = true }
+filmnova-geom = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-codecs = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-edit = { workspace = true }
+filmnova-render = { workspace = true }
+filmnova-scopes = { workspace = true }
+filmnova-text = { workspace = true }
+filmnova-audio-dsp = { workspace = true }
+filmnova-export = { workspace = true }
+filmnova-mxf = { workspace = true }
+filmnova-format = { workspace = true }
+filmnova-interchange = { workspace = true }
+filmnova-captions = { workspace = true }
+filmnova-speech = { workspace = true }
+filmnova-tts = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+
+[dev-dependencies]
+filmnova-testkit = { workspace = true }
+filmnova-dng = { workspace = true, features = ["writer"] }
+filmnova-isobmff = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }

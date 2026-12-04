@@ -1,0 +1,41 @@
+[package]
+name = "lightnova-ui-egui"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+description = "LightNova egui frontend (Lightroom-style UI); swappable — nothing below depends on it (L5)"
+
+[lints]
+workspace = true
+
+[dependencies]
+nova-ui = { workspace = true }
+lightnova-geom = { workspace = true }
+lightnova-meta = { workspace = true }
+lightnova-color = { workspace = true }
+lightnova-raster = { workspace = true }
+lightnova-develop = { workspace = true }
+lightnova-pipeline = { workspace = true }
+lightnova-catalog = { workspace = true }
+web-time = { workspace = true }
+lightnova-engine = { workspace = true }
+lightnova-slideshow = { workspace = true }
+lightnova-preview = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+# tests record why they skip (`cargo xtask ci` lists the skips)
+lightnova-testkit = { workspace = true }
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+lightnova-denoise = { workspace = true, features = ["runtime"] }
+lightnova-codecs = { workspace = true }
+lightnova-faces = { workspace = true }
+lightnova-merge = { workspace = true }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

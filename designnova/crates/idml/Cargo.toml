@@ -1,0 +1,21 @@
+[package]
+name = "designnova-idml"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova IDML (InDesign Markup Language) import and export"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+quick-xml = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+designnova-compose = { workspace = true }

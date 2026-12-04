@@ -1,0 +1,38 @@
+[package]
+name = "effectnova-export"
+description = "Render Queue jobs and output modules: H.264 MP4 (+AAC), ProRes and uncompressed MOV (+PCM) via FilmNova, HEVC / AV1 MP4 (+AAC) and WebM (VP9 or AV1 + Opus) via EffectNova encoders, PNG/JPEG/TIFF/EXR sequences, animated GIF, WAV/AIFF"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-time = { workspace = true }
+effectnova-project = { workspace = true }
+effectnova-raster = { workspace = true }
+effectnova-render = { workspace = true }
+filmnova-h264enc = { workspace = true }
+filmnova-prores = { workspace = true }
+filmnova-aac = { workspace = true }
+filmnova-isobmff = { workspace = true }
+effectnova-opusenc = { workspace = true }
+effectnova-vp9enc = { workspace = true }
+effectnova-hevcenc = { workspace = true }
+effectnova-av1enc = { workspace = true }
+image = { workspace = true, features = ["png", "jpeg", "tiff", "exr"] }
+gif = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+effectnova-media = { workspace = true }
+effectnova-effects = { workspace = true }
+effectnova-color = { workspace = true }
+filmnova-opus = { workspace = true }
+filmnova-vp9 = { workspace = true }
+effectnova-keyframe = { workspace = true }

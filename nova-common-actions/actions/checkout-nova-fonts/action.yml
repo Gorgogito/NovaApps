@@ -1,0 +1,23 @@
+name: "Check out nova-fonts"
+description: "Checks out the Gorgogito/NovaApps repository if a ref is specified"
+
+inputs:
+  ref:
+    description: "The git commit SHA or ref of Gorgogito/NovaApps"
+    required: false
+    default: ""
+  path:
+    description: "Directory path to check out nova-fonts into"
+    required: false
+    default: "nova-fonts"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Check out nova-fonts
+      if: inputs.ref != ''
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: Gorgogito/NovaApps
+        ref: ${{ inputs.ref }}
+        path: ${{ inputs.path }}

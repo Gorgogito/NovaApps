@@ -1,0 +1,38 @@
+[package]
+name = "soundnova-ui-egui"
+description = "SoundNova's egui user interface: Edit and Mix windows, transport, dialogs, control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+repository.workspace = true
+
+[dependencies]
+nova-ui.workspace = true
+soundnova-time.workspace = true
+soundnova-audio-io.workspace = true
+soundnova-midi.workspace = true
+soundnova-dsp.workspace = true
+soundnova-clap-host.workspace = true
+soundnova-vst3-host.workspace = true
+soundnova-au-host.workspace = true
+soundnova-model.workspace = true
+soundnova-mix.workspace = true
+soundnova-engine.workspace = true
+soundnova-playback.workspace = true
+soundnova-video.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+image.workspace = true
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

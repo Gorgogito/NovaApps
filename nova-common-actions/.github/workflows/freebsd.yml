@@ -1,0 +1,115 @@
+name: "FreeBSD"
+
+on:
+  workflow_call:
+    inputs:
+      nova-fonts-ref:
+        description: "The commit ref for Gorgogito/NovaApps (optional)"
+        type: string
+        required: false
+        default: ""
+      require-nova-fonts:
+        description: "Require the supplied nova-fonts checkout during builds and tests"
+        type: boolean
+        required: false
+        default: false
+      freebsd-release:
+        description: "FreeBSD OS release version to run in the VM"
+        type: string
+        required: false
+        default: "15.1-STABLE"
+      cargo-test-extra-args:
+        description: "Extra arguments to append to cargo test (optional)"
+        type: string
+        required: false
+        default: ""
+      cargo-build-extra-args:
+        description: "Extra arguments to append to cargo build (optional)"
+        type: string
+        required: false
+        default: ""
+      skip-tests:
+        description: "Skip running tests (e.g. if the VM lacks GPU/oracle dependencies)"
+        type: boolean
+        required: false
+        default: false
+      run-package-check:
+        description: "Run packaging/freebsd/package.sh and verify produced tarball"
+        type: boolean
+        required: false
+        default: false
+      custom-test-command:
+        description: "Custom test commands to run instead of default cargo test"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  freebsd:
+    name: FreeBSD 15 (build + test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - name: Build and test in a FreeBSD VM
+        uses: vmactions/freebsd-vm@c46abacb49f09938ca4e1702d15d836285d694cc # v1.5.9
+        with:
+          release: ${{ inputs.freebsd-release == '15.1-STABLE' && '15.1' || inputs.freebsd-release }}
+          usesh: true
+          cpu: 4
+          mem: 12288
+          copyback: false
+          prepare: |
+            pkg install -y bash git curl pkgconf cmake python3 libxkbcommon wayland libX11 libXcursor libXrandr libXi libxcb mesa-libs vulkan-loader gtk3 fontconfig freetype2 alsa-lib dejavu
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+          run: |
+            . "$HOME/.cargo/env"
+            git config --global --add safe.directory "*"
+            rustc --version
+            if [ -d nova-fonts ]; then
+              export NOVA_FONTS_DIR="$PWD/nova-fonts"
+            fi
+            if [ "${{ inputs.require-nova-fonts }}" = "true" ]; then
+              if [ ! -d nova-fonts ]; then
+                echo "error: required nova-fonts checkout is missing" >&2
+                exit 1
+              fi
+              export NOVA_FONTS_REQUIRED=1
+            fi
+            CARGO_PROFILE_DEV_DEBUG=0 cargo build --workspace --all-targets --locked ${{ inputs.cargo-build-extra-args }}
+            if [ "${{ inputs.skip-tests }}" != "true" ]; then
+              if [ "${{ inputs.custom-test-command != '' }}" = "true" ]; then
+                # Isolate the command list: an early failure in an && chain must not
+                # be hidden by a later successful packaging command in this script.
+                sh -eu <<'NOVA_CUSTOM_TESTS' || exit "$?"
+            ${{ inputs.custom-test-command }}
+            NOVA_CUSTOM_TESTS
+              else
+                CARGO_PROFILE_DEV_DEBUG=0 cargo test --workspace --locked ${{ inputs.cargo-test-extra-args }}
+              fi
+            fi
+            if [ "${{ inputs.run-package-check }}" = "true" ]; then
+              if [ ! -f packaging/freebsd/package.sh ]; then
+                echo "error: requested FreeBSD packaging script is missing" >&2
+                exit 1
+              fi
+              rm -rf target/debug
+              CARGO_BUILD_JOBS=4 bash packaging/freebsd/package.sh
+              # Check every produced archive; an unmatched glob or unreadable tarball
+              # must fail instead of turning a requested package check into a no-op.
+              for archive in dist/release/*-freebsd-x86_64.tar.gz; do
+                if [ ! -f "$archive" ]; then
+                  echo "error: no FreeBSD x86_64 package was produced" >&2
+                  exit 1
+                fi
+                tar -tzf "$archive"
+              done
+            fi

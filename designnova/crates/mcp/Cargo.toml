@@ -1,0 +1,20 @@
+[package]
+name = "designnova-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-engine = { workspace = true }
+designnova-render = { workspace = true }
+designnova-tools = { workspace = true }
+designnova-geom = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true }

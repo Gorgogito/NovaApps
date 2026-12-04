@@ -1,0 +1,39 @@
+[package]
+name = "lightnova-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "LightNova command-line tool: headless render, command listing and the MCP server"
+
+[[bin]]
+name = "lightnova-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+lightnova-engine = { workspace = true }
+lightnova-denoise = { workspace = true }
+lightnova-sysmem = { workspace = true }
+lightnova-mcp = { workspace = true }
+lightnova-ui-egui = { workspace = true }
+lightnova-codecs = { workspace = true }
+lightnova-raster = { workspace = true }
+lightnova-merge = { workspace = true }
+serde_json = { workspace = true }
+dhat = { workspace = true, optional = true }
+
+[features]
+default = ["denoise"]
+denoise = ["lightnova-engine/denoise"]
+rawnind-model = ["denoise", "lightnova-engine/rawnind-model"]
+# Heap profiling: `cargo run --release -p lightnova-cli --features dhat-heap -- snapshot …` counts
+# every allocation (live/peak bytes in `library.memory` / `ui.inspect`) and writes dhat-heap.json
+# (open it in DHAT's viewer: allocation sites by bytes at the peak). Slows allocation-heavy work.
+dhat-heap = ["dep:dhat"]
+
+# Open HEIC/HEIF photos (the optional lightnova-heif crate). Not default so distributors choose
+# it (HEVC patents); build with `--features heif` to include it.
+heif = ["lightnova-codecs/heif"]

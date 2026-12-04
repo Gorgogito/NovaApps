@@ -1,0 +1,20 @@
+[package]
+name = "effectnova-automation"
+description = "EffectNova MCP server (JSON-RPC 2.0 over stdio) over a headless session or bridged to the running app's control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-engine = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+image = { workspace = true }
+
+[dev-dependencies]
+effectnova-script = { workspace = true }
+effectnova-host = { workspace = true }

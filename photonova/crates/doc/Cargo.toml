@@ -1,0 +1,15 @@
+[package]
+name = "photonova-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+photonova-geom = { workspace = true }
+photonova-color = { workspace = true }
+photonova-raster = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,23 @@
+[package]
+name = "designnova-images"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova placed-graphic decoding: raster formats (PNG, JPEG, GIF, WebP, TIFF, BMP, PSD) and SVG"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-color = { workspace = true }
+designnova-fonts = { workspace = true }
+image = { workspace = true }
+tiff = { workspace = true }
+resvg = { workspace = true }
+log = { workspace = true }
+nova-cms = { workspace = true }
+zune-core = { version = "0.5", default-features = false }
+zune-jpeg = "0.5"
+
+[dev-dependencies]
+designnova-fonts = { workspace = true, features = ["testing"] }

@@ -1,0 +1,62 @@
+[package]
+name = "lightnova-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "LightNova engine: session, command registry, history, render jobs, view-models (L4)"
+
+[lints]
+workspace = true
+
+[dependencies]
+lightnova-geom = { workspace = true }
+lightnova-color = { workspace = true }
+lightnova-raster = { workspace = true }
+lightnova-develop = { workspace = true }
+lightnova-scenes = { workspace = true }
+lightnova-pipeline = { workspace = true }
+lightnova-gpu = { workspace = true }
+lightnova-catalog = { workspace = true }
+web-time = { workspace = true }
+lightnova-preview = { workspace = true }
+lightnova-codecs = { workspace = true }
+lightnova-raw = { workspace = true }
+lightnova-denoise-core = { workspace = true }
+lightnova-denoise = { workspace = true, optional = true }
+lightnova-meta = { workspace = true }
+lightnova-lensdb = { workspace = true }
+lightnova-faces = { workspace = true }
+miniz_oxide = { workspace = true }
+lightnova-merge = { workspace = true }
+lightnova-geocode = { workspace = true }
+lightnova-slideshow = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+ab_glyph = { workspace = true }
+# Apply the font’s vertical substitutions and origins to Japanese watermarks.
+harfrust = { version = "0.12", default-features = false, features = ["std"] }
+unicode-segmentation = "1.13"
+lightnova-segment = { workspace = true, optional = true }
+
+# model downloads run natively only (the web build fetches no models)
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+lightnova-fetch = { workspace = true }
+
+[features]
+# AI masks with SAM 3 (Object / Describe). Off for the web and CLI builds.
+sam = ["dep:lightnova-segment"]
+denoise = ["dep:lightnova-denoise", "lightnova-denoise/runtime", "lightnova-gpu/denoise"]
+rawnind-model = ["denoise", "lightnova-denoise/rawnind-model", "lightnova-denoise-core/rawnind-model"]
+
+[dev-dependencies]
+# tests record why they skip (`cargo xtask ci` lists the skips)
+lightnova-testkit = { workspace = true }
+# HDR JPEG XL tests read the file's colour encoding
+jxl-oxide = { workspace = true }
+# Lossless synthetic HEIC files (the import test; decoded when the codecs' `heif` feature is on).
+lightnova-heif = { workspace = true, features = ["testdata"] }
+libc = { workspace = true }
+lightnova-tiff = { workspace = true }

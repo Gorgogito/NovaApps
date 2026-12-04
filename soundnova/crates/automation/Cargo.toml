@@ -1,0 +1,17 @@
+[package]
+name = "soundnova-automation"
+description = "SoundNova agent control: MCP server (stdio JSON-RPC), headless engine backend and control-channel client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+soundnova-engine.workspace = true
+soundnova-time.workspace = true
+serde_json.workspace = true
+log.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "effectnova-cli"
+description = "EffectNova headless CLI: render frames and sequences, run commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "effectnova-cli"
+path = "src/main.rs"
+
+[dependencies]
+effectnova-engine = { workspace = true }
+effectnova-host = { workspace = true }
+effectnova-automation = { workspace = true }
+effectnova-ui-egui = { workspace = true }
+effectnova-render = { workspace = true }
+effectnova-gpu = { workspace = true }
+effectnova-time = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+cpu-time = "1"

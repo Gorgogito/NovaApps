@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=FigNova
+GenericName=Interface Design Tool
+Comment=Design and prototype user interfaces
+Exec=fignova %U
+TryExec=fignova
+Icon=io.github.gorgogito.fignova
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.gorgogito.fignova
+Categories=Graphics;2DGraphics;VectorGraphics;X-Design;
+Keywords=design;interface;ui;ux;prototype;wireframe;mockup;vector;layout;components;
+MimeType=application/x-fignova;image/svg+xml;image/png;image/jpeg;x-scheme-handler/fignova;

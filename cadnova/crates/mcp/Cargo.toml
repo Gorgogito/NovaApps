@@ -1,0 +1,16 @@
+[package]
+name = "cadnova-mcp"
+description = "CADNova MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cadnova-engine = { workspace = true }
+cadnova-render = { workspace = true }
+cadnova-io = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }

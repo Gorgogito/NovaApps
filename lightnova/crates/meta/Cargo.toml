@@ -1,0 +1,19 @@
+[package]
+name = "lightnova-meta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "LightNova metadata: EXIF, XMP, IPTC (L1)"
+
+[lints]
+workspace = true
+
+[dependencies]
+lightnova-tiff = { workspace = true }
+lightnova-geom = { workspace = true }
+serde = { workspace = true }
+quick-xml = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde_json = { workspace = true }

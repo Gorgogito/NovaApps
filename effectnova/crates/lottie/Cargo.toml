@@ -1,0 +1,25 @@
+[package]
+name = "effectnova-lottie"
+description = "Lottie JSON import and export: compositions, precomps, shape/solid/null/image/text layers, keyframes with temporal and spatial easing, masks, track mattes and a few effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+effectnova-time = { workspace = true }
+effectnova-color = { workspace = true }
+effectnova-keyframe = { workspace = true }
+effectnova-project = { workspace = true }
+effectnova-path = { workspace = true }
+effectnova-text = { workspace = true }
+effectnova-effects = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+effectnova-render = { workspace = true }

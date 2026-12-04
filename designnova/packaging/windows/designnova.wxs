@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DesignNova MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+
+    wix build designnova.wxs installer-ui.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
+
+  Per-machine install into Program Files, a Start Menu shortcut, `.designnova` owned by
+  DesignNova, and DesignNova offered under "Open with" for IDML (without taking over the user's
+  default app for it).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="DesignNova"
+      Manufacturer="Learning Machines LLC"
+      Version="$(var.Version)"
+      UpgradeCode="49E87D30-BB68-4896-AA1D-F45C833CFC3C"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="DesignNova page layout and publishing" Manufacturer="Learning Machines LLC" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of DesignNova is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="DesignnovaIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="DesignnovaIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Gorgogito/NovaApps" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/Gorgogito/NovaApps" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/Gorgogito/NovaApps" />
+
+    <!-- Shared native setup UI, including install/uninstall completion. -->
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="DesignNova" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="DesignNova" Level="1">
+      <ComponentGroupRef Id="DesignnovaFiles" />
+      <ComponentGroupRef Id="CraftInstallerSettings" />
+    </Feature>
+    <!-- Shared full UI; app installation policy remains below. -->
+    <UIRef Id="CraftInstallerUI" />
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="DesignnovaFiles" Directory="INSTALLFOLDER">
+      <Component Id="DesignnovaApp" Guid="DE018EF3-EE87-4E36-9F76-0B7B060A195E">
+        <File Id="DesignnovaExe" Source="$(var.BinDir)\designnova.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="DesignNova"
+              Description="DesignNova page layout and publishing" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+              Icon="DesignnovaIcon.ico" IconIndex="0" />
+        </File>
+
+        <!-- .designnova: DesignNova's own format; DesignNova is its default app. -->
+        <ProgId Id="Designnova.Document" Description="DesignNova Document" Icon="DesignnovaExe" IconIndex="0">
+          <Extension Id="designnova" ContentType="application/x-designnova">
+            <Verb Id="open" Command="Open" TargetFile="DesignnovaExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- IDML: offered under "Open with", never forced as the default. -->
+        <ProgId Id="Designnova.Idml" Description="IDML Document" Icon="DesignnovaExe" IconIndex="0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Designnova.Idml\shell\open\command" Value="&quot;[#DesignnovaExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.idml\OpenWithProgids" Name="Designnova.Idml" Value="" Type="string" />
+
+        <!-- "Open with" app list and the Run dialog (Win+R "designnova"). -->
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe" Name="FriendlyAppName" Value="DesignNova" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe\shell\open\command" Value="&quot;[#DesignnovaExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe\SupportedTypes" Name=".designnova" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe\SupportedTypes" Name=".idml" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\designnova.exe" Value="[#DesignnovaExe]" Type="string" />
+      </Component>
+
+      <Component Id="DesignnovaCli">
+        <File Id="DesignnovaCliExe" Source="$(var.BinDir)\designnova-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

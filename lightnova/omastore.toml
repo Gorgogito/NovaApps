@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["Graphics", "Photography"]
+icon = "assets/app-icon/hicolor/256x256/apps/io.github.gorgogito.lightnova.png"
+
+[linux.x86_64]
+asset = "lightnova-{version}-linux-x86_64.tar.gz"
+exec = "lightnova-{version}-linux-x86_64/bin/lightnova"
+
+[linux.aarch64]
+asset = "lightnova-{version}-linux-aarch64.tar.gz"
+exec = "lightnova-{version}-linux-aarch64/bin/lightnova"

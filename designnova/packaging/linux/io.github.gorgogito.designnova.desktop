@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=DesignNova
+GenericName=Page Layout
+Comment=Lay out magazines, books and print documents
+Exec=designnova %F
+TryExec=designnova
+Icon=io.github.gorgogito.designnova
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.gorgogito.designnova
+Categories=Graphics;Publishing;
+MimeType=application/x-designnova;application/vnd.adobe.indesign-idml-package;
+Keywords=layout;page;desktop publishing;dtp;magazine;book;indesign;idml;typesetting;

@@ -1,0 +1,48 @@
+[package]
+name = "filmnova-codecs"
+description = "Container + codec hub: MP4/MOV, Matroska, MXF, Ogg and MPEG TS/PS sources, image sequences, GOP-aware seeking, decoder registry, audio decoding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmnova-time = { workspace = true }
+filmnova-color = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-media = { workspace = true }
+filmnova-avi = { workspace = true }
+filmnova-isobmff = { workspace = true }
+filmnova-matroska = { workspace = true }
+filmnova-mxf = { workspace = true }
+filmnova-mpegts = { workspace = true }
+filmnova-mpeg2v = { workspace = true }
+filmnova-ac3 = { workspace = true }
+filmnova-mpa = { workspace = true }
+filmnova-ogg = { workspace = true }
+filmnova-bitstream = { workspace = true }
+filmnova-h264 = { workspace = true }
+filmnova-hevc = { workspace = true }
+filmnova-vp8 = { workspace = true }
+filmnova-vp9 = { workspace = true }
+filmnova-prores = { workspace = true }
+filmnova-dnx = { workspace = true }
+filmnova-av1 = { workspace = true }
+filmnova-apv = { workspace = true }
+filmnova-aac = { workspace = true }
+filmnova-opus = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+# Decode timing counters (`gop_stats`); std's Instant panics on wasm32.
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+# Bootstrap audio decoding (MPL-2.0, used unmodified); replaced by own decoders over time.
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "mp1", "mp2", "mp3", "flac", "alac", "pcm", "wav", "aiff", "ogg", "vorbis", "isomp4"] }
+
+[dev-dependencies]
+filmnova-testkit = { workspace = true }
+serde_json = { workspace = true }

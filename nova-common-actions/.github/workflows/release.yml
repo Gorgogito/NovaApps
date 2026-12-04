@@ -1,0 +1,921 @@
+name: "Release"
+
+on:
+  workflow_call:
+    inputs:
+      app-name:
+        description: "Application repository name (e.g. photonova, cadnova)"
+        type: string
+        required: true
+      app-title:
+        description: "Application display name (e.g. PhotoNova, CADNova)"
+        type: string
+        required: true
+      nova-fonts-ref:
+        description: "Git ref for Gorgogito/NovaApps embedded font assets (optional)"
+        type: string
+        required: false
+        default: ""
+      web-nova-fonts:
+        description: "Build the web release with nova-fonts too (NOVA_FONTS_DIR); needs nova-fonts-ref. Off by default: each app's build.rs picks which fonts its web build embeds"
+        type: boolean
+        required: false
+        default: false
+      version:
+        description: "Version override for a test run (empty: read from Cargo.toml)"
+        type: string
+        required: false
+        default: ""
+      has-web:
+        description: "Whether to build the WebAssembly (wasm) release"
+        type: boolean
+        required: false
+        default: true
+      has-riscv64:
+        description: "Whether to build the Linux riscv64 release"
+        type: boolean
+        required: false
+        default: true
+      has-freebsd:
+        description: "Whether to build the FreeBSD release"
+        type: boolean
+        required: false
+        default: true
+      wix-version:
+        description: "Version of WiX tool to install"
+        type: string
+        required: false
+        default: "5.0.2"
+      nfpm-version:
+        description: "Version of nfpm tool to install"
+        type: string
+        required: false
+        default: "2.47.0"
+      trunk-version:
+        description: "Version of trunk tool to install"
+        type: string
+        required: false
+        default: "0.21.14"
+      freebsd-release:
+        description: "FreeBSD OS version to run in VM"
+        type: string
+        required: false
+        default: "15.1-STABLE"
+      has-server:
+        description: "Whether to build and release the headless Linux server"
+        type: boolean
+        required: false
+        default: false
+
+    secrets:
+      APPLE_CERTIFICATE:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      KEYCHAIN_PASSWORD:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      WINDOWS_CERTIFICATE:
+        required: false
+      WINDOWS_CERTIFICATE_PASSWORD:
+        required: false
+      AZURE_TENANT_ID:
+        required: false
+      AZURE_CLIENT_ID:
+        required: false
+      AZURE_CLIENT_SECRET:
+        required: false
+      AZURE_SIGNING_ENDPOINT:
+        required: false
+      AZURE_SIGNING_ACCOUNT:
+        required: false
+      AZURE_CERT_PROFILE:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    timeout-minutes: 10
+    name: version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      date: ${{ steps.v.outputs.date }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: v
+        name: Resolve version
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/resolve-version@main
+        with:
+          input-version: ${{ inputs.version }}
+          app-title: ${{ inputs.app-title }}
+
+  macos:
+    timeout-minutes: 90
+    name: macOS universal
+    needs: version
+    runs-on: macos-15-xlarge
+    environment: release
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      # A signed job reads only the secrets the caller lists in its `secrets:` block; values come
+      # from the repo's `release` environment. An unlisted name is empty, and the app's packaging
+      # would then warn and ship unsigned, so on the release branch fail here instead.
+      - name: Require signing secrets on the release branch
+        if: github.ref == 'refs/heads/release'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=""
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD KEYCHAIN_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::macOS release builds must be signed and notarized, but these secrets are empty:$missing. List them in the caller's secrets: block and set them in the repo's release environment."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-macos-universal
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VERSION"
+      - name: Import signing certificate
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: packaging/macos/import-cert.sh
+      - name: Build, sign, notarize
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          NOVA_FONTS_DIR: ${{ github.workspace }}/nova-fonts
+          NOVA_FONTS_REQUIRED: "1"
+        run: packaging/macos/package.sh --arch universal
+      - name: Verify signatures and notarization
+        if: hashFiles('packaging/macos/verify.sh') != ''
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: packaging/macos/verify.sh --arch universal
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-macos
+          path: dist/release/*
+          if-no-files-found: error
+      - name: Remove temporary keychain
+        if: always()
+        run: |
+          if [ -n "${MACOS_KEYCHAIN:-}" ]; then security delete-keychain "$MACOS_KEYCHAIN" || true; fi
+
+  windows:
+    timeout-minutes: 90
+    name: Windows ${{ matrix.arch }}
+    needs: version
+    runs-on: windows-latest
+    environment: release
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc }
+          - { arch: x86, target: i686-pc-windows-msvc }
+          - { arch: arm64, target: aarch64-pc-windows-msvc }
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      # See the macOS job: unlisted secrets are empty, and the build would ship unsigned.
+      # Signing needs either the PFX pair or all six Azure Trusted Signing values.
+      - name: Require signing secrets on the release branch
+        if: github.ref == 'refs/heads/release'
+        shell: bash
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+        run: |
+          if [ -n "$WINDOWS_CERTIFICATE" ] && [ -n "$WINDOWS_CERTIFICATE_PASSWORD" ]; then exit 0; fi
+          missing=""
+          for name in AZURE_TENANT_ID AZURE_CLIENT_ID AZURE_CLIENT_SECRET AZURE_SIGNING_ENDPOINT AZURE_SIGNING_ACCOUNT AZURE_CERT_PROFILE; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Windows release builds must be signed, but there is no WINDOWS_CERTIFICATE pair and these Azure Trusted Signing secrets are empty:$missing. List them in the caller's secrets: block and set them in the repo's release environment."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-windows-${{ matrix.arch }}
+      - name: Apply version override
+        if: inputs.version != ''
+        shell: bash
+        run: cargo xtask version set "$VERSION"
+      - name: Install WiX
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/install-wix@main
+        with:
+          wix-version: ${{ inputs.wix-version }}
+      - name: Build, sign, package
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+          NOVA_FONTS_DIR: ${{ github.workspace }}/nova-fonts
+          NOVA_FONTS_REQUIRED: "1"
+        run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-windows-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+
+  linux:
+    timeout-minutes: 90
+    name: Linux ${{ matrix.arch }}
+    needs: version
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-22.04, deb: amd64 }
+          - { arch: aarch64, runner: ubuntu-22.04-arm, deb: arm64 }
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - uses: Gorgogito/NovaApps/nova-common-actions/actions/install-linux-deps@main
+        with:
+          deb-arch: ${{ matrix.deb }}
+          nfpm-version: ${{ inputs.nfpm-version }}
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-linux-${{ matrix.arch }}
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VERSION"
+      - name: Build and package (AppImage, deb, rpm, tar.gz)
+        env:
+          NOVA_FONTS_DIR: ${{ github.workspace }}/nova-fonts
+          NOVA_FONTS_REQUIRED: "1"
+        run: packaging/linux/package.sh
+      - name: Check the packages
+        run: |
+          dpkg-deb --info dist/release/*.deb || true
+          dpkg-deb --contents dist/release/*.deb | grep -E 'usr/bin/|metainfo|applications' || true
+          for appimage in dist/release/*.AppImage; do
+            if [ -f "$appimage" ]; then
+              chmod +x "$appimage"
+              APPIMAGE_EXTRACT_AND_RUN=1 "$appimage" --version || true
+            fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+
+  flatpak:
+    timeout-minutes: 90
+    name: Flatpak ${{ matrix.arch }}
+    needs: [version, linux]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: dist/linux
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder librsvg2-common
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build the Flatpak bundle
+        run: |
+          tarball=$(find dist/linux -name "*-linux-${{ matrix.arch }}.tar.gz" -print -quit 2>/dev/null)
+          packaging/linux/flatpak-bundle.sh "$tarball"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-flatpak-${{ matrix.arch }}
+          path: dist/release/*.flatpak
+          if-no-files-found: error
+
+  freebsd:
+    name: FreeBSD x86_64
+    if: inputs.has-freebsd
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - name: Build and package in a FreeBSD VM
+        uses: vmactions/freebsd-vm@c46abacb49f09938ca4e1702d15d836285d694cc # v1.5.9
+        with:
+          release: ${{ inputs.freebsd-release == '15.1-STABLE' && '15.1' || inputs.freebsd-release }}
+          usesh: true
+          cpu: 4
+          mem: 12288
+          envs: "VERSION BUILD_DATE BUILD_SHA INPUT_VERSION CADNOVA_VERSION CADNOVA_BUILD_DATE CADNOVA_BUILD_SHA NOVAAPPS_LAUNCHER_VERSION NOVAAPPS_LAUNCHER_BUILD_DATE NOVAAPPS_LAUNCHER_BUILD_SHA DECKCRAFT_VERSION DECKCRAFT_BUILD_DATE DECKCRAFT_BUILD_SHA DESIGNNOVA_VERSION DESIGNNOVA_BUILD_DATE DESIGNNOVA_BUILD_SHA EFFECTNOVA_VERSION EFFECTNOVA_BUILD_DATE EFFECTNOVA_BUILD_SHA FILMNOVA_VERSION FILMNOVA_BUILD_DATE FILMNOVA_BUILD_SHA GRIDCRAFT_VERSION GRIDCRAFT_BUILD_DATE GRIDCRAFT_BUILD_SHA LIGHTNOVA_VERSION LIGHTNOVA_BUILD_DATE LIGHTNOVA_BUILD_SHA PDFNOVA_VERSION PDFNOVA_BUILD_DATE PDFNOVA_BUILD_SHA PHOTONOVA_VERSION PHOTONOVA_BUILD_DATE PHOTONOVA_BUILD_SHA SOUNDNOVA_VERSION SOUNDNOVA_BUILD_DATE SOUNDNOVA_BUILD_SHA VECTORNOVA_VERSION VECTORNOVA_BUILD_DATE VECTORNOVA_BUILD_SHA WORDCRAFT_VERSION WORDCRAFT_BUILD_DATE WORDCRAFT_BUILD_SHA FIGNOVA_VERSION FIGNOVA_BUILD_DATE FIGNOVA_BUILD_SHA"
+          prepare: |
+            pkg install -y bash git curl pkgconf cmake python3 libxkbcommon wayland libX11 libXcursor libXrandr libXi libxcb mesa-libs vulkan-loader gtk3 fontconfig freetype2 alsa-lib
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          run: |
+            set -e
+            . "$HOME/.cargo/env"
+            git config --global --add safe.directory "*"
+            export CARGO_TARGET_DIR=/var/tmp/craft-target CARGO_BUILD_JOBS=4
+            if [ -n "$INPUT_VERSION" ]; then cargo xtask version set "$VERSION" || cargo run -q -p xtask -- version set "$VERSION"; fi
+            export NOVA_FONTS_DIR="$PWD/nova-fonts" NOVA_FONTS_REQUIRED=1
+            if [ -f packaging/freebsd/package.sh ]; then
+              bash packaging/freebsd/package.sh
+            else
+              cargo build --release --locked -p ${{ inputs.app-name }} $(cargo metadata --format-version 1 --no-deps | grep -q '"${{ inputs.app-name }}-cli"' && echo "-p ${{ inputs.app-name }}-cli" || true)
+              name="${{ inputs.app-name }}-$VERSION-freebsd-x86_64"
+              mkdir -p "dist/release/$name"
+              cp target/release/${{ inputs.app-name }} "dist/release/$name/" 2>/dev/null || cp /var/tmp/craft-target/release/${{ inputs.app-name }} "dist/release/$name/"
+              if [ -f target/release/${{ inputs.app-name }}-cli ]; then
+                cp target/release/${{ inputs.app-name }}-cli "dist/release/$name/"
+              elif [ -f /var/tmp/craft-target/release/${{ inputs.app-name }}-cli ]; then
+                cp /var/tmp/craft-target/release/${{ inputs.app-name }}-cli "dist/release/$name/"
+              fi
+              cp README.md LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md "dist/release/$name/" 2>/dev/null || true
+              if [ -f packaging/linux/io.github.gorgogito.${{ inputs.app-name }}.desktop ]; then
+                cp packaging/linux/io.github.gorgogito.${{ inputs.app-name }}.desktop "dist/release/$name/"
+              fi
+              mkdir -p "dist/release/$name/icons"
+              cp -R assets/app-icon/hicolor "dist/release/$name/icons/" 2>/dev/null || true
+              tar -C dist/release -czf "dist/release/$name.tar.gz" "$name"
+              rm -rf "dist/release/$name" /var/tmp/craft-target target
+            fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-freebsd-x86_64
+          path: dist/release/*
+          if-no-files-found: error
+
+  web:
+    timeout-minutes: 90
+    name: Web (wasm)
+    if: inputs.has-web
+    needs: version
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-web
+      - uses: Gorgogito/NovaApps/nova-common-actions/actions/install-trunk@main
+        with:
+          trunk-version: ${{ inputs.trunk-version }}
+      - name: Check out nova-fonts
+        if: inputs.web-nova-fonts && inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VERSION"
+      - name: Build and zip
+        if: ${{ !(inputs.web-nova-fonts && inputs.nova-fonts-ref != '') }}
+        run: packaging/web/package.sh
+      - name: Build and zip (with nova-fonts)
+        if: inputs.web-nova-fonts && inputs.nova-fonts-ref != ''
+        env:
+          NOVA_FONTS_DIR: ${{ github.workspace }}/nova-fonts
+          NOVA_FONTS_REQUIRED: "1"
+        run: packaging/web/package.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-web
+          path: dist/release/*
+          if-no-files-found: error
+
+  linux-riscv64:
+    timeout-minutes: 90
+    name: Linux riscv64
+    if: inputs.has-riscv64
+    needs: version
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      CADNOVA_VERSION: ${{ needs.version.outputs.version }}
+      CADNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      CADNOVA_BUILD_SHA: ${{ github.sha }}
+      NOVAAPPS_LAUNCHER_VERSION: ${{ needs.version.outputs.version }}
+      NOVAAPPS_LAUNCHER_BUILD_DATE: ${{ needs.version.outputs.date }}
+      NOVAAPPS_LAUNCHER_BUILD_SHA: ${{ github.sha }}
+      DECKCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      DECKCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DECKCRAFT_BUILD_SHA: ${{ github.sha }}
+      DESIGNNOVA_VERSION: ${{ needs.version.outputs.version }}
+      DESIGNNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      DESIGNNOVA_BUILD_SHA: ${{ github.sha }}
+      EFFECTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      EFFECTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      EFFECTNOVA_BUILD_SHA: ${{ github.sha }}
+      FILMNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FILMNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FILMNOVA_BUILD_SHA: ${{ github.sha }}
+      GRIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      GRIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      GRIDCRAFT_BUILD_SHA: ${{ github.sha }}
+      LIGHTNOVA_VERSION: ${{ needs.version.outputs.version }}
+      LIGHTNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      LIGHTNOVA_BUILD_SHA: ${{ github.sha }}
+      PDFNOVA_VERSION: ${{ needs.version.outputs.version }}
+      PDFNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PDFNOVA_BUILD_SHA: ${{ github.sha }}
+      PHOTONOVA_VERSION: ${{ needs.version.outputs.version }}
+      PHOTONOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      PHOTONOVA_BUILD_SHA: ${{ github.sha }}
+      SOUNDNOVA_VERSION: ${{ needs.version.outputs.version }}
+      SOUNDNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      SOUNDNOVA_BUILD_SHA: ${{ github.sha }}
+      VECTORNOVA_VERSION: ${{ needs.version.outputs.version }}
+      VECTORNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORNOVA_BUILD_SHA: ${{ github.sha }}
+      WORDCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      WORDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      WORDCRAFT_BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+      INPUT_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out nova-fonts
+        if: inputs.nova-fonts-ref != ''
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/checkout-nova-fonts@main
+        with:
+          ref: ${{ inputs.nova-fonts-ref }}
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          targets: riscv64gc-unknown-linux-gnu
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-linux-riscv64
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VERSION"
+      - uses: Gorgogito/NovaApps/nova-common-actions/actions/install-riscv64-cross@main
+      - name: Install nfpm (SHA256-verified)
+        uses: Gorgogito/NovaApps/nova-common-actions/actions/install-nfpm@main
+        with:
+          nfpm-version: ${{ inputs.nfpm-version }}
+          deb-arch: amd64
+      - name: Build and package (deb, rpm, tar.gz)
+        env:
+          NOVA_FONTS_DIR: ${{ github.workspace }}/nova-fonts
+          NOVA_FONTS_REQUIRED: "1"
+          CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER: riscv64-linux-gnu-gcc
+          PKG_CONFIG_SYSROOT_DIR: /
+          PKG_CONFIG_PATH: /usr/lib/riscv64-linux-gnu/pkgconfig:/usr/share/pkgconfig
+          PKG_CONFIG_ALLOW_CROSS: "1"
+          CROSS_ARCH: riscv64
+          CROSS_TARGET: riscv64gc-unknown-linux-gnu
+          CROSS_COMPILE: riscv64-linux-gnu-
+          EMULATOR: qemu-riscv64
+          QEMU_LD_PREFIX: /usr/riscv64-linux-gnu
+        run: packaging/linux/package.sh --formats "deb rpm tar"
+      - name: Check the packages
+        run: |
+          dpkg-deb --info dist/release/*-linux-riscv64.deb 2>/dev/null || true
+          dpkg-deb --contents dist/release/*-linux-riscv64.deb 2>/dev/null | grep -E 'usr/bin/|metainfo|applications' || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-linux-riscv64
+          path: dist/release/*
+          if-no-files-found: error
+
+  server:
+    timeout-minutes: 90
+    name: Server Linux ${{ matrix.arch }}
+    if: inputs.has-server
+    needs: version
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-22.04 }
+          - { arch: aarch64, runner: ubuntu-22.04-arm }
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD_DATE: ${{ needs.version.outputs.date }}
+      BUILD_SHA: ${{ github.sha }}
+      FIGNOVA_VERSION: ${{ needs.version.outputs.version }}
+      FIGNOVA_BUILD_DATE: ${{ needs.version.outputs.date }}
+      FIGNOVA_BUILD_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          key: release-server-${{ matrix.arch }}
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VERSION" || cargo run --locked -q -p xtask -- version set "$VERSION" || true
+      - name: Build and package (tar.gz)
+        run: packaging/server/package.sh
+      - name: Check the archive
+        shell: bash
+        run: |
+          tar -tzf "dist/release/${{ inputs.app-name }}-server-$VERSION-linux-${{ matrix.arch }}.tar.gz" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-server-linux-${{ matrix.arch }}
+          path: dist/release/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    timeout-minutes: 10
+    name: Draft GitHub Release
+    if: "!cancelled() && !contains(needs.*.result, 'failure')"
+    needs: [version, macos, windows, linux, linux-riscv64, flatpak, freebsd, web, server]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: Gorgogito/NovaApps/nova-common-actions/actions/draft-release@main
+        with:
+          version: ${{ needs.version.outputs.version }}
+          app-title: ${{ inputs.app-title }}
+          prerelease: ${{ needs.version.outputs.prerelease }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}

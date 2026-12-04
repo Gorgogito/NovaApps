@@ -1,0 +1,31 @@
+[package]
+name = "soundnova-engine"
+description = "SoundNova command engine: commands, undo, editing operations, import/export, bounce, parity catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+soundnova-time.workspace = true
+soundnova-audio-io.workspace = true
+soundnova-midi.workspace = true
+soundnova-dsp.workspace = true
+soundnova-clap-host.workspace = true
+soundnova-vst3-host.workspace = true
+soundnova-au-host.workspace = true
+soundnova-model.workspace = true
+soundnova-mix.workspace = true
+soundnova-video.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

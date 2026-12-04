@@ -1,0 +1,19 @@
+[package]
+name = "designnova-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova document model: spreads, pages, parents, layers, frames, stories, styles, swatches"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

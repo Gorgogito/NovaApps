@@ -1,0 +1,55 @@
+//! NovaApps community and project links (Help menu, About, start screen, CLI, MCP).
+
+use serde_json::{Value, json};
+
+/// The app's slug on github.com/Gorgogito/NovaApps and GitHub.
+pub const APP: &str = "designnova";
+/// The NovaApps community Discord.
+pub const DISCORD: &str = "https://github.com/Gorgogito/NovaApps";
+/// The NovaApps website.
+pub const WEBSITE: &str = "https://github.com/Gorgogito/NovaApps";
+/// DesignNova's page on the NovaApps website.
+pub const APP_PAGE: &str = "https://github.com/Gorgogito/NovaApps/tree/main/designnova";
+/// DesignNova's source repository.
+pub const GITHUB: &str = "https://github.com/Gorgogito/NovaApps";
+/// Where to report bugs and request features.
+pub const ISSUES: &str = "https://github.com/Gorgogito/NovaApps/issues";
+
+/// All links as JSON (the `app.links` command).
+pub fn all() -> Value {
+    json!({
+        "discord": DISCORD,
+        "website": WEBSITE,
+        "appPage": APP_PAGE,
+        "github": GITHUB,
+        "issues": ISSUES,
+    })
+}
+
+/// A link by key (`discord`, `website`, `appPage`, `github`, `issues`).
+pub fn get(key: &str) -> Option<&'static str> {
+    Some(match key {
+        "discord" => DISCORD,
+        "website" => WEBSITE,
+        "appPage" => APP_PAGE,
+        "github" => GITHUB,
+        "issues" => ISSUES,
+        _ => return None,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn links_follow_the_app_slug() {
+        assert!(APP_PAGE.ends_with(&format!("/tree/main/{APP}")));
+        assert!(GITHUB.ends_with("/Gorgogito/NovaApps"));
+        assert!(ISSUES.starts_with(GITHUB));
+        for k in ["discord", "website", "appPage", "github", "issues"] {
+            assert!(get(k).is_some_and(|u| u.starts_with("https://")), "{k}");
+            assert_eq!(all()[k], get(k).unwrap());
+        }
+    }
+}

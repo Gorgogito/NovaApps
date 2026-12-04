@@ -1,0 +1,21 @@
+[package]
+name = "soundnova-cli"
+description = "SoundNova command line: headless editing, conversion, bounce, MCP server, app control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "soundnova-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+soundnova-engine.workspace = true
+soundnova-automation.workspace = true
+soundnova-audio-io.workspace = true
+soundnova-dsp.workspace = true
+serde_json.workspace = true

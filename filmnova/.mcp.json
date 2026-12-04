@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "filmnova": {
+      "command": "target/release/filmnova-cli",
+      "args": ["mcp", "--bridge", "127.0.0.1:9876"]
+    },
+    "filmnova-headless": {
+      "command": "target/release/filmnova-cli",
+      "args": ["mcp", "--demo"]
+    }
+  }
+}

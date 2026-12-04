@@ -1,0 +1,17 @@
+[package]
+name = "designnova-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova tools: pointer events in, commands and overlays out (Selection, Direct Selection, frames, Type, Hand, Zoom…)"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-compose = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

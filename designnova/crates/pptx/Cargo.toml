@@ -1,0 +1,25 @@
+[package]
+name = "designnova-pptx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova PowerPoint (PPTX) export: pages as slides of editable shapes, pictures and text"
+
+[lints]
+workspace = true
+
+[dependencies]
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-fonts = { workspace = true }
+designnova-compose = { workspace = true }
+designnova-images = { workspace = true }
+skrifa = { workspace = true }
+image = { workspace = true }
+thiserror = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+designnova-fonts = { workspace = true, features = ["testing"] }
+quick-xml = { workspace = true }

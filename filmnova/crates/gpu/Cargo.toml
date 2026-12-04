@@ -1,0 +1,30 @@
+[package]
+name = "filmnova-gpu"
+description = "wgpu compositor: YUV/RGB layer sampling, linear-light premultiplied compositing in WGSL"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmnova-color = { workspace = true }
+filmnova-frame = { workspace = true }
+filmnova-geom = { workspace = true }
+filmnova-project = { workspace = true }
+filmnova-render = { workspace = true }
+filmnova-time = { workspace = true }
+wgpu = { version = "30", default-features = false, features = ["wgsl"] }
+log = { workspace = true }
+pollster = "0.4"
+rayon = { workspace = true }
+
+[dev-dependencies]
+pollster = "0.4"
+filmnova-export = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png"] }
+wgpu = { version = "30", features = ["wgsl", "metal", "vulkan", "dx12", "gles"] }
+filmnova-media = { workspace = true }
+filmnova-time = { workspace = true }

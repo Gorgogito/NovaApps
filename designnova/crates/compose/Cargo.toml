@@ -1,0 +1,28 @@
+[package]
+name = "designnova-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DesignNova text composition: paragraph composer (Knuth–Plass), hyphenation, justification, columns, threading, wrap"
+
+[lints]
+workspace = true
+
+[dependencies]
+unicode-bidi = { workspace = true }
+unicode-segmentation = { workspace = true }
+unicode-bidi-mirroring = { workspace = true }
+unicode-script = { workspace = true }
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-fonts = { workspace = true }
+log = { workspace = true }
+regex = { workspace = true }
+fancy-regex = { workspace = true }
+miniz_oxide = "0.8"
+hypher = { version = "0.1.8", default-features = false, features = ["alloc", "greek", "portuguese", "spanish", "norwegian"] }
+
+[dev-dependencies]
+designnova-fonts = { workspace = true, features = ["testing"] }
+proptest = { workspace = true }

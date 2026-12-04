@@ -1,0 +1,56 @@
+[package]
+name = "photonova-io"
+description = "Import/export between photonova documents and PSD/PSB and flat raster formats"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Real-file corpus tests (opt-in; `cargo xtask test-corpus`). Fail when the corpus is missing.
+corpus = []
+# HEIC/HEIF decode (forwarded to photonova-codecs; see its `heif` feature).
+heif = ["photonova-codecs/heif"]
+
+[dependencies]
+photonova-geom = { workspace = true }
+photonova-color = { workspace = true }
+photonova-cms = { workspace = true }
+photonova-raster = { workspace = true }
+photonova-doc = { workspace = true }
+photonova-compose = { workspace = true }
+photonova-algo = { workspace = true }
+photonova-psd = { workspace = true }
+photonova-codecs = { workspace = true }
+photonova-raw = { workspace = true }
+photonova-affinity = { workspace = true }
+photonova-text = { workspace = true }
+photonova-paint = { workspace = true }
+photonova-vector = { workspace = true }
+photonova-format = { path = "../format" }
+thiserror = { workspace = true }
+serde_json = { workspace = true }
+blake3 = { version = "1.8", default-features = false, features = ["pure"] }
+# svg.rs inflates `.svgz` itself (with a size cap) so the XML can be checked before it is parsed;
+# pdn.rs inflates Paint.NET's gzip pixel chunks.
+flate2 = { workspace = true }
+# ora.rs reads OpenRaster's stack.xml (already in the tree through usvg).
+roxmltree = "0.20"
+# SVG import (svg.rs): usvg parses, resvg rasterises what the shape model can't hold. Both are
+# already in the tree through the UI's icon loader; text shaping needs the fonts feature set.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+
+[dev-dependencies]
+crc32fast = "1.5"
+photonova-affinity = { workspace = true, features = ["synth"] }
+flate2 = { workspace = true }
+photonova-psd = { workspace = true, features = ["testgen"] }
+photonova-raw = { workspace = true, features = ["testgen"] }
+proptest = { workspace = true }

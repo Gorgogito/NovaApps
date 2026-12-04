@@ -1,0 +1,25 @@
+[package]
+name = "designnova-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "designnova-cli"
+path = "src/main.rs"
+
+[dependencies]
+designnova-engine = { workspace = true }
+designnova-render = { workspace = true }
+designnova-doc = { workspace = true }
+designnova-geom = { workspace = true }
+designnova-color = { workspace = true }
+designnova-compose = { workspace = true }
+designnova-format = { workspace = true }
+designnova-pdf = { workspace = true }
+designnova-mcp = { workspace = true }
+serde_json = { workspace = true }

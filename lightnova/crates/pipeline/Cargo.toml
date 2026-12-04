@@ -1,0 +1,25 @@
+[package]
+name = "lightnova-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "LightNova develop pipeline: scene-referred, float, resolution independent (CPU reference) (L2)"
+
+[lints]
+workspace = true
+
+[dependencies]
+lightnova-geom = { workspace = true }
+lightnova-color = { workspace = true }
+lightnova-raster = { workspace = true }
+lightnova-develop = { workspace = true }
+lightnova-raw = { workspace = true }
+lightnova-inpaint = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+lightnova-scenes = { workspace = true }
+proptest = { workspace = true }
+image = { workspace = true }
+serde_json = { workspace = true }

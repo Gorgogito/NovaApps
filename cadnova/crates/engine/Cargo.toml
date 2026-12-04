@@ -1,0 +1,28 @@
+[package]
+name = "cadnova-engine"
+description = "CADNova engine: sessions, commands, the command line and prompts, snaps, selection, undo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cadnova-geom = { workspace = true }
+cadnova-color = { workspace = true }
+cadnova-doc = { workspace = true }
+cadnova-dxf = { workspace = true }
+cadnova-constraints = { workspace = true }
+cadnova-fonts = { workspace = true }
+cadnova-render = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+# R-tree spatial index for picking, window selection and object snaps (MIT OR Apache-2.0).
+rstar = { version = "0.12", default-features = false }
+
+[dev-dependencies]
+# Real DXF files for the external reference tests (io is a lower layer).
+cadnova-io = { workspace = true }
