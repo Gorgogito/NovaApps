@@ -156,7 +156,7 @@
 	Toggle fit page / fit width	Alternar entre ajustar a la página y al ancho
 	Next page	Página siguiente
 	Previous page	Página anterior
-	Current page — type a page number or label (such as iv) and press Enter	Página actual: escribe un número o una etiqueta de página (por ejemplo, iv) y pulsa Intro
+	Current page — type a page number or label (such as iv) and press Enter	Página actual: escribe un número o una etiqueta de página (por ejemplo, iv) y presiona Enter
 	Welcome to PdfNova	Te damos la bienvenida a PdfNova
 	An open-source PDF workbench — local, private, and scriptable.	Un banco de trabajo PDF de código abierto: local, privado y automatizable.
 	Join the NovaApps community	Únete a la comunidad de NovaApps
@@ -166,7 +166,7 @@
 	Recent	Recientes
 	Files you open in PdfNova appear here. Drop a PDF anywhere to open it.	Los archivos que abras en PdfNova aparecerán aquí. Suelta un PDF en cualquier parte para abrirlo.
 	Privacy	Privacidad
-	PdfNova works offline. No telemetry, no account, and no cloud processing unless you add a provider.	PdfNova funciona sin conexión. Sin telemetría, sin cuenta y sin procesamiento en la nube, salvo que añadas un proveedor.
+	PdfNova works offline. No telemetry, no account, and no cloud processing unless you add a provider.	PdfNova funciona sin conexión. Sin telemetría, sin cuenta y sin procesamiento en la nube, salvo que agregues un proveedor.
 	Scripts run in a sandbox without file or network access. With JavaScript off, Acrobat's standard format, validate and calculate functions still work.	Los scripts se ejecutan en un entorno aislado, sin acceso a archivos ni a la red. Con JavaScript desactivado, las funciones estándar de formato, validación y cálculo de Acrobat siguen funcionando.
 	Back to all tools	Volver a todas las herramientas
 	Close panel	Cerrar panel
@@ -178,8 +178,8 @@
 	No matching tools	Ninguna herramienta coincide
 	Tool	Herramienta
 	Command	Comando
-	Add a sticky note	Añadir una nota adhesiva
-	Add a text box	Añadir un cuadro de texto
+	Add a sticky note	Agregar una nota adhesiva
+	Add a text box	Agregar un cuadro de texto
 	Highlight text	Resaltar texto
 	Underline text	Subrayar texto
 	Strikethrough text	Tachar texto
@@ -192,14 +192,14 @@
 	Draw a polygon	Dibujar un polígono
 	Draw connected lines	Dibujar líneas conectadas
 	Draw a cloud	Dibujar una nube
-	Add a callout	Añadir una llamada
+	Add a callout	Agregar una llamada
 	Insert text	Insertar texto
 	Replace text	Reemplazar texto
 	Attach a file	Adjuntar un archivo
 	Erase drawings	Borrar dibujos
 	Flatten comments	Acoplar comentarios
 	Import comments…	Importar comentarios…
-	Add a stamp	Añadir un sello
+	Add a stamp	Agregar un sello
 	Export all comments to data file…	Exportar todos los comentarios a un archivo de datos…
 	Hide all comments	Ocultar todos los comentarios
 	Summarize comments	Resumir comentarios
@@ -217,16 +217,16 @@
 	Tab order: by rows	Orden de tabulación: por filas
 	Tab order: by columns	Orden de tabulación: por columnas
 	Tab order: by document structure	Orden de tabulación: según la estructura del documento
-	Add text	Añadir texto
+	Add text	Agregar texto
 	Edit text & images	Editar texto e imágenes
-	Add or edit links	Añadir o editar enlaces
+	Add or edit links	Agregar o editar enlaces
 	Create links from URLs	Crear enlaces a partir de URL
 	Remove all links	Quitar todos los enlaces
 	No links to remove	No hay vínculos que quitar
 	Removed 1 link	Se quitó 1 vínculo
 	Removed {n} links	Se quitaron {n} vínculos
-	Add Bates numbering…	Añadir numeración Bates…
-	Add image…	Añadir imagen…
+	Add Bates numbering…	Agregar numeración Bates…
+	Add image…	Agregar imagen…
 	Redact text and images	Censurar texto e imágenes
 	Redact pages…	Censurar páginas…
 	Find text and redact…	Buscar texto y censurar…
@@ -236,21 +236,21 @@
 	Remove hidden information…	Quitar información oculta…
 	Sanitize document…	Sanear documento…
 	Field properties…	Propiedades del campo…
-	Add a text field	Añadir un campo de texto
-	Add a checkbox	Añadir una casilla de verificación
-	Add a radio button	Añadir un botón de opción
-	Add a drop-down list	Añadir una lista desplegable
-	Add a list box	Añadir un cuadro de lista
-	Add a button	Añadir un botón
-	Add an image field	Añadir un campo de imagen
-	Add a date field	Añadir un campo de fecha
-	Add a digital signature field	Añadir un campo de firma digital
+	Add a text field	Agregar un campo de texto
+	Add a checkbox	Agregar una casilla de verificación
+	Add a radio button	Agregar un botón de opción
+	Add a drop-down list	Agregar una lista desplegable
+	Add a list box	Agregar un cuadro de lista
+	Add a button	Agregar un botón
+	Add an image field	Agregar un campo de imagen
+	Add a date field	Agregar un campo de fecha
+	Add a digital signature field	Agregar un campo de firma digital
 	Digitally sign	Firmar digitalmente
 	Certify (visible signature)	Certificar (firma visible)
 	Certify (invisible signature)	Certificar (firma invisible)
 	Validate all signatures	Validar todas las firmas
 	Signatures panel	Panel de firmas
-	Fill & Sign: add text	Rellenar y firmar: añadir texto
+	Fill & Sign: add text	Rellenar y firmar: agregar texto
 	Fill & Sign: checkmark	Rellenar y firmar: marca de verificación
 	Fill & Sign: cross	Rellenar y firmar: cruz
 	Fill & Sign: dot	Rellenar y firmar: punto
@@ -273,15 +273,15 @@
 	Check for accessibility…	Comprobar accesibilidad…
 	Open accessibility report	Abrir informe de accesibilidad
 	Change reading options…	Cambiar opciones de lectura…
-	Add alternate text…	Añadir texto alternativo…
+	Add alternate text…	Agregar texto alternativo…
 	Export all images…	Exportar todas las imágenes…
-	Add header & footer…	Añadir encabezado y pie de página…
+	Add header & footer…	Agregar encabezado y pie de página…
 	Update header & footer…	Actualizar encabezado y pie de página…
 	Remove header & footer	Quitar encabezado y pie de página
-	Add watermark…	Añadir marca de agua…
+	Add watermark…	Agregar marca de agua…
 	Update watermark…	Actualizar marca de agua…
 	Remove watermark	Quitar marca de agua
-	Add background…	Añadir fondo…
+	Add background…	Agregar fondo…
 	Update background…	Actualizar fondo…
 	Remove background	Quitar fondo
 	Protect using password…	Proteger con contraseña…
@@ -334,7 +334,7 @@
 	Rotate pages	Girar páginas
 	Insert pages	Insertar páginas
 	Extract pages	Extraer páginas
-	Add content	Añadir contenido
+	Add content	Agregar contenido
 	Text	Texto
 	Image	Imagen
 	Header and footer	Encabezado y pie de página
@@ -353,7 +353,7 @@
 	Blank page	Página en blanco
 	Combine files	Combinar archivos
 	Combine	Combinar
-	Add files to combine	Añadir archivos para combinar
+	Add files to combine	Agregar archivos para combinar
 	Page options	Opciones de página
 	Page grid	Cuadrícula de páginas
 	Rotate	Girar
@@ -367,7 +367,7 @@
 	Set page transitions	Definir transiciones de página
 	Page labels	Etiquetas de página
 	Page transitions	Transiciones de página
-	Add comments	Añadir comentarios
+	Add comments	Agregar comentarios
 	Markup	Marcas de texto
 	Sticky note	Nota adhesiva
 	Underline	Subrayado
@@ -412,7 +412,7 @@
 	Tab order by columns	Orden de tabulación por columnas
 	Import data	Importar datos
 	Export data	Exportar datos
-	Add form components	Añadir componentes de formulario
+	Add form components	Agregar componentes de formulario
 	Text field	Campo de texto
 	Checkbox	Casilla de verificación
 	Radio button	Botón de opción
@@ -432,7 +432,7 @@
 	Output preview	Vista previa de salida
 	Preflight	Comprobaciones preliminares
 	Convert colors	Convertir colores
-	Add printer marks	Añadir marcas de impresión
+	Add printer marks	Agregar marcas de impresión
 	Fix hairlines	Corregir líneas finas
 	Measure objects	Medir objetos
 	Measure	Medir
@@ -452,14 +452,14 @@
 	Automatically tag PDF	Etiquetar PDF automáticamente
 	Change reading options	Cambiar opciones de lectura
 	Check for accessibility	Comprobar accesibilidad
-	Add alternate text	Añadir texto alternativo
+	Add alternate text	Agregar texto alternativo
 	Fix reading order	Corregir orden de lectura
 	Apply PDF standards	Aplicar estándares PDF
 	Standards	Estándares
 	Save as PDF/A	Guardar como PDF/A
 	Save as PDF/X	Guardar como PDF/X
 	Save as PDF/UA	Guardar como PDF/UA
-	Add search index	Añadir índice de búsqueda
+	Add search index	Agregar índice de búsqueda
 	Index	Índice
 	Manage embedded index	Gestionar índice incrustado
 	Use JavaScript	Usar JavaScript
@@ -502,7 +502,7 @@
 	Save changes to “{name}” before closing?	¿Guardar los cambios en «{name}» antes de cerrar?
 	Your changes will be lost if you don't save them.	Los cambios se perderán si no los guardas.
 	Password required	Se requiere contraseña
-	“{name}” is protected. Enter a password to open it.	«{name}» está protegido. Introduce una contraseña para abrirlo.
+	“{name}” is protected. Enter a password to open it.	«{name}» está protegido. Ingresa una contraseña para abrirlo.
 	Password	Contraseña
 	Incorrect password. Try again.	Contraseña incorrecta. Inténtalo de nuevo.
 	Recognize Text	Reconocer texto
@@ -540,7 +540,7 @@
 	This certificate is in your list of trusted certificates.	Este certificado está en tu lista de certificados de confianza.
 	This certificate is trusted through a certificate above it in the chain.	Este certificado es de confianza a través de un certificado superior de la cadena.
 	This certificate is not trusted. Signatures made with it show an unknown identity.	Este certificado no es de confianza. Las firmas hechas con él muestran una identidad desconocida.
-	Add to Trusted Certificates	Añadir a certificados de confianza
+	Add to Trusted Certificates	Agregar a certificados de confianza
 	Export…	Exportar…
 	PDF Optimizer	Optimizador de PDF
 	Discard Objects	Descartar objetos
@@ -640,11 +640,11 @@
 	Item List	Lista de elementos
 	Up	Subir
 	Delete {o}	Eliminar {o}
-	Add the choices people pick from.	Añade las opciones entre las que se podrá elegir.
+	Add the choices people pick from.	Agrega las opciones entre las que se podrá elegir.
 	Default:	Predeterminado:
 	(none)	(ninguno)
 	Sort items	Ordenar elementos
-	Allow user to enter custom text	Permitir al usuario introducir texto personalizado
+	Allow user to enter custom text	Permitir al usuario ingresar texto personalizado
 	Multiple selection	Selección múltiple
 	Commit selected value immediately	Confirmar el valor seleccionado inmediatamente
 	Number	Número
@@ -670,12 +670,12 @@
 	Example: {sample}	Ejemplo: {sample}
 	Field value is not validated	El valor del campo no se valida
 	Field value is in range:	El valor del campo está en el intervalo:
-	Add an Action	Añadir una acción
+	Add an Action	Agregar una acción
 	Select Trigger:	Selecciona el desencadenador:
-	Mouse Up	Al soltar el botón del ratón
-	Mouse Down	Al pulsar el botón del ratón
-	Mouse Enter	Al entrar el ratón
-	Mouse Exit	Al salir el ratón
+	Mouse Up	Al soltar el botón del mouse
+	Mouse Down	Al presionar el botón del mouse
+	Mouse Enter	Al entrar el mouse
+	Mouse Exit	Al salir el mouse
 	On Focus	Al recibir el foco
 	On Blur	Al perder el foco
 	Select Action:	Selecciona la acción:
@@ -722,7 +722,7 @@
 	Flip vertical	Voltear verticalmente
 	Replace image	Reemplazar imagen
 	Crop (% trimmed from each side)	Recortar (% eliminado de cada lado)
-	Click on the page to add text; each click starts a new box, and ✓ finishes. Drag items to move them, drag a corner to resize, double-click text to edit it.	Haz clic en la página para añadir texto; cada clic inicia un cuadro nuevo y ✓ termina. Arrastra los elementos para moverlos, arrastra una esquina para cambiar el tamaño y haz doble clic en el texto para editarlo.
+	Click on the page to add text; each click starts a new box, and ✓ finishes. Drag items to move them, drag a corner to resize, double-click text to edit it.	Haz clic en la página para agregar texto; cada clic inicia un cuadro nuevo y ✓ termina. Arrastra los elementos para moverlos, arrastra una esquina para cambiar el tamaño y haz doble clic en el texto para editarlo.
 	Choose an image	Elige una imagen
 	Export to Image	Exportar a imagen
 	Export to Text	Exportar a texto
@@ -787,7 +787,7 @@
 	Current page ({n})	Página actual ({n})
 	Subset	Subconjunto
 	Update	Actualizar
-	Add	Añadir
+	Add	Agregar
 	{verb} Header and Footer	{verb} encabezado y pie de página
 	{verb} Watermark	{verb} marca de agua
 	{verb} Background	{verb} fondo
@@ -904,7 +904,7 @@
 	Valid	Validez
 	Field	Campo
 	Field: {field} on page {p}	Campo: {field} en la página {p}
-	Add to trusted certificates	Añadir a certificados de confianza
+	Add to trusted certificates	Agregar a certificados de confianza
 	View signed version	Ver versión firmada
 	Show certificate…	Mostrar certificado…
 	Export certificate…	Exportar certificado…
@@ -930,21 +930,21 @@
 	Action name:	Nombre de la acción:
 	Description:	Descripción:
 	Steps	Pasos
-	Add the steps this action runs, in order.	Añade los pasos que ejecuta esta acción, en orden.
-	Add Step	Añadir paso
+	Add the steps this action runs, in order.	Agrega los pasos que ejecuta esta acción, en orden.
+	Add Step	Agregar paso
 	An action with this name already exists.	Ya existe una acción con este nombre.
 	New Action…	Nueva acción…
 	Edit…	Editar…
-	Add watermark	Añadir marca de agua
-	Add header	Añadir encabezado
-	Add footer	Añadir pie de página
+	Add watermark	Agregar marca de agua
+	Add header	Agregar encabezado
+	Add footer	Agregar pie de página
 	Set document title	Definir título del documento
 	Run a JavaScript	Ejecutar un JavaScript
 	Prepare for Distribution	Preparar para distribución
 	Remove hidden information and flatten comments and form fields, so recipients see only the pages.	Quita la información oculta y acopla los comentarios y los campos de formulario, para que los destinatarios vean solo las páginas.
 	Optimize Scanned Documents	Optimizar documentos escaneados
 	Make scans searchable, then make them smaller.	Hace que los escaneos permitan búsquedas y luego reduce su tamaño.
-	Add Page Numbers	Añadir números de página
+	Add Page Numbers	Agregar números de página
 	Number every page in the footer.	Numera todas las páginas en el pie.
 	Mark as Confidential	Marcar como confidencial
 	A diagonal CONFIDENTIAL watermark on every page.	Una marca de agua diagonal CONFIDENCIAL en todas las páginas.
@@ -955,13 +955,13 @@
 	Inserted text	Texto insertado
 	Replacement text	Texto de reemplazo
 	Edit text…	Editar texto…
-	Add a sticky note here	Añadir una nota adhesiva aquí
+	Add a sticky note here	Agregar una nota adhesiva aquí
 	{kind} Properties	Propiedades de {kind}
 	Appearance	Aspecto
 	General	General
 	Review History	Historial de revisión
 	This comment's appearance can't be changed yet.	El aspecto de este comentario todavía no se puede cambiar.
-	Icon	Icono
+	Icon	Ícono
 	Thickness	Grosor
 	Line ending	Extremo de línea
 	Modified	Fecha de modificación
@@ -1036,7 +1036,7 @@
 	Security settings must allow assistive technology to read the content ("Enable text access for screen reader devices"). Change the document's security to allow it.	La configuración de seguridad debe permitir que la tecnología de apoyo lea el contenido («Activar el acceso al texto para dispositivos lectores de pantalla»). Cambia la seguridad del documento para permitirlo.
 	Image-only PDF	PDF de solo imagen
 	Document is not image-only PDF	El documento no es un PDF de solo imagen
-	Pages that are only pictures of text can't be read aloud or searched. Recognize text (OCR) to add a text layer.	Las páginas que son solo imágenes de texto no se pueden leer en voz alta ni permiten búsquedas. Reconoce el texto (OCR) para añadir una capa de texto.
+	Pages that are only pictures of text can't be read aloud or searched. Recognize text (OCR) to add a text layer.	Las páginas que son solo imágenes de texto no se pueden leer en voz alta ni permiten búsquedas. Reconoce el texto (OCR) para agregar una capa de texto.
 	Document is tagged PDF	El documento es un PDF etiquetado
 	Tags give the document a logical structure that assistive technology follows. Tag the document (Automatically tag PDF).	Las etiquetas dan al documento una estructura lógica que sigue la tecnología de apoyo. Etiqueta el documento (Etiquetar PDF automáticamente).
 	Logical Reading Order	Orden de lectura lógico
@@ -1048,7 +1048,7 @@
 	Document title is showing in title bar	El título del documento se muestra en la barra de título
 	The window should show a meaningful title rather than the file name. Set a title and Initial View > Show: Document Title.	La ventana debe mostrar un título descriptivo en lugar del nombre del archivo. Define un título y Vista inicial > Mostrar: Título del documento.
 	Bookmarks are present in large documents	Los documentos grandes tienen marcadores
-	Documents of more than 20 pages need bookmarks for navigation. Add bookmarks for the main sections.	Los documentos de más de 20 páginas necesitan marcadores para navegar. Añade marcadores para las secciones principales.
+	Documents of more than 20 pages need bookmarks for navigation. Add bookmarks for the main sections.	Los documentos de más de 20 páginas necesitan marcadores para navegar. Agrega marcadores para las secciones principales.
 	Color contrast	Contraste de color
 	Document has appropriate color contrast	El documento tiene un contraste de color adecuado
 	Text must contrast enough with its background for people with low vision. Check the colours by eye or with a contrast tool.	El texto debe contrastar lo suficiente con el fondo para las personas con baja visión. Comprueba los colores a simple vista o con una herramienta de contraste.
@@ -1066,7 +1066,7 @@
 	Fonts must map their characters to Unicode so text can be read and copied. Fix the fonts or recreate the PDF.	Las fuentes deben asignar sus caracteres a Unicode para que el texto se pueda leer y copiar. Corrige las fuentes o vuelve a crear el PDF.
 	Tagged multimedia	Multimedia etiquetada
 	All multimedia objects are tagged	Todos los objetos multimedia están etiquetados
-	Video, sound and rich media must be tagged to be announced. Tag the multimedia annotations.	El vídeo, el sonido y el contenido multimedia enriquecido deben estar etiquetados para que se anuncien. Etiqueta las anotaciones multimedia.
+	Video, sound and rich media must be tagged to be announced. Tag the multimedia annotations.	El video, el sonido y el contenido multimedia enriquecido deben estar etiquetados para que se anuncien. Etiqueta las anotaciones multimedia.
 	Screen flicker	Parpadeo de pantalla
 	Page will not cause screen flicker	La página no provocará parpadeo de pantalla
 	Animation that flashes can cause seizures. Check scripts and media for flicker.	Las animaciones con destellos pueden provocar convulsiones. Comprueba si los scripts y el contenido multimedia parpadean.
@@ -1083,10 +1083,10 @@
 	Form fields must be in the tag tree (Form tags) to be announced. Tag the form fields.	Los campos de formulario deben estar en el árbol de etiquetas (etiquetas Form) para que se anuncien. Etiqueta los campos de formulario.
 	Field descriptions	Descripciones de campo
 	All form fields have description	Todos los campos de formulario tienen descripción
-	Each field needs a tooltip that says what to enter. Add one in Field Properties > General > Tooltip.	Cada campo necesita una información sobre herramientas que indique qué introducir. Añádela en Propiedades del campo > General > Información sobre herramientas.
+	Each field needs a tooltip that says what to enter. Add one in Field Properties > General > Tooltip.	Cada campo necesita una información sobre herramientas que indique qué ingresar. Agrégala en Propiedades del campo > General > Información sobre herramientas.
 	Figures alternate text	Texto alternativo de las figuras
 	Figures require alternate text	Las figuras requieren texto alternativo
-	Pictures need alternate text that describes them, or must be marked decorative. Add alternate text to each figure.	Las imágenes necesitan un texto alternativo que las describa, o deben marcarse como decorativas. Añade texto alternativo a cada figura.
+	Pictures need alternate text that describes them, or must be marked decorative. Add alternate text to each figure.	Las imágenes necesitan un texto alternativo que las describa, o deben marcarse como decorativas. Agrega texto alternativo a cada figura.
 	Nested alternate text	Texto alternativo anidado
 	Alternate text that will never be read	Texto alternativo que nunca se leerá
 	Alternate text inside an element that already has alternate text is never read. Remove the inner alternate text.	El texto alternativo dentro de un elemento que ya tiene texto alternativo nunca se lee. Quita el texto alternativo interior.
@@ -1098,7 +1098,7 @@
 	Alternate text on an element that contains a link or field hides that annotation from assistive technology. Move the alternate text.	El texto alternativo de un elemento que contiene un enlace o un campo oculta esa anotación a la tecnología de apoyo. Mueve el texto alternativo.
 	Other elements alternate text	Texto alternativo de otros elementos
 	Other elements that require alternate text	Otros elementos que requieren texto alternativo
-	Formulas and similar non-text elements need alternate text. Add alternate text to them.	Las fórmulas y otros elementos similares que no son texto necesitan texto alternativo. Añádeselo.
+	Formulas and similar non-text elements need alternate text. Add alternate text to them.	Las fórmulas y otros elementos similares que no son texto necesitan texto alternativo. Agrégaselo.
 	Rows	Filas
 	TR must be a child of Table, THead, TBody, or TFoot	TR debe ser hijo de Table, THead, TBody o TFoot
 	Table cells belong in a row. Fix the table's tags.	Las celdas de una tabla van dentro de una fila. Corrige las etiquetas de la tabla.
@@ -1110,7 +1110,7 @@
 	Irregular tables confuse cell navigation. Give every row the same number of cells (counting spans).	Las tablas irregulares dificultan la navegación por celdas. Da a todas las filas el mismo número de celdas (contando las combinadas).
 	Summary	Resumen
 	Tables must have a summary	Las tablas deben tener un resumen
-	A summary describes the table's purpose and layout. Add a Summary attribute to each table.	Un resumen describe el propósito y la disposición de la tabla. Añade un atributo Summary a cada tabla.
+	A summary describes the table's purpose and layout. Add a Summary attribute to each table.	Un resumen describe el propósito y la disposición de la tabla. Agrega un atributo Summary a cada tabla.
 	List items	Elementos de lista
 	LI must be a child of L	LI debe ser hijo de L
 	List items belong in a list. Fix the list's tags.	Los elementos de lista van dentro de una lista. Corrige las etiquetas de la lista.
@@ -1245,10 +1245,10 @@
 	Document language	Idioma del documento
 	Output	Salida
 	Searchable Image (Exact)	Imagen con búsqueda (exacta)
-	Adds invisible text over each word; the page image is not changed	Añade texto invisible sobre cada palabra; la imagen de la página no cambia
+	Adds invisible text over each word; the page image is not changed	Agrega texto invisible sobre cada palabra; la imagen de la página no cambia
 	Downsample to	Reducir resolución a
 	Also recognize pages that already have text	Reconocer también las páginas que ya tienen texto
-	Pictures on those pages are recognized too; words already in the page's text are not added again	También se reconocen las imágenes de esas páginas; las palabras que ya están en el texto de la página no se vuelven a añadir
+	Pictures on those pages are recognized too; words already in the page's text are not added again	También se reconocen las imágenes de esas páginas; las palabras que ya están en el texto de la página no se vuelven a agregar
 	Text recognition isn't installed: its model files are missing. Reinstall PdfNova, or set PDFNOVA_MODELS to the folder that holds them.	El reconocimiento de texto no está instalado: faltan sus archivos de modelo. Reinstala PdfNova o define PDFNOVA_MODELS con la carpeta que los contiene.
 	Settings	Ajustes
 	Optional	Opcional
@@ -1271,7 +1271,7 @@
 	Marked	Marcado
 	Locked	Bloqueado
 	Search comments	Buscar en los comentarios
-	Add a comment	Añadir un comentario
+	Add a comment	Agregar un comentario
 	No comments yet.	Aún no hay comentarios.
 	Pick a tool in the quick bar, or type above.	Elige una herramienta en la barra rápida o escribe arriba.
 	No comments match.	Ningún comentario coincide.
@@ -1280,7 +1280,7 @@
 	Remove checkmark	Quitar marca de verificación
 	Mark with checkmark	Marcar con marca de verificación
 	Reply	Responder
-	Add a reply	Añadir una respuesta
+	Add a reply	Agregar una respuesta
 	Post	Publicar
 	Page {label}	Página {label}
 	{kind} — click to show it on the page	{kind}: haz clic para mostrarlo en la página
@@ -1361,7 +1361,7 @@
 	Move later	Mover después
 	Back to the document	Volver al documento
 	Protect Using Password	Proteger con contraseña
-	Requires user to enter a password for:	Requiere que el usuario introduzca una contraseña para:
+	Requires user to enter a password for:	Requiere que el usuario ingrese una contraseña para:
 	Viewing	Ver
 	Editing	Editar
 	Type Password	Escribe la contraseña
@@ -1546,7 +1546,7 @@
 	This file is already as small as it can be made ({size}). No copy was saved.	Este archivo ya es lo más pequeño posible ({size}). No se guardó ninguna copia.
 	Saved {place}: {before} → {after} (not smaller){detail}	Guardado {place}: {before} → {after} (no es más pequeño){detail}
 	Couldn't save the image: {e}	No se pudo guardar la imagen: {e}
-	Adding images arrives on the web with file pickers for images	Añadir imágenes llegará a la versión web con los selectores de archivos de imagen
+	Adding images arrives on the web with file pickers for images	Agregar imágenes llegará a la versión web con los selectores de archivos de imagen
 	Replacing images on page {p} arrives on the web with image pickers ({i})	Reemplazar imágenes en la página {p} llegará a la versión web con los selectores de imagen ({i})
 	{name}: choosing images arrives on the web with file pickers for images	{name}: elegir imágenes llegará a la versión web con los selectores de archivos de imagen
 	Replacing images arrives on the web with image file pickers	Reemplazar imágenes llegará a la versión web con los selectores de archivos de imagen
@@ -1555,10 +1555,10 @@
 	On the web, open or drop an image to convert it	En la versión web, abre o suelta una imagen para convertirla
 	Couldn't optimize the file: {e}	No se pudo optimizar el archivo: {e}
 	Couldn't write {path}: {e}	No se pudo escribir {path}: {e}
-	The form asks to be submitted to {u}; PdfNova doesn't send form data. Save the document to keep your entries.	El formulario pide enviarse a {u}; PdfNova no envía datos de formulario. Guarda el documento para conservar lo que has introducido.
+	The form asks to be submitted to {u}; PdfNova doesn't send form data. Save the document to keep your entries.	El formulario pide enviarse a {u}; PdfNova no envía datos de formulario. Guarda el documento para conservar lo que has ingresado.
 	This PDF uses the unsupported {s} action.	Este PDF usa una acción {s} no compatible.
 	{name}: the {other} action isn't supported yet	{name}: la acción {other} aún no es compatible
-	{name} submits the form to {url}; PdfNova doesn't send form data. Save the document to keep your entries.	{name} envía el formulario a {url}; PdfNova no envía datos de formulario. Guarda el documento para conservar lo que has introducido.
+	{name} submits the form to {url}; PdfNova doesn't send form data. Save the document to keep your entries.	{name} envía el formulario a {url}; PdfNova no envía datos de formulario. Guarda el documento para conservar lo que has ingresado.
 	Export stopped: {e}	Exportación detenida: {e}
 	Exported 1 image	Se ha exportado 1 imagen
 	Exported {n} images	Se han exportado {n} imágenes
@@ -1576,8 +1576,8 @@
 	The text is the same	El texto es el mismo
 	1 difference found	Se ha encontrado 1 diferencia
 	{n} differences found	Se han encontrado {n} diferencias
-	Added 1 comment	Se ha añadido 1 comentario
-	Added {n} comments	Se han añadido {n} comentarios
+	Added 1 comment	Se ha agregado 1 comentario
+	Added {n} comments	Se han agregado {n} comentarios
 	Choose a folder for the results	Elige una carpeta para los resultados
 	Files for {name}	Archivos para {name}
 	An action is already running	Ya hay una acción en ejecución
@@ -1626,8 +1626,8 @@
 	Files are combined from top to bottom. Leave Pages empty to take every page.	Los archivos se combinan de arriba abajo. Deja Páginas vacío para incluir todas las páginas.
 	Unlock…	Desbloquear…
 	Select a password-protected file first	Selecciona primero un archivo protegido con contraseña
-	Enter the permissions password to allow combining	Introduce la contraseña de permisos para permitir combinarlo
-	Enter the password that opens it	Introduce la contraseña que lo abre
+	Enter the permissions password to allow combining	Ingresa la contraseña de permisos para permitir combinarlo
+	Enter the password that opens it	Ingresa la contraseña que lo abre
 	Unlock {name}	Desbloquear {name}
 	Unlock {n} files	Desbloquear {n} archivos
 	The same password is tried on each file.	Se prueba la misma contraseña en cada archivo.
@@ -1636,19 +1636,19 @@
 	Wrong password	Contraseña incorrecta
 	The password is only used to read the file; it isn't saved.	La contraseña solo se usa para leer el archivo; no se guarda.
 	Unlock	Desbloquear
-	Opened, but its security settings don't allow combining. Enter the permissions password.	Se abrió, pero su configuración de seguridad no permite combinarlo. Introduce la contraseña de permisos.
+	Opened, but its security settings don't allow combining. Enter the permissions password.	Se abrió, pero su configuración de seguridad no permite combinarlo. Ingresa la contraseña de permisos.
 	Unlocked: the combined file won't be password-protected	Desbloqueado: el archivo combinado no estará protegido con contraseña
 	Unlocked {n} of {m} files	Se desbloquearon {n} de {m} archivos
 	Drop PDFs, images, text files or folders here, or choose them.	Suelta aquí PDF, imágenes, archivos de texto o carpetas, o elígelos.
-	Add folder…	Añadir carpeta…
-	Add folder and subfolders…	Añadir carpeta y subcarpetas…
-	More ways to add files	Más formas de añadir archivos
+	Add folder…	Agregar carpeta…
+	Add folder and subfolders…	Agregar carpeta y subcarpetas…
+	More ways to add files	Más formas de agregar archivos
 	Every PDF, image and text file in the folder	Todos los PDF, imágenes y archivos de texto de la carpeta
 	Every PDF, image and text file in the folder and the folders inside it	Todos los PDF, imágenes y archivos de texto de la carpeta y de las carpetas que contiene
-	Add folder	Añadir carpeta
-	Add folder and subfolders	Añadir carpeta y subcarpetas
+	Add folder	Agregar carpeta
+	Add folder and subfolders	Agregar carpeta y subcarpetas
 	No PDFs, images or text files found in {folder}	No se encontraron PDF, imágenes ni archivos de texto en {folder}
-	Added the first {n} files in {folder}	Se añadieron los primeros {n} archivos de {folder}
+	Added the first {n} files in {folder}	Se agregaron los primeros {n} archivos de {folder}
 comment menu	Edit	Editar
 	Undo {action}	Deshacer {action}
 	Redo {action}	Rehacer {action}
@@ -1662,7 +1662,7 @@ action wizard	Start	Iniciar
 	sorted ascending	orden ascendente
 	sorted descending	orden descendente
 	Protected: the combined file won't keep its security settings	Protegido: el archivo combinado no conservará su configuración de seguridad
-	Add open documents	Añadir documentos abiertos
+	Add open documents	Agregar documentos abiertos
 	All open documents	Todos los documentos abiertos
 	No documents are open	No hay documentos abiertos
 	Select a file first	Selecciona primero un archivo
@@ -1672,13 +1672,13 @@ action wizard	Start	Iniciar
 	{n} files need attention	{n} archivos necesitan atención
 	{name} can't be combined: {why}	No se puede combinar {name}: {why}
 	Check the pages of {name}: {why}	Revisa las páginas de {name}: {why}
-	Add the files to combine	Añade los archivos que quieres combinar
+	Add the files to combine	Agrega los archivos que quieres combinar
 	File name	Nombre de archivo
 	Warnings	Advertencias
 	Drag to reorder	Arrastra para reordenar
 	{k} of {n}	{k} de {n}
 	? of {n}	? de {n}
-	Added more than once	Añadido más de una vez
+	Added more than once	Agregado más de una vez
 	yesterday	ayer
 	{n} days ago	hace {n} días
 	No pages selected	No hay páginas seleccionadas
@@ -1692,9 +1692,9 @@ action wizard	Start	Iniciar
 	Includes unsaved changes	Incluye cambios sin guardar
 	Pages of {name} to combine, e.g. 1-3, 6	Páginas de {name} que combinar, p. ej., 1-3, 6
 	Remove {name}	Quitar {name}
-	Add files…	Añadir archivos…
-	Add at least two files	Añade al menos dos archivos
-	Couldn't add {name}: {e}	No se pudo añadir {name}: {e}
+	Add files…	Agregar archivos…
+	Add at least two files	Agrega al menos dos archivos
+	Couldn't add {name}: {e}	No se pudo agregar {name}: {e}
 	Couldn't combine files: {e}	No se pudieron combinar los archivos: {e}
 	Export comments	Exportar comentarios
 	Export form data	Exportar datos de formulario
@@ -1764,9 +1764,9 @@ action wizard	Start	Iniciar
 	watermark	marca de agua
 	background	fondo
 	This document isn't password-protected	Este documento no está protegido con contraseña
-	Enter permissions password…	Introducir contraseña de permisos…
+	Enter permissions password…	Ingresar contraseña de permisos…
 	Permissions password	Contraseña de permisos
-	“{name}” has security restrictions. Enter its permissions password to lift them.	«{name}» tiene restricciones de seguridad. Introduce su contraseña de permisos para quitarlas.
+	“{name}” has security restrictions. Enter its permissions password to lift them.	«{name}» tiene restricciones de seguridad. Ingresa su contraseña de permisos para quitarlas.
 	Restrictions lifted	Restricciones quitadas
 	Couldn't unlock {name}: {e}	No se pudo desbloquear {name}: {e}
 	This document has no restrictions to lift	Este documento no tiene restricciones que quitar
@@ -1780,7 +1780,7 @@ action wizard	Start	Iniciar
 	Drag to draw the area where the signature should appear.	Arrastra para dibujar el área donde debe aparecer la firma.
 	Couldn't fit the visible content: {e}	No se pudo ajustar al contenido visible: {e}
 	Drag a rectangle around the area to copy	Arrastra un rectángulo alrededor del área que quieres copiar
-	Click on the page to add a {tool}, or drag to set its size	Haz clic en la página para añadir {tool}, o arrastra para definir su tamaño
+	Click on the page to add a {tool}, or drag to set its size	Haz clic en la página para agregar {tool}, o arrastra para definir su tamaño
 	Drag a rectangle on a page to crop it; double-click a page for Set Page Boxes	Arrastra un rectángulo en una página para recortarla; haz doble clic en una página para Definir cuadros de página
 	Keep tool selected: on	Mantener la herramienta seleccionada: activado
 	Keep tool selected	Mantener la herramienta seleccionada
@@ -1869,7 +1869,7 @@ action wizard	Start	Iniciar
 	JavaScript, e.g. getField("total").value	JavaScript, p. ej., getField("total").value
 	Font: Helvetica	Fuente: Helvetica
 	e.g. en-US	p. ej., es-ES
-	Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)	Renderizado: hayro (inicial) · Interfaz: egui · Iconos: Lucide (ISC) · Fuentes: Inter, JetBrains Mono, Dancing Script (OFL)
+	Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)	Renderizado: hayro (inicial) · Interfaz: egui · Íconos: Lucide (ISC) · Fuentes: Inter, JetBrains Mono, Dancing Script (OFL)
 	CheckBox	Casilla de verificación
 	Radio	Botón de opción
 	PushButton	Botón
@@ -1880,7 +1880,7 @@ action wizard	Start	Iniciar
 	The title in the metadata and the document information differ	El título de los metadatos y el de la información del documento son distintos
 	The document is encrypted	El documento está cifrado
 	Device colour is used, but there is no PDF/A output intent	Se usa color de dispositivo, pero no hay propósito de salida PDF/A
-	DeviceCMYK is used: it needs a CMYK output intent (not added automatically)	Se usa DeviceCMYK: necesita un propósito de salida CMYK (no se añade automáticamente)
+	DeviceCMYK is used: it needs a CMYK output intent (not added automatically)	Se usa DeviceCMYK: necesita un propósito de salida CMYK (no se agrega automáticamente)
 	DeviceCMYK is used, but the PDF/A output intent isn't a CMYK profile	Se usa DeviceCMYK, pero el propósito de salida PDF/A no es un perfil CMYK
 	DeviceRGB is used, but the PDF/A output intent isn't an RGB profile	Se usa DeviceRGB, pero el propósito de salida PDF/A no es un perfil RGB
 	The document has additional actions (/AA)	El documento tiene acciones adicionales (/AA)
@@ -1894,7 +1894,7 @@ action wizard	Start	Iniciar
 	PostScript XObjects aren't allowed	No se permiten XObjects PostScript
 	Embedded files must be PDF/A files themselves (use PDF/A-3 for others)	Los archivos incrustados deben ser a su vez archivos PDF/A (usa PDF/A-3 para otros)
 	An embedded file has no AFRelationship	Un archivo incrustado no tiene AFRelationship
-	Select Icon	Seleccionar icono
+	Select Icon	Seleccionar ícono
 	Choose images	Elegir imágenes
 	{dpi} pixels/inch	{dpi} píxeles/pulgada
 	Type your {what}.	Escribe tu {what}.
@@ -1918,12 +1918,12 @@ action wizard	Start	Iniciar
 	Set the image of {name}	Definir la imagen de {name}
 	Edit script of {name}	Editar el script de {name}
 	Import {name}	Importar {name}
-	Add bookmark	Añadir marcador
+	Add bookmark	Agregar marcador
 	Rename bookmark	Cambiar nombre del marcador
 	Delete bookmark	Eliminar marcador
 	Move bookmark	Mover marcador
 	Set bookmark destination	Definir destino del marcador
-	Add stamp	Añadir sello
+	Add stamp	Agregar sello
 	Delete comment	Eliminar comentario
 	Edit comment	Editar comentario
 	Erase	Borrar
@@ -1932,7 +1932,7 @@ action wizard	Start	Iniciar
 	Move comment	Mover comentario
 	Resize comment	Cambiar tamaño del comentario
 	Change comment properties	Cambiar propiedades del comentario
-	Add field	Añadir campo
+	Add field	Agregar campo
 	Change field properties	Cambiar propiedades del campo
 	Delete field	Eliminar campo
 	Duplicate field	Duplicar campo
@@ -1949,43 +1949,43 @@ action wizard	Start	Iniciar
 	Rotate image	Girar imagen
 	Flip image	Voltear imagen
 	Delete image	Eliminar imagen
-	Add header & footer	Añadir encabezado y pie de página
+	Add header & footer	Agregar encabezado y pie de página
 	Update header & footer	Actualizar encabezado y pie de página
 	Update watermark	Actualizar marca de agua
-	Add background	Añadir fondo
+	Add background	Agregar fondo
 	Update background	Actualizar fondo
-	Add image	Añadir imagen
+	Add image	Agregar imagen
 	Edit content	Editar contenido
 	Delete content	Eliminar contenido
 	Remove redaction marks	Quitar marcas de censura
-	Add link	Añadir enlace
+	Add link	Agregar enlace
 	Change link properties	Cambiar propiedades del enlace
 	Delete link	Eliminar enlace
 	Create link	Crear enlace
 	Flatten	Acoplar
 	Flatten Fill & Sign	Acoplar Rellenar y firmar
-	Add sticky note	Añadir nota adhesiva
-	Add highlight	Añadir resaltado
-	Add underline	Añadir subrayado
-	Add strikethrough	Añadir tachado
-	Add squiggly underline	Añadir subrayado ondulado
-	Add rectangle	Añadir rectángulo
-	Add oval	Añadir óvalo
-	Add arrow	Añadir flecha
-	Add line	Añadir línea
-	Add drawing	Añadir dibujo
-	Add text box	Añadir cuadro de texto
-	Add checkmark	Añadir marca de verificación
-	Add cross	Añadir cruz
-	Add dot	Añadir punto
-	Add signature	Añadir firma
-	Add redaction mark	Añadir marca de censura
-	Add cloud	Añadir nube
-	Add polygon	Añadir polígono
-	Add connected lines	Añadir líneas conectadas
-	Add callout	Añadir llamada
-	Add inserted text	Añadir texto insertado
-	Add file attachment	Añadir archivo adjunto
+	Add sticky note	Agregar nota adhesiva
+	Add highlight	Agregar resaltado
+	Add underline	Agregar subrayado
+	Add strikethrough	Agregar tachado
+	Add squiggly underline	Agregar subrayado ondulado
+	Add rectangle	Agregar rectángulo
+	Add oval	Agregar óvalo
+	Add arrow	Agregar flecha
+	Add line	Agregar línea
+	Add drawing	Agregar dibujo
+	Add text box	Agregar cuadro de texto
+	Add checkmark	Agregar marca de verificación
+	Add cross	Agregar cruz
+	Add dot	Agregar punto
+	Add signature	Agregar firma
+	Add redaction mark	Agregar marca de censura
+	Add cloud	Agregar nube
+	Add polygon	Agregar polígono
+	Add connected lines	Agregar líneas conectadas
+	Add callout	Agregar llamada
+	Add inserted text	Agregar texto insertado
+	Add file attachment	Agregar archivo adjunto
 	Set status Accepted	Definir estado Aceptado
 	Set status Rejected	Definir estado Rechazado
 	Set status Cancelled	Definir estado Cancelado
@@ -2015,7 +2015,7 @@ action wizard	Start	Iniciar
 	Snapping	Ajuste
 	Export measurements	Exportar mediciones
 	Open a PDF to measure it.	Abre un PDF para medirlo.
-	Click vertices. Enter or double-click finishes a perimeter or area. Click the first point to close an area.	Haz clic en los vértices. Intro o un doble clic termina un perímetro o un área. Haz clic en el primer punto para cerrar un área.
+	Click vertices. Enter or double-click finishes a perimeter or area. Click the first point to close an area.	Haz clic en los vértices. Enter o un doble clic termina un perímetro o un área. Haz clic en el primer punto para cerrar un área.
 	Shift constrains to 45 degrees. Backspace removes a vertex. Escape cancels.	Mayús restringe a 45 grados. Retroceso quita un vértice. Escape cancela.
 	Angle	Ángulo
 	Click the first point to begin.	Haz clic en el primer punto para empezar.
@@ -2093,13 +2093,13 @@ action wizard	Start	Iniciar
 	Merged PRs	PR fusionados
 	PRs	PR
 	Commits	Commits
-	Lines added	Líneas añadidas
+	Lines added	Líneas agregadas
 	+LOC	+LOC
 	Lines deleted	Líneas eliminadas
 	−LOC	−LOC
 	Line delta	Diferencia de líneas
 	ΔLOC	ΔLOC
-	Binary assets added	Recursos binarios añadidos
+	Binary assets added	Recursos binarios agregados
 	+Bin	+Bin
 	Binary assets removed	Recursos binarios eliminados
 	−Bin	−Bin
@@ -2116,7 +2116,7 @@ action wizard	Start	Iniciar
 	Lines +/−	Líneas +/−
 	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{bin_added} / −{bin_deleted} binary assets, {first} – {last}	@{login}: {prs} PR, {commits} commits, +{added} / −{deleted} líneas (Δ {delta}), +{bin_added} / −{bin_deleted} recursos binarios, {first} – {last}
 	Reopen the files that were open when PdfNova last closed	Volver a abrir los archivos que estaban abiertos al cerrar PdfNova por última vez
-	Add {what}	Añadir {what}
+	Add {what}	Agregar {what}
 	Use {what}	Usar {what}
 	Place saved {what}	Colocar {what} desde lo guardado
 	Remove saved {what}	Quitar {what} de lo guardado
@@ -2172,7 +2172,7 @@ action wizard	Start	Iniciar
 	Print single-sided. Keep the sheets in order, cut at the marks, then stack the piles left to right, top to bottom.	Imprime a una cara. Mantén las hojas en orden, corta por las marcas y apila los montones de izquierda a derecha y de arriba abajo.
 	For page sizes and margins.	Para tamaños de página y márgenes.
 	The PDF text fonts can't draw “{c}” ({code}). Choose supported text.	Las fuentes de texto PDF no pueden mostrar «{c}» ({code}). Elige texto compatible.
-	The standard fonts can't draw “{c}” ({code}). Only Western European characters can be added as text for now.	Las fuentes estándar no pueden mostrar «{c}» ({code}). Por ahora solo se pueden añadir como texto caracteres de Europa occidental.
+	The standard fonts can't draw “{c}” ({code}). Only Western European characters can be added as text for now.	Las fuentes estándar no pueden mostrar «{c}» ({code}). Por ahora solo se pueden agregar como texto caracteres de Europa occidental.
 	This field's font can't draw “{c}” ({code}), so PdfNova shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	La fuente de este campo no puede mostrar «{c}» ({code}), así que PdfNova muestra ? en su lugar. El valor se guarda y los demás visores de PDF vuelven a dibujar el campo a partir de él.
 	The fonts PdfNova writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	Las fuentes con las que escribe PdfNova no pueden mostrar «{c}» ({code}), así que aparece como ? en todos los visores de PDF. El texto se guarda.
 	Open arrow	Flecha abierta
@@ -2288,7 +2288,7 @@ action wizard	Start	Iniciar
 # What was read leniently on the way, each sentence worded where the reading happens.
 	The signature is BER-encoded (indefinite lengths) rather than DER; it was read leniently.	La firma está codificada en BER (longitudes indefinidas) en vez de en DER; se ha leído con indulgencia.
 	The signed content is a constructed (segmented) OCTET STRING, as BER allows; it was read anyway.	El contenido firmado es un OCTET STRING construido (segmentado), como permite BER; se ha leído igualmente.
-	The RSA signature value does not have the length of the key's modulus (leading zero bytes dropped or added); it was read anyway.	El valor de la firma RSA no tiene la longitud del módulo de la clave (se han quitado o añadido ceros iniciales); se ha leído igualmente.
+	The RSA signature value does not have the length of the key's modulus (leading zero bytes dropped or added); it was read anyway.	El valor de la firma RSA no tiene la longitud del módulo de la clave (se han quitado o agregado ceros iniciales); se ha leído igualmente.
 	The RSA signature's DigestInfo has no NULL parameter (older signers write it so); it was read anyway.	El DigestInfo de la firma RSA no lleva el parámetro NULL (los firmadores antiguos lo escriben así); se ha leído igualmente.
 	The ECDSA signature is not in canonical DER (trailing bytes, padding or a missing sign byte); it was read anyway.	La firma ECDSA no está en DER canónico (bytes de sobra, relleno o falta el byte de signo); se ha leído igualmente.
 	The ECDSA signature is the raw r and s values instead of a DER sequence; it was read anyway.	La firma ECDSA son los valores r y s en bruto en vez de una secuencia DER; se ha leído igualmente.
@@ -2315,7 +2315,7 @@ action wizard	Start	Iniciar
 	The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.	La identidad del firmante es desconocida porque no está en tu lista de certificados de confianza y ninguno de los certificados superiores es de confianza.
 	The signer's identity is valid.	La identidad del firmante es válida.
 	The signature includes an embedded timestamp.	La firma incluye un sello de tiempo incrustado.
-	Signing time is from the clock on the signer's computer.	La hora de la firma es la del reloj del ordenador del firmante.
+	Signing time is from the clock on the signer's computer.	La hora de la firma es la del reloj de la computadora del firmante.
 	The signature's timestamp token does not cover the signature value.	El sello de tiempo de la firma no cubre el valor de la firma.
 	The signature's timestamp token could not be verified ({}).	No se ha podido verificar el sello de tiempo de la firma ({}).
 	The embedded timestamp token is valid and its authority is trusted; trusted time is {}.	El sello de tiempo incrustado es válido y su autoridad es de confianza; la hora de confianza es {}.
@@ -2347,7 +2347,7 @@ action wizard	Start	Iniciar
 	metadata	metadatos
 	links	enlaces
 	document structure	estructura del documento
-	pages added or removed	páginas añadidas o quitadas
+	pages added or removed	páginas agregadas o quitadas
 	other changes	otros cambios
 	the signed version could not be read	no se ha podido leer la versión firmada
 # What can be wrong with the pages to print (print::WORDINGS).
@@ -2364,7 +2364,7 @@ action wizard	Start	Iniciar
 # Multi-object selection and movement (#844)
 @plural	{n} object selected|{n} objects selected	{n} objeto seleccionado|{n} objetos seleccionados
 	Drag the selection to move it. Esc clears the selection.	Arrastra la selección para moverla. Esc borra la selección.
-	Shift-click to select several objects. Drag empty space to select an area.	Pulsa Mayús y haz clic para seleccionar varios objetos. Arrastra en un espacio vacío para seleccionar un área.
+	Shift-click to select several objects. Drag empty space to select an area.	Presiona Mayús y haz clic para seleccionar varios objetos. Arrastra en un espacio vacío para seleccionar un área.
 	Select at most 1000 objects at a time.	Selecciona como máximo 1000 objetos a la vez.
 	Finish or discard the text being edited before selecting several objects.	Termina o descarta la edición del texto antes de seleccionar varios objetos.
 	Move object	Mover objeto
@@ -2419,7 +2419,7 @@ key	Space	Espacio
 	Rotate page {label} counterclockwise	Girar la página {label} a la izquierda
 	Rotate page {label} clockwise	Girar la página {label} a la derecha
 	Delete page {label}	Eliminar la página {label}
-	Scroll speed (mouse wheel and arrow keys)	Velocidad de desplazamiento (rueda del ratón y teclas de flecha)
+	Scroll speed (mouse wheel and arrow keys)	Velocidad de desplazamiento (rueda del mouse y teclas de flecha)
 scroll speed	Slow	Lenta
 scroll speed	Normal	Normal
 scroll speed	Fast	Rápida
@@ -2429,7 +2429,7 @@ animation effects	Off	Desactivados
 	Enhance camera image	Mejorar foto de cámara
 	Drag the corners onto the document's edges, then choose Enhance page.	Arrastra las esquinas hasta los bordes del documento y elige Mejorar página.
 	Enhance page	Mejorar página
-	Done adding text	Terminar de añadir texto
+	Done adding text	Terminar de agregar texto
 	Discard this text (Esc)	Descartar este texto (Esc)
 	Certificate authority	Autoridad de certificación
 	End entity	Entidad final
@@ -2445,7 +2445,7 @@ animation effects	Off	Desactivados
 	Opening the browser's print dialog…	Abriendo el diálogo de impresión del navegador…
 	Couldn't print from the browser ({e}); downloaded {name} to print instead	No se pudo imprimir desde el navegador ({e}); se descargó {name} para imprimirlo
 	Tools panel side	Lado del panel de herramientas
-	Add comment	Añadir comentario
+	Add comment	Agregar comentario
 	Change tag properties	Cambiar propiedades de la etiqueta
 # Accessibility structure tags.
 	Tags panel	Panel de etiquetas
@@ -2510,7 +2510,7 @@ animation effects	Off	Desactivados
 	Allow	Permitir
 	Only allow this if you trust the source document.	Permite esta acción solo si confías en el documento de origen.
 	Open in Full Screen mode?	¿Abrir en modo de pantalla completa?
-	This document asks to open in Full Screen mode: the page fills the screen and nothing else shows. Press Esc at any time to leave it.	Este documento pide abrirse en modo de pantalla completa: la página llena la pantalla y no se muestra nada más. Pulse Esc en cualquier momento para salir.
+	This document asks to open in Full Screen mode: the page fills the screen and nothing else shows. Press Esc at any time to leave it.	Este documento pide abrirse en modo de pantalla completa: la página llena la pantalla y no se muestra nada más. Presione Esc en cualquier momento para salir.
 	Full Screen	Pantalla completa
 	Not now	Ahora no
 	Open this local PDF?	¿Abrir este PDF local?
@@ -2556,7 +2556,7 @@ animation effects	Off	Desactivados
 	Use it when a printer skips text, shading or transparency. The print is no longer searchable text; with Print in grayscale, the pictures are grey.	Úsalo cuando una impresora omite texto, sombreados o transparencias. La impresión deja de ser texto que se puede buscar; con Imprimir en escala de grises, las imágenes son grises.
 	Crop Image	Recortar imagen
 	Remove Crop	Quitar recorte
-	Trim the picture with its handles; Enter or Done applies	Recorta la imagen con sus tiradores; Intro o Hecho lo aplica
+	Trim the picture with its handles; Enter or Done applies	Recorta la imagen con sus tiradores; Enter o Hecho lo aplica
 	Redaction mark appearance	Aspecto de la marca de censura
 	Outline colour:	Color del contorno:
 	Fill colour:	Color de relleno:

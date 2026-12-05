@@ -1052,7 +1052,7 @@ fn community_card(app: &mut DesignApp, ui: &mut egui::Ui) {
         ui.set_max_width(760.0);
         ui.horizontal(|ui| {
             let (r, _) = ui.allocate_exact_size(vec2(44.0, 44.0), Sense::hover());
-            crate::about::paint_mark(ui, r, crate::about::BRAND);
+            crate::about::paint_mark(ui, r);
             ui.add_space(8.0);
             let text_width = (ui.available_width() - 16.0).max(120.0);
             ui.vertical(|ui| {

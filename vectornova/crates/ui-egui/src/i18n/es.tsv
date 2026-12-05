@@ -254,7 +254,7 @@
 	Automatic	Automático
 	Auto Size New Area Type	Ajustar automáticamente el tamaño del nuevo texto de área
 	Auto Spell Check	Revisión ortográfica automática
-	Auto-Collapse Iconic Panels	Contraer automáticamente los paneles de iconos
+	Auto-Collapse Iconic Panels	Contraer automáticamente los paneles de íconos
 	Ellipse Properties:	Propiedades de la elipse:
 	Invert Pie	Invertir sector
 	Side Length:	Longitud del lado:
@@ -475,8 +475,8 @@
 	CMYK	CMYK
 	CMYK Color	Color CMYK
 	CMYK colours print with their own values; off, they go through the colour settings too.	Los colores CMYK se imprimen con sus propios valores; si se desactiva, también pasan por los ajustes de color.
-	Collapse Panels to Icons	Contraer paneles a iconos
-	Collapse to Icons	Contraer a iconos
+	Collapse Panels to Icons	Contraer paneles a íconos
+	Collapse to Icons	Contraer a íconos
 	Collate	Intercalar
 	Collect for Export	Reunir para exportar
 	Collect in New Layer	Reunir en capa nueva
@@ -1590,8 +1590,8 @@
 	List View	Vista de lista
 	List Workspaces	Enumerar espacios de trabajo
 	Live Paint	Pintura interactiva
-	Live Paint Bucket	Bote de pintura interactiva
-	Live Paint Bucket (Stroke)	Bote de pintura interactiva (trazo)
+	Live Paint Bucket	Balde de pintura interactiva
+	Live Paint Bucket (Stroke)	Balde de pintura interactiva (trazo)
 	Live Paint Info	Información de pintura interactiva
 	Live Paint Selection Tool	Herramienta Selección de pintura interactiva
 	Live Shape Properties	Propiedades de forma dinámica
@@ -2072,7 +2072,7 @@
 	Paragraph Style Options	Opciones de estilo de párrafo
 	Paragraph Styles	Estilos de párrafo
 	Paragraph Symbol	Símbolo de párrafo
-	Part of NovaApps. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorNova.	Parte de NovaApps. MIT OR Apache-2.0. Fuentes: Source Sans 3, Inter, JetBrains Mono (OFL). Iconos: Lucide (ISC) + VectorNova.
+	Part of NovaApps. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorNova.	Parte de NovaApps. MIT OR Apache-2.0. Fuentes: Source Sans 3, Inter, JetBrains Mono (OFL). Íconos: Lucide (ISC) + VectorNova.
 	Password	Contraseña
 	Paste	Pegar
 	Paste in Back	Pegar detrás
@@ -2999,17 +2999,17 @@
 	Swatch Tiles	Mosaicos de muestras
 	Swatches	Muestras
 	Switch workspace	Cambiar espacio de trabajo
-	Add Content	Añadir contenido
+	Add Content	Agregar contenido
 	Click to apply to the selected type	Haz clic para aplicarlo al texto seleccionado
 	Create New Library	Crear nueva biblioteca
 	Create New Library…	Crear nueva biblioteca…
 	Rename Library…	Cambiar nombre de la biblioteca…
 	Delete the library “{name}”?	¿Eliminar la biblioteca “{name}”?
-	Drag art or swatches here, or use + to add the selection's colors and text styles.	Arrastra aquí ilustraciones o muestras, o usa + para añadir los colores y estilos de texto de la selección.
+	Drag art or swatches here, or use + to add the selection's colors and text styles.	Arrastra aquí ilustraciones o muestras, o usa + para agregar los colores y estilos de texto de la selección.
 	Its graphics, colors and text styles are deleted from this machine.	Sus gráficos, colores y estilos de texto se eliminan de este equipo.
 	Keep graphics, colors and text styles here to use them in any document. Libraries are stored on this machine — no account required.	Guarda aquí gráficos, colores y estilos de texto para usarlos en cualquier documento. Las bibliotecas se guardan en este equipo; no hace falta una cuenta.
 	This library is empty	Esta biblioteca está vacía
-	Add to Library	Añadir a la biblioteca
+	Add to Library	Agregar a la biblioteca
 	Delete Library	Eliminar biblioteca
 	Delete Library Item	Eliminar elemento de la biblioteca
 	No results	Sin resultados
@@ -3122,7 +3122,7 @@
 	Tool Options…	Opciones de herramienta…
 	Toolbar: Advanced / Basic	Barra de herramientas: avanzada / básica
 	Toolbar: Single/Double Column	Barra de herramientas: columna simple/doble
-	Toolbar: Add Tool	Barra de herramientas: añadir herramienta
+	Toolbar: Add Tool	Barra de herramientas: agregar herramienta
 	Toolbar: Remove Tool	Barra de herramientas: quitar herramienta
 	Toolbar: Reset	Barra de herramientas: restablecer
 	Toolbars	Barras de herramientas
@@ -3456,7 +3456,7 @@ imageTrace	Outline	Contorno
 	 to zoom in  |  	 para acercar  |  
 	 to zoom out  |  	 para alejar  |  
 	 to zoom into an area	 para acercar un área
-	Hold	Mantener pulsado
+	Hold	Mantener presionado
 	 right or left to zoom in or out  |  	 a la derecha o a la izquierda para acercar o alejar  |  
 	 to keep zooming	 para seguir haciendo zoom
 	 an object to copy its attributes  |  	 en un objeto para copiar sus atributos  |  

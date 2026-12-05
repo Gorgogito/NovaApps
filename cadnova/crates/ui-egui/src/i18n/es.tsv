@@ -32,10 +32,10 @@
 	About	Acerca de
 	About CADNova	Acerca de CADNova
 	Absolute	Absolutas
-	Add Current Scale	Añadir escala actual
-	Add Leader	Añadir directriz
-	Add Vertex	Añadir vértice
-	Add/Delete Scales...	Añadir/eliminar escalas...
+	Add Current Scale	Agregar escala actual
+	Add Leader	Agregar directriz
+	Add Vertex	Agregar vértice
+	Add/Delete Scales...	Agregar/eliminar escalas...
 	Additional angles	Ángulos adicionales
 	Align	Alinear
 	Align Text	Alinear texto
@@ -53,7 +53,7 @@
 	Annotative Object Scale	Escala de objeto anotativo
 	Annotative Update	Actualizar anotativos
 	Apparent Intersection	Intersección aparente
-	Append to current selection set	Añadir al conjunto de selección actual
+	Append to current selection set	Agregar al conjunto de selección actual
 	Apply	Aplicar
 	Apply to:	Aplicar a:
 	Apply true color	Aplicar color verdadero
@@ -79,7 +79,7 @@
 	Baseline	Línea base
 	Batch Publish	Publicar en lote
 	Batch Publish...	Publicar en lote...
-	Binary assets added	Recursos binarios añadidos
+	Binary assets added	Recursos binarios agregados
 	Binary assets removed	Recursos binarios eliminados
 	Bind	Unir
 	Bind...	Unir...
@@ -185,7 +185,7 @@
 	Create Block	Crear bloque
 	Creates a user parameter	Crea un parámetro de usuario
 	Crosshair size	Tamaño del cursor en cruz
-	Ctrl+Enter to finish	Ctrl+Intro para terminar
+	Ctrl+Enter to finish	Ctrl+Enter para terminar
 	Current Scale Only	Solo la escala actual
 	Current layer	Capa actual
 	Current selection	Selección actual
@@ -281,50 +281,50 @@
 	End Y	Y final
 	End angle	Ángulo final
 	Endpoint	Punto final
-	Enter	Intro
-	Enter Top, Zero or Bottom.	Introduce Top, Zero o Bottom.
-	Enter a fit data option	Introduce una opción de datos de ajuste
-	Enter a pattern name	Introduce un nombre de patrón
-	Enter a vertex editing option	Introduce una opción de edición de vértices
-	Enter an option	Introduce una opción
-	Enter angle of xline	Introduce el ángulo de la línea auxiliar
-	Enter angle of xline (0) or	Introduce el ángulo de la línea auxiliar (0) o
-	Enter area of rectangle in current units	Introduce el área del rectángulo en las unidades actuales
-	Enter attribute prompt	Introduce la solicitud del atributo
-	Enter attribute tag name	Introduce la etiqueta del atributo
-	Enter attribute value	Introduce el valor del atributo
-	Enter block name	Introduce el nombre del bloque
-	Enter constraint type	Introduce el tipo de restricción
-	Enter continuity	Introduce la continuidad
-	Enter default attribute value	Introduce el valor predeterminado del atributo
-	Enter degree of spline	Introduce el grado de la spline
-	Enter delta angle	Introduce el incremento angular
-	Enter delta length or	Introduce el incremento de longitud o
-	Enter dimension text	Introduce el texto de cota
-	Enter dimension text (<> = measurement)	Introduce el texto de cota (<> = medida)
-	Enter dimension value or [name=expression]	Introduce el valor de cota o [nombre=expresión]
-	Enter dimension variable name to override	Introduce la variable de cota que deseas modificar
-	Enter justification type	Introduce el tipo de justificación
-	Enter leader text	Introduce el texto de la directriz
-	Enter mline scale	Introduce la escala de la línea múltiple
-	Enter mode	Introduce el modo
-	Enter name of block to insert	Introduce el nombre del bloque que deseas insertar
-	Enter new text	Introduce el nuevo texto
-	Enter next point	Introduce el siguiente punto
-	Enter number of columns	Introduce el número de columnas
-	Enter number of data rows	Introduce el número de filas de datos
-	Enter number of items	Introduce el número de elementos
-	Enter number of items along path	Introduce el número de elementos a lo largo del camino
-	Enter number of sides	Introduce el número de lados
-	Enter number of turns	Introduce el número de vueltas
-	Enter percentage length	Introduce el porcentaje de longitud
-	Enter rectangle length	Introduce la longitud del rectángulo
-	Enter rectangle width	Introduce la anchura del rectángulo
-	Enter scale factor	Introduce el factor de escala
-	Enter text	Introduce el texto
-	Enter text (use \P for new paragraphs)	Introduce el texto (usa \P para párrafos nuevos)
-	Enter the number of segments	Introduce el número de segmentos
-	Enter twist direction of helix	Introduce el sentido de giro de la hélice
+	Enter	Enter
+	Enter Top, Zero or Bottom.	Ingresa Top, Zero o Bottom.
+	Enter a fit data option	Ingresa una opción de datos de ajuste
+	Enter a pattern name	Ingresa un nombre de patrón
+	Enter a vertex editing option	Ingresa una opción de edición de vértices
+	Enter an option	Ingresa una opción
+	Enter angle of xline	Ingresa el ángulo de la línea auxiliar
+	Enter angle of xline (0) or	Ingresa el ángulo de la línea auxiliar (0) o
+	Enter area of rectangle in current units	Ingresa el área del rectángulo en las unidades actuales
+	Enter attribute prompt	Ingresa la solicitud del atributo
+	Enter attribute tag name	Ingresa la etiqueta del atributo
+	Enter attribute value	Ingresa el valor del atributo
+	Enter block name	Ingresa el nombre del bloque
+	Enter constraint type	Ingresa el tipo de restricción
+	Enter continuity	Ingresa la continuidad
+	Enter default attribute value	Ingresa el valor predeterminado del atributo
+	Enter degree of spline	Ingresa el grado de la spline
+	Enter delta angle	Ingresa el incremento angular
+	Enter delta length or	Ingresa el incremento de longitud o
+	Enter dimension text	Ingresa el texto de cota
+	Enter dimension text (<> = measurement)	Ingresa el texto de cota (<> = medida)
+	Enter dimension value or [name=expression]	Ingresa el valor de cota o [nombre=expresión]
+	Enter dimension variable name to override	Ingresa la variable de cota que deseas modificar
+	Enter justification type	Ingresa el tipo de justificación
+	Enter leader text	Ingresa el texto de la directriz
+	Enter mline scale	Ingresa la escala de la línea múltiple
+	Enter mode	Ingresa el modo
+	Enter name of block to insert	Ingresa el nombre del bloque que deseas insertar
+	Enter new text	Ingresa el nuevo texto
+	Enter next point	Ingresa el siguiente punto
+	Enter number of columns	Ingresa el número de columnas
+	Enter number of data rows	Ingresa el número de filas de datos
+	Enter number of items	Ingresa el número de elementos
+	Enter number of items along path	Ingresa el número de elementos a lo largo del camino
+	Enter number of sides	Ingresa el número de lados
+	Enter number of turns	Ingresa el número de vueltas
+	Enter percentage length	Ingresa el porcentaje de longitud
+	Enter rectangle length	Ingresa la longitud del rectángulo
+	Enter rectangle width	Ingresa la anchura del rectángulo
+	Enter scale factor	Ingresa el factor de escala
+	Enter text	Ingresa el texto
+	Enter text (use \P for new paragraphs)	Ingresa el texto (usa \P para párrafos nuevos)
+	Enter the number of segments	Ingresa el número de segmentos
+	Enter twist direction of helix	Ingresa el sentido de giro de la hélice
 	Entire drawing	Todo el dibujo
 	Equal	Igual
 	Erase	Borrar
@@ -378,11 +378,11 @@
 	Gradient	Degradado
 	Gradient...	Degradado...
 	Green	Verde
-	Grid (F7)	Rejilla (F7)
-	Grid Display	Mostrar rejilla
-	Grid On (F7)	Activar rejilla (F7)
-	Grid snap	Forzar cursor a la rejilla
-	Grid spacing	Espaciado de rejilla
+	Grid (F7)	Cuadrícula (F7)
+	Grid Display	Mostrar cuadrícula
+	Grid On (F7)	Activar cuadrícula (F7)
+	Grid snap	Forzar cursor a la cuadrícula
+	Grid spacing	Espaciado de cuadrícula
 	Grip Edit	Editar con pinzamientos
 	Grip Mirror	Simetría con pinzamientos
 	Grip Option	Opción de pinzamiento
@@ -410,7 +410,7 @@
 	Hide Palette	Ocultar paleta
 	Hide Palettes	Ocultar paletas
 	History	Historial
-	Hold Shift to add to the selection	Mantener pulsada Mayús para añadir a la selección
+	Hold Shift to add to the selection	Mantener presionada Mayús para agregar a la selección
 	Home	Inicio
 	Horizontal	Horizontal
 	HorizontalDistance	Distancia horizontal
@@ -491,7 +491,7 @@
 	Line delta	Diferencia de líneas
 	Linear	Lineal
 	Lines +/−	Líneas +/−
-	Lines added	Líneas añadidas
+	Lines added	Líneas agregadas
 	Lines deleted	Líneas eliminadas
 	Lines of Command History	Líneas del historial de comandos
 	Linetype	Tipo de línea
@@ -711,7 +711,7 @@
 	Show in Tool Sets	Mostrar en los conjuntos de herramientas
 	Snap Overrides	Anulaciones de referencia a objetos
 	Snap type	Tipo de forzado de cursor
-	Snap, grid, polar tracking and Dynamic Input:	Forzar cursor, rejilla, rastreo polar y entrada dinámica:
+	Snap, grid, polar tracking and Dynamic Input:	Forzar cursor, cuadrícula, rastreo polar y entrada dinámica:
 	Solid Editing	Edición de sólidos
 	Spline Edit	Editar spline
 	Stretch Vertex	Estirar vértice
@@ -722,7 +722,7 @@
 	Text Objects Only	Solo objetos de texto
 	Thaw Layer	Reutilizar capa
 	The aperture is how near the cursor must come to a point for an object snap to find it.	La apertura indica cuánto debe acercarse el cursor a un punto para que la referencia a objetos lo encuentre.
-	Time-sensitive right-click: a quick click is Enter, holding opens the menu	Clic derecho según duración: un clic rápido equivale a Intro; mantenerlo abre el menú
+	Time-sensitive right-click: a quick click is Enter, holding opens the menu	Clic derecho según duración: un clic rápido equivale a Enter; mantenerlo abre el menú
 	To	A
 	Tolerance...	Tolerancia...
 	Track orthogonally only	Rastrear solo ortogonalmente
@@ -747,7 +747,7 @@
 	Use object linetype	Usar tipo de línea del objeto
 	Use object lineweight	Usar grosor de línea del objeto
 	Remove	Quitar
-	Add	Añadir
+	Add	Agregar
 	Open a drawing first.	Abre primero un dibujo.
 	Plot table type	Tipo de tabla de trazado
 	Color-dependent	Dependiente del color
@@ -811,7 +811,7 @@
 	Relative	Relativas
 	Remove Leader	Eliminar directriz
 	Remove the viewport override	Eliminar modificación de la ventana gráfica
-	Add to Working Set	Añadir al conjunto de trabajo
+	Add to Working Set	Agregar al conjunto de trabajo
 	Edit Reference In-Place	Editar referencia in situ
 	Save Reference Edits	Guardar cambios de la referencia
 	Working Set	Conjunto de trabajo
@@ -881,7 +881,7 @@
 	Select arc style	Selecciona el estilo de arco
 	Select arc, circle, line	Selecciona un arco, círculo o línea
 	Select at least two objects to join.	Selecciona al menos dos objetos para unir.
-	Select circle or arc to add center mark	Selecciona un círculo o arco para añadir la marca de centro
+	Select circle or arc to add center mark	Selecciona un círculo o arco para agregar la marca de centro
 	Select closed objects (regions, closed polylines, circles).	Selecciona objetos cerrados (regiones, polilíneas cerradas, círculos).
 	Select first line	Selecciona la primera línea
 	Select first line or arc	Selecciona la primera línea o arco
@@ -940,7 +940,7 @@
 	Snap Mode (F9)	Forzar cursor (F9)
 	Snap On (F9)	Activar forzar cursor (F9)
 	Snap X spacing	Intervalo X de forzado de cursor
-	Snap and Grid	Forzar cursor y rejilla
+	Snap and Grid	Forzar cursor y cuadrícula
 	Solid	Sólido
 	Sort	Ordenar
 	Specify a point	Indica un punto
@@ -1097,7 +1097,7 @@
 	Symmetric	Simétrica
 	Synchronize Attributes	Sincronizar atributos
 	Toggle PICKADD (off: each pick replaces the selection)	Alternar PICKADD (desactivado: cada clic reemplaza la selección)
-	Toggle PICKADD (on: picks add to the selection)	Alternar PICKADD (activado: los clics añaden objetos a la selección)
+	Toggle PICKADD (on: picks add to the selection)	Alternar PICKADD (activado: los clics agregan objetos a la selección)
 	TOP	SUP.
 	Table	Tabla
 	Table Style...	Estilo de tabla...
@@ -1131,8 +1131,8 @@
 	Turn Quick Properties off (QPMODE)	Desactivar propiedades rápidas (QPMODE)
 	Type	Tipo
 	Type a command	Escribe un comando
-	Type text; Enter starts a new paragraph	Escribe el texto; Intro inicia un párrafo nuevo
-	UCS Icon	Icono del SCP
+	Type text; Enter starts a new paragraph	Escribe el texto; Enter inicia un párrafo nuevo
+	UCS Icon	Ícono del SCP
 	Undo	Deshacer
 	Undo (⌘Z)	Deshacer (⌘Z)
 	Ungroup	Desagrupar
@@ -1219,18 +1219,18 @@
 	Show System Cursor	Mostrar cursor del sistema
 	Animation Effects	Efectos de animación
 	Animation effects	Efectos de animación
-	3D Mouse...	Ratón 3D...
-	3D Mouse	Ratón 3D
-	Calibrate 3D Mouse	Calibrar ratón 3D
-	3D Mouse Navigation	Navegación con ratón 3D
-	3D mouse input is unavailable on this platform	El ratón 3D no está disponible en esta plataforma
-	No supported 3D mouse found	No se encontró un ratón 3D compatible
-	Release the 3D mouse to calibrate its resting position	Suelta el ratón 3D para calibrar su posición de reposo
-	3D mouse connected	Ratón 3D conectado
-	3D mouse busy, possibly 3DxWare or missing device permissions	Ratón 3D ocupado, posiblemente por 3DxWare o por falta de permisos del dispositivo
-	3D mouse disconnected	Ratón 3D desconectado
-	3D mouse input could not be started	No se pudo iniciar el ratón 3D
-	Enable 3D mouse navigation	Activar navegación con ratón 3D
+	3D Mouse...	Mouse 3D...
+	3D Mouse	Mouse 3D
+	Calibrate 3D Mouse	Calibrar mouse 3D
+	3D Mouse Navigation	Navegación con mouse 3D
+	3D mouse input is unavailable on this platform	El mouse 3D no está disponible en esta plataforma
+	No supported 3D mouse found	No se encontró un mouse 3D compatible
+	Release the 3D mouse to calibrate its resting position	Suelta el mouse 3D para calibrar su posición de reposo
+	3D mouse connected	Mouse 3D conectado
+	3D mouse busy, possibly 3DxWare or missing device permissions	Mouse 3D ocupado, posiblemente por 3DxWare o por falta de permisos del dispositivo
+	3D mouse disconnected	Mouse 3D desconectado
+	3D mouse input could not be started	No se pudo iniciar el mouse 3D
+	Enable 3D mouse navigation	Activar navegación con mouse 3D
 	Pan sensitivity	Sensibilidad del encuadre
 	Zoom sensitivity	Sensibilidad de zoom
 	Reverse zoom direction	Invertir dirección del zoom

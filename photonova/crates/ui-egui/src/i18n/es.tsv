@@ -65,7 +65,7 @@
 	Open…	Abrir…
 	Open As…	Abrir como…
 	Open EXR Parts…	Abrir partes EXR…
-	Add beauty precomp from the AOVs	Añadir la precomposición de belleza a partir de los AOV
+	Add beauty precomp from the AOVs	Agregar la precomposición de belleza a partir de los AOV
 	Both	Ambas
 	Left	Izquierda
 	Right	Derecha
@@ -97,7 +97,7 @@
 	Color Lookup Tables…	Tablas de consulta de colores…
 	Data Sets as Files…	Conjuntos de datos en archivos…
 	Paths to Illustrator…	Trazados a Illustrator…
-	Render Video…	Procesar vídeo…
+	Render Video…	Procesar video…
 	Generate	Generar
 	Image Assets	Recursos de imagen
 	Place Embedded…	Colocar incrustado…
@@ -125,7 +125,7 @@
 	Use:	Usar:
 	Files	Archivos
 	Folder	Carpeta
-	Add Open Files	Añadir archivos abiertos
+	Add Open Files	Agregar archivos abiertos
 	Sort By Name	Ordenar por nombre
 	Attempt to Automatically Align Source Images	Intentar alinear automáticamente las imágenes de origen
 	Create Smart Object after Loading Layers	Crear objeto inteligente tras cargar las capas
@@ -153,7 +153,7 @@
 	Search…	Buscar…
 	Check Spelling…	Revisar ortografía…
 	Find and Replace Text…	Buscar y reemplazar texto…
-	Add to Dictionary	Añadir al diccionario
+	Add to Dictionary	Agregar al diccionario
 	No Spelling Suggestions	Sin sugerencias ortográficas
 	Fill…	Rellenar…
 	Stroke…	Contornear…
@@ -192,7 +192,7 @@
 	Purge	Purgar
 	Clipboard	Portapapeles
 	Histories	Historias
-	Video Cache	Caché de vídeo
+	Video Cache	Caché de video
 	All	Todo
 	Presets	Ajustes preestablecidos
 	Preset Manager…	Gestor de ajustes preestablecidos…
@@ -319,8 +319,8 @@
 	New Adjustment Layer	Nueva capa de ajuste
 	New Layer Based Slice	Nuevo sector basado en capa
 	New Smart Object via Copy	Nuevo objeto inteligente mediante copia
-	New Blank Video Layer	Nueva capa de vídeo en blanco
-	New Video Layer from File…	Nueva capa de vídeo desde archivo…
+	New Blank Video Layer	Nueva capa de video en blanco
+	New Video Layer from File…	Nueva capa de video desde archivo…
 	Duplicate Layer…	Duplicar capa…
 	Delete Layer	Eliminar capa
 	Delete	Eliminar
@@ -366,7 +366,7 @@
 	Link Layer Mask	Vincular máscara de capa
 	Unlink Layer Mask	Desvincular máscara de capa
 	Link Vector Mask	Vincular máscara vectorial
-	Add Vector Mask	Añadir máscara vectorial
+	Add Vector Mask	Agregar máscara vectorial
 	Vector Mask from Current Path	Máscara vectorial desde el trazado actual
 	Create Clipping Mask	Crear máscara de recorte
 	Release Clipping Mask	Soltar máscara de recorte
@@ -395,18 +395,18 @@
 	Standard Deviation	Desviación estándar
 	Summation	Sumatoria
 	Variance	Varianza
-	Video Layers	Capas de vídeo
+	Video Layers	Capas de video
 	Interpret Footage…	Interpretar material de archivo…
 	Replace Footage…	Reemplazar material de archivo…
 	Reload Frame	Recargar fotograma
-	Show Altered Video	Mostrar vídeo alterado
+	Show Altered Video	Mostrar video alterado
 	Restore Frame	Restaurar fotograma
 	Restore All Frames	Restaurar todos los fotogramas
 	Insert Blank Frame	Insertar fotograma en blanco
 	Delete Frame	Eliminar fotograma
 	Duplicate Frame	Duplicar fotograma
 	Frame from Layers	Fotograma a partir de capas
-	Video Frames to Layers…	Fotogramas de vídeo a capas…
+	Video Frames to Layers…	Fotogramas de video a capas…
 	Rasterize	Rasterizar
 	Rasterize Type	Rasterizar texto
 	Rasterize Type Layer	Rasterizar capa de texto
@@ -425,8 +425,8 @@
 	Select Layer Below	Seleccionar la capa de abajo
 	Select Top Layer	Seleccionar la capa superior
 	Select Bottom Layer	Seleccionar la capa inferior
-	Add Layer Above to Selection	Añadir la capa de arriba a la selección
-	Add Layer Below to Selection	Añadir la capa de abajo a la selección
+	Add Layer Above to Selection	Agregar la capa de arriba a la selección
+	Add Layer Below to Selection	Agregar la capa de abajo a la selección
 	Stamp Down	Sellar hacia abajo
 	Flatten Image	Acoplar imagen
 	Matting	Halos
@@ -557,7 +557,7 @@
 	Field Blur…	Desenfoque de campo…
 # Field Blur pins (#3373)
 	No pin selected	Ningún pin seleccionado
-	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Haga clic en la imagen para añadir un pin; arrastre un pin para moverlo o su anillo para cambiar el desenfoque. Suprimir elimina el pin seleccionado.
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Haga clic en la imagen para agregar un pin; arrastre un pin para moverlo o su anillo para cambiar el desenfoque. Suprimir elimina el pin seleccionado.
 	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Arrastre los manejadores del contorno para cambiar su tamaño y girarlo, el cuadrado para redondear las esquinas y los puntos interiores para fijar dónde empieza el desenfoque.
 	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Arrastre el pin para mover la banda o su anillo para cambiar el desenfoque. Arrastre las líneas continuas para ensanchar la banda nítida, las discontinuas para fijar la transición y los puntos para girarla.
 	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Arrastre los manejadores del contorno para cambiar su tamaño y girarlo; el anillo fija el ángulo de desenfoque.
@@ -586,7 +586,7 @@
 	Wave…	Onda…
 	ZigZag…	Zigzag…
 	Noise	Ruido
-	Add Noise…	Añadir ruido…
+	Add Noise…	Agregar ruido…
 	Despeckle	Destramar
 	Dust & Scratches…	Polvo y arañazos…
 	Median…	Mediana…
@@ -625,7 +625,7 @@
 	Tiles…	Azulejos…
 	Trace Contour…	Trazar contorno…
 	Wind…	Viento…
-	Video	Vídeo
+	Video	Video
 	De-Interlace…	Desentrelazar…
 	NTSC Colors	Colores NTSC
 	Other	Otro
@@ -701,7 +701,7 @@
 	Pattern Preview	Vista previa de motivo
 	Brush Preview	Vista previa del pincel
 	Mesh	Malla
-	Edit Pins	Editar chinchetas
+	Edit Pins	Editar pines
 	Document Bounds	Límites del documento
 	Show Extras Options…	Opciones de extras…
 	Rulers	Reglas
@@ -818,7 +818,7 @@
 
 # Dialogs and panels
 	(print to the printer)	(imprimir en la impresora)
-	+ Add variable	+ Añadir variable
+	+ Add variable	+ Agregar variable
 	30 frames @ 30 fps	30 fotogramas @ 30 fps
 	3D LUT File	Archivo LUT 3D
 	Absolute	Absoluto
@@ -826,17 +826,17 @@
 	Action	Acción
 	Adaptive	Adaptativo
 	Adaptive Wide Angle isn't open	Gran angular adaptable no está abierto
-	Add	Añadir
-	Add Layer Mask	Añadir máscara de capa
-	Add Stop	Añadir parada
-	Add a layer style	Añadir un estilo de capa
-	Add a mask  (from the selection; {key} inverts)	Añadir una máscara  (de la selección; {key} la invierte)
-	Add an adjustment	Añadir un ajuste
-	Add disk	Añadir disco
-	Add space after paragraph	Añadir espacio después del párrafo
-	Add space before paragraph	Añadir espacio antes del párrafo
-	Add to Sample	Añadir a la muestra
-	Add to selection  ({key})	Añadir a la selección  ({key})
+	Add	Agregar
+	Add Layer Mask	Agregar máscara de capa
+	Add Stop	Agregar parada
+	Add a layer style	Agregar un estilo de capa
+	Add a mask  (from the selection; {key} inverts)	Agregar una máscara  (de la selección; {key} la invierte)
+	Add an adjustment	Agregar un ajuste
+	Add disk	Agregar disco
+	Add space after paragraph	Agregar espacio después del párrafo
+	Add space before paragraph	Agregar espacio antes del párrafo
+	Add to Sample	Agregar a la muestra
+	Add to selection  ({key})	Agregar a la selección  ({key})
 	Adjust for Zoom	Ajustar según el zoom
 	Adjustment visible	Ajuste visible
 	Adobe RGB (1998) compatible	Compatible con Adobe RGB (1998)
@@ -863,7 +863,7 @@
 	Appearance	Apariencia
 	Appearance (Layer Style)	Apariencia (estilo de capa)
 	Apply Layer Mask	Aplicar máscara de capa
-	Add Mask to Selection	Añadir máscara a la selección
+	Add Mask to Selection	Agregar máscara a la selección
 	Subtract Mask from Selection	Restar máscara de la selección
 	Intersect Mask with Selection	Intersecar máscara con la selección
 	Apply Per Tip	Aplicar por punta
@@ -915,7 +915,7 @@
 	Brightness	Brillo
 	Brightness Jitter	Variación de brillo
 	Brightness/Contrast	Brillo/contraste
-	Bring the selected pin forward	Traer la chincheta seleccionada al frente
+	Bring the selected pin forward	Traer el pin seleccionado al frente
 	Brush Preset picker	Selector de ajustes preestablecidos de pincel
 	Brush Reconstruct Options	Opciones de reconstrucción del pincel
 	Brush Tool Options	Opciones de la herramienta Pincel
@@ -949,13 +949,13 @@
 	Clear Override	Quitar excepción
 	Clear Samples	Borrar muestras
 	Click sets foreground · right-click sets background	El clic establece el color frontal · el clic derecho establece el de fondo
-	Click the first point or press {key} to close · Esc cancels	Haga clic en el primer punto o pulse {key} para cerrar · Esc cancela
-	Click to add a point · drag off or {key}-click or Delete to remove	Clic para añadir un punto · arrastre fuera, {key}-clic o Delete para quitar
+	Click the first point or press {key} to close · Esc cancels	Haga clic en el primer punto o presione {key} para cerrar · Esc cancela
+	Click to add a point · drag off or {key}-click or Delete to remove	Clic para agregar un punto · arrastre fuera, {key}-clic o Delete para quitar
 	Click to apply, {key}-click to clear overrides, double-click for Style Options	Clic para aplicar, {key}-clic para quitar excepciones, doble clic para Opciones de estilo
 	Click to edit the gradient	Haga clic para editar el degradado
 	Click to restore the current colour	Haga clic para restaurar el color actual
 	Click to zoom in  ·  {key}-click to zoom out  ·  drag right/left to zoom in/out	Clic para acercar  ·  {key}-clic para alejar  ·  arrastre a la derecha/izquierda para acercar/alejar
-	Click with the Note tool to add a note.	Haga clic con la herramienta Nota para añadir una nota.
+	Click with the Note tool to add a note.	Haga clic con la herramienta Nota para agregar una nota.
 	Click: corner · Drag: smooth · Click first point: close · {key} finish · Esc cancel	Clic: esquina · Arrastrar: suavizar · Clic en el primer punto: cerrar · {key}: terminar · Esc: cancelar
 	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Clic: esquina · Arrastrar: suavizar · {alt}+arrastrar: romper manejador · Clic o arrastrar en el primer punto: cerrar · {key}: terminar · Esc: cancelar
 	Clip to layer below	Recortar a la capa inferior
@@ -1001,7 +1001,7 @@
 	Create	Crear
 	Create Droplet	Crear droplet
 	Create Texture	Crear textura
-	Create Video Timeline	Crear línea de tiempo de vídeo
+	Create Video Timeline	Crear línea de tiempo de video
 	Create a new count group	Crear un grupo de recuento nuevo
 	Create a new document or open an existing file.	Cree un documento nuevo o abra un archivo existente.
 	Create a new group	Crear un grupo nuevo
@@ -1043,7 +1043,7 @@
 	Delete Group	Eliminar grupo
 	Delete Layer Mask	Eliminar máscara de capa
 	Delete Layers	Eliminar capas
-	Add Shortcut	Añadir método abreviado
+	Add Shortcut	Agregar método abreviado
 	Delete Shortcut	Eliminar método abreviado
 	Delete Timeline	Eliminar línea de tiempo
 	Delete Tool Preset	Eliminar ajuste preestablecido de herramienta
@@ -1092,9 +1092,9 @@
 	Done	Hecho
 	Dots	Puntos
 	Drag a rectangle around the object	Arrastre un rectángulo alrededor del objeto
-	Drag on the image to add a constraint; Shift for horizontal/vertical; right-click to delete.	Arrastre sobre la imagen para añadir una restricción; Mayús para horizontal/vertical; clic derecho para eliminar.
+	Drag on the image to add a constraint; Shift for horizontal/vertical; right-click to delete.	Arrastre sobre la imagen para agregar una restricción; Mayús para horizontal/vertical; clic derecho para eliminar.
 	Drag to move the active shape's path or the Work Path	Arrastre para mover el trazado de la forma activa o el trazado de trabajo
-	Click: select anchor · Drag: move anchor, handle or segment · {shift}-click: add · {alt}-click: whole subpath	Clic: seleccionar punto · Arrastrar: mover punto, manejador o segmento · {shift}-clic: añadir · {alt}-clic: subtrazado completo
+	Click: select anchor · Drag: move anchor, handle or segment · {shift}-click: add · {alt}-click: whole subpath	Clic: seleccionar punto · Arrastrar: mover punto, manejador o segmento · {shift}-clic: agregar · {alt}-clic: subtrazado completo
 	Draw with the Pen tool (P) or make a work path from a selection.	Dibuje con la herramienta Pluma (P) o cree un trazado de trabajo a partir de una selección.
 	Drop an image or PSD anywhere to open it.	Suelte una imagen o un PSD en cualquier lugar para abrirlo.
 	Native file drag-and-drop is unavailable	Arrastrar y soltar archivos de forma nativa no está disponible en Wayland
@@ -1350,7 +1350,7 @@
 	PhotoNova	PhotoNova
 	PhotoNova Manages Colors	PhotoNova gestiona el color
 	PhotoNova — an open-source, native image editor written in Rust.	PhotoNova — un editor de imágenes nativo y de código abierto escrito en Rust.
-	Pin Depth:	Profundidad de la chincheta:
+	Pin Depth:	Profundidad del pin:
 	Pixel Length:	Longitud en píxeles:
 	Pixels/Centimeter	Píxeles/centímetro
 	Pixels/Inch	Píxeles/pulgada
@@ -1367,7 +1367,7 @@
 	Preset Type	Tipo de ajuste preestablecido
 	Preset:	Ajuste preestablecido:
 	Presets:	Ajustes preestablecidos:
-	Press keys…	Pulse las teclas…
+	Press keys…	Presione las teclas…
 	Pressure	Presión
 	Pressure for Opacity	Presión para la opacidad
 	Pressure for Size	Presión para el tamaño
@@ -1409,7 +1409,7 @@
 	Relative	Relativo
 	Relative Colorimetric	Colorimétrico relativo
 	Remove	Quitar
-	Remove All Pins	Quitar todas las chinchetas
+	Remove All Pins	Quitar todos los pines
 	Remove Background	Quitar el fondo
 	Remove Planes	Quitar los planos
 	Remove Tool	Herramienta Quitar
@@ -1476,7 +1476,7 @@
 	Selections	Selecciones
 	Selective	Selectivo
 	Selective Color	Corrección selectiva
-	Send the selected pin backward	Enviar la chincheta seleccionada atrás
+	Send the selected pin backward	Enviar el pin seleccionado atrás
 	Set additional smoothing options	Establecer opciones de suavizado adicionales
 	Set background color	Establecer el color de fondo
 	Set foreground color	Establecer el color frontal
@@ -1636,7 +1636,7 @@
 	Centimeters	Centímetros
 	Choke	Contraer
 	Classic	Clásico
-	Click to add text	Haga clic para añadir texto
+	Click to add text	Haga clic para agregar texto
 	Click to fill similar colours	Haga clic para rellenar colores similares
 	Clone Stamp Tool	Herramienta Tampón de clonar
 	Color Burn	Subexposición de color
@@ -1669,7 +1669,7 @@
 	Down	Abajo
 	Drag to draw a gradient	Arrastre para dibujar un degradado
 	Drag to move the active layer	Arrastre para mover la capa activa
-	Drag to pan  ·  hold Space with any tool	Arrastre para desplazar  ·  mantenga pulsado Espacio con cualquier herramienta
+	Drag to pan  ·  hold Space with any tool	Arrastre para desplazar  ·  mantenga presionado Espacio con cualquier herramienta
 	Drop Shadow	Sombra paralela
 	Dual Brush	Pincel dual
 	Edge	Borde
@@ -1687,7 +1687,7 @@
 	Eyedropper Tool	Herramienta Cuentagotas
 	Fade	Desvanecer
 	Fill Opacity	Opacidad del relleno
-	Film & Video	Película y vídeo
+	Film & Video	Película y video
 	From	Desde
 	General	General
 	GitHub	GitHub
@@ -1753,14 +1753,14 @@
 	Outer Bevel	Bisel exterior
 	Outer Glow	Resplandor exterior
 	Overlay	Superponer
-	Paint Bucket Tool	Herramienta Bote de pintura
+	Paint Bucket Tool	Herramienta Balde de pintura
 	Paints from the document's opening state	Pinta a partir del estado en que se abrió el documento
 	Path Selection Tool	Herramienta Selección de trazado
 	Direct Selection Tool	Herramienta Selección directa
-	Add Anchor Point Tool	Herramienta Añadir punto de ancla
+	Add Anchor Point Tool	Herramienta Agregar punto de ancla
 	Delete Anchor Point Tool	Herramienta Eliminar punto de ancla
-	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Haga clic en un segmento para añadir un punto de ancla · {alt}-clic en un punto de ancla para eliminarlo
-	Click an anchor point to delete it · {alt}-click a segment to add one	Haga clic en un punto de ancla para eliminarlo · {alt}-clic en un segmento para añadir uno
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Haga clic en un segmento para agregar un punto de ancla · {alt}-clic en un punto de ancla para eliminarlo
+	Click an anchor point to delete it · {alt}-click a segment to add one	Haga clic en un punto de ancla para eliminarlo · {alt}-clic en un segmento para agregar uno
 	Pattern Overlay	Superposición de motivo
 	Pen Pressure	Presión de la pluma
 	Pen Tilt	Inclinación de la pluma
@@ -1880,7 +1880,7 @@
 	Apply auto tone	Aplicar el tono automático
 	Ask	Preguntar
 	Ask before saving layered tiff	Preguntar antes de guardar un TIFF con capas
-	Auto collapse icon panels	Contraer automáticamente los paneles de iconos
+	Auto collapse icon panels	Contraer automáticamente los paneles de íconos
 	Auto show hidden panels	Mostrar automáticamente los paneles ocultos
 	Auto show home screen	Mostrar automáticamente la pantalla de inicio
 	Autosave	Guardado automático
@@ -2048,14 +2048,14 @@
 	Vary round brush hardness on hud	Variar la dureza del pincel redondo en el HUD
 	Webp	WebP
 	World ready	Universal
-	Zoom clicked point to center	Centrar el punto pulsado al hacer zoom
+	Zoom clicked point to center	Centrar el punto presionado al hacer zoom
 	Zoom resizes windows	El zoom redimensiona las ventanas
 	Zoom with scroll wheel	Zoom con la rueda de desplazamiento
 	Zoom with trackpad pinch	Zoom con el pellizco del trackpad
 	Pass Through	Pasar a través
 	Dissolve	Disolver
 	Darker Color	Color más oscuro
-	Linear Dodge (Add)	Sobreexposición lineal (añadir)
+	Linear Dodge (Add)	Sobreexposición lineal (agregar)
 	Lighter Color	Color más claro
 	Soft Light	Luz suave
 	Hard Light	Luz fuerte
@@ -2172,7 +2172,7 @@
 	Gradient picker	Selector de degradados
 	Save As Preset	Guardar como ajuste preestablecido
 	The gradient the Gradient tool paints with	El degradado con el que pinta la herramienta Degradado
-	Adds the current gradient to the Gradients panel	Añade el degradado actual al panel Degradados
+	Adds the current gradient to the Gradients panel	Agrega el degradado actual al panel Degradados
 	Gradient stops	Paradas de degradado
 	Select a type layer to edit its character and paragraph settings.	Seleccione una capa de texto para editar sus ajustes de carácter y párrafo.
 	Text color	Color del texto
@@ -2184,7 +2184,7 @@
 	Stroke path with brush	Contornear el trazado con un pincel
 	Load path as a selection	Cargar el trazado como selección
 	Make work path from selection	Crear un trazado de trabajo a partir de la selección
-	Add vector mask	Añadir máscara vectorial
+	Add vector mask	Agregar máscara vectorial
 	Create new path	Crear un trazado nuevo
 	Delete path	Eliminar el trazado
 	Delete vector mask	Eliminar la máscara vectorial
@@ -2279,7 +2279,7 @@
 	Pencil Tool	Herramienta Lápiz
 	Pixel	Píxel
 	Adjustment	Ajuste
-	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Arrastre (lazo) o haga clic en los puntos (poligonal) · {add} añadir · {sub} restar
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Arrastre (lazo) o haga clic en los puntos (poligonal) · {add} agregar · {sub} restar
 	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Arrastre un marco de recorte · arrastre dentro para mover · los bordes cambian el tamaño ({ratio} proporción, {centre} centro) · Espacio mueve mientras dibuja · flechas desplazan · X cambia orientación · {commit} aplica · Esc cancela
 	{mode} Color · {bits} bit	Color {mode} · {bits} bits
 	Scrubby Zoom	Zoom por arrastre
@@ -2354,7 +2354,7 @@ cameraRaw	Amount	Cantidad
 	Patch:	Parche:
 	Lasso around an area, then drag the selection	Rodee un área con el lazo y arrastre la selección
 	Transform On Drop	Transformar al soltar
-	Scale or rotate the moved area, then press {key}	Escale o gire el área movida y pulse {key}
+	Scale or rotate the moved area, then press {key}	Escale o gire el área movida y presione {key}
 	Now drag the selection onto another area	Ahora arrastre la selección a otra área
 	Edit Type	Editar texto
 
@@ -2371,7 +2371,7 @@ cameraRaw	Amount	Cantidad
 	No patterns	Sin motivos
 	Enable {name}	Activar {name}
 	Hold Alt while drawing for straight segments	Mantenga Alt al dibujar para segmentos rectos
-	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Arrastre o haga clic en los puntos del polígono · mantenga Alt durante el lazo para segmentos rectos · {add} añadir · {sub} antes de dibujar resta
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Arrastre o haga clic en los puntos del polígono · mantenga Alt durante el lazo para segmentos rectos · {add} agregar · {sub} antes de dibujar resta
 	Extend	Extender
 	Structure:	Estructura:
 	Content-Aware Move Tool	Herramienta Mover con detección de contenido
@@ -2403,10 +2403,10 @@ cameraRaw	Amount	Cantidad
 	Name (A–Z)	Nombre (A–Z)
 	Merged PRs	PR fusionadas
 	Commits	Commits
-	Lines added	Líneas añadidas
+	Lines added	Líneas agregadas
 	Lines deleted	Líneas eliminadas
 	Line delta	Balance de líneas
-	Binary assets added	Archivos binarios añadidos
+	Binary assets added	Archivos binarios agregados
 	Binary assets removed	Archivos binarios eliminados
 	First commit	Primer commit
 	First	Primero
@@ -2430,7 +2430,7 @@ cameraRaw	Amount	Cantidad
 	Export Swatches…	Exportar muestras…
 	Export Swatches for Exchange…	Exportar muestras para intercambio…
 	Reset Swatches	Restablecer muestras
-	Add to Swatches	Añadir a muestras
+	Add to Swatches	Agregar a muestras
 # Layer Style > Blending Options (Advanced Blending)
 	Blend If:	Fusionar si:
 	Channels:	Canales:
@@ -2447,7 +2447,7 @@ cameraRaw	Amount	Cantidad
 	Pick screen color	Elegir color de pantalla
 	Sample a pixel anywhere on the screen	Tomar un píxel en cualquier lugar de la pantalla
 	Click to pick · Esc to cancel	Clic para elegir · Esc para cancelar
-	Pick a screen pixel or press Esc to cancel	Elija un píxel de la pantalla o pulse Esc para cancelar
+	Pick a screen pixel or press Esc to cancel	Elija un píxel de la pantalla o presione Esc para cancelar
 	Scroll to zoom	Desplace para ampliar
 	Drag to pan · Scroll to zoom · Double-click to fit	Arrastre para desplazar · Desplace para ampliar · Doble clic para ajustar
 	Show/Hide All Panels	Mostrar/ocultar todos los paneles
@@ -2601,7 +2601,7 @@ fontWeight	Italic	Cursiva
 	Create Triangle	Crear triángulo
 	Create Polygon	Crear polígono
 	Pressure curve	Curva de presión
-	Click to add a point, right-click to remove	Haga clic para añadir un punto; clic derecho para quitarlo
+	Click to add a point, right-click to remove	Haga clic para agregar un punto; clic derecho para quitarlo
 	Some brush presets could not be loaded	No se pudieron cargar algunos ajustes preestablecidos de pincel
 	Retry saving presets	Reintentar guardar los ajustes preestablecidos
 	Brush preset changes are not saved: {error}	Los cambios en los ajustes preestablecidos de pincel no se han guardado: {error}
@@ -2630,7 +2630,7 @@ fontWeight	Italic	Cursiva
 	Dash	Guion
 	Gap	Espacio
 	Dash / gap lengths × stroke width	Longitudes de guion / espacio × anchura del trazo
-	Add pair	Añadir par
+	Add pair	Agregar par
 	Remove pair	Quitar par
 	Dash offset	Desplazamiento de guiones
 	Open paths use centered strokes	Los trazados abiertos usan trazos centrados
@@ -2639,13 +2639,13 @@ fontWeight	Italic	Cursiva
 	Quick Selection found nothing there	Selección rápida no encontró nada ahí
 	Object Selection found nothing there — try a tighter rectangle	Selección de objetos no encontró nada ahí — pruebe un rectángulo más ajustado
 	No subject found — try a rectangle around the object	No se encontró ningún sujeto — pruebe un rectángulo alrededor del objeto
-	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Haga clic en el primer punto o pulse {key} para cerrar · {del} elimina un punto · Esc cancela
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Haga clic en el primer punto o presione {key} para cerrar · {del} elimina un punto · Esc cancela
 	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Haga clic y siga un borde · haga clic para fijar un punto · {alt}-clic para un segmento recto · doble clic para cerrar
 	Follows only edges this close to the pointer ([ and ] change it)	Solo sigue bordes así de cerca del puntero ([ y ] lo cambian)
 	Higher values follow only edges that contrast sharply with their surroundings	Los valores altos solo siguen bordes con mucho contraste con su entorno
 	How often fastening points are placed by themselves	Con qué frecuencia se colocan puntos de fijación automáticamente
 	Appearance Settings…	Ajustes de apariencia…
-	Add to favorites	Añadir a favoritos
+	Add to favorites	Agregar a favoritos
 	Remove from favorites	Quitar de favoritos
 # File Info ▸ Camera Data (read-only EXIF fields; "Make" is the camera maker, not the verb).
 	Camera Data	Datos de cámara
@@ -2698,7 +2698,7 @@ cameraData	Lens	Objetivo
 	Artboard Tool	Herramienta Lienzo
 	Make Portrait	Hacer vertical
 	Make Landscape	Hacer horizontal
-	Add New Artboard	Añadir nuevo lienzo
+	Add New Artboard	Agregar nuevo lienzo
 	Freeform Pen Tool	Herramienta Pluma de forma libre
 	Curvature Pen Tool	Herramienta Pluma de curvatura
 	Curve Fit:	Ajuste de curva:
@@ -2708,7 +2708,7 @@ cameraData	Lens	Objetivo
 	Delete Crop Preset…	Eliminar ajuste preestablecido de recorte…
 	Select the crop presets to delete:	Seleccione los ajustes preestablecidos de recorte que desea eliminar:
 	Select the crop presets to delete	Seleccione los ajustes preestablecidos de recorte que desea eliminar
-	Enter a name for the crop preset	Introduzca un nombre para el ajuste preestablecido de recorte
+	Enter a name for the crop preset	Ingrese un nombre para el ajuste preestablecido de recorte
 	There is no crop size or ratio to save	No hay ningún tamaño ni proporción de recorte que guardar
 	Scale:	Escala:
 	Snap to Origin	Ajustar a origen
@@ -2734,7 +2734,7 @@ curves	Smooth	Suavizar
 	Drag to draw the curve · {key}-click draws a straight line	Arrastre para dibujar la curva · {key}-clic traza una línea recta
 	Edit Plane	Editar plano
 	Create Plane	Crear plano
-	Grid Size:	Tamaño de rejilla:
+	Grid Size:	Tamaño de cuadrícula:
 	Vanishing Point: click four corners to create a plane	Punto de fuga: haga clic en cuatro esquinas para crear un plano
 	Vanishing Point is not active	Punto de fuga no está activo
 	Apply Vanishing Point ({key})	Aplicar punto de fuga ({key})
@@ -2797,7 +2797,7 @@ curves	Smooth	Suavizar
 	No object found there — drag a rectangle around it	No se encontró ningún objeto ahí; arrastra un rectángulo a su alrededor
 	Remove after each stroke	Eliminar después de cada trazo
 	Apply the removal ({key})	Aplicar la eliminación ({key})
-	Strokes to remove: {n} (Enter applies, Esc cancels)	Trazos por eliminar: {n} (Intro aplica, Esc cancela)
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Trazos por eliminar: {n} (Enter aplica, Esc cancela)
 # Dynamic labels (filter and adjustment parameters, Camera Raw, panels, dialogs) that the
 # other catalogs already translate
 @id	select.all	Seleccionar todo
@@ -2853,7 +2853,7 @@ curves	Smooth	Suavizar
 	Focal Length35mm	Longitud focal equivalente (35 mm)
 	Aspect Ratio	Relación de aspecto
 	Time	Hora
-	Enter description…	Introduzca una descripción…
+	Enter description…	Ingrese una descripción…
 	ColorSync	ColorSync
 	ProPhoto	ProPhoto
 	ACES	ACES
@@ -2884,7 +2884,7 @@ curves	Smooth	Suavizar
 	View menu	Menú Vista
 	Keep view in sync	Mantener la vista sincronizada
 	{zoom}%	{zoom}%
-	Mouse Controls	Controles del ratón
+	Mouse Controls	Controles del mouse
 	Initial Direction of Stroke	Dirección inicial del trazo
 	Direction of Stroke	Dirección del trazo
 	Humidity	Humedad
@@ -2943,9 +2943,9 @@ curves	Smooth	Suavizar
 	Split at Playhead	Dividir en el cabezal de reproducción
 	Flatten Frames Into Clips	Acoplar fotogramas en clips
 	Flatten Frames Into Layers	Acoplar fotogramas en capas
-	Convert Frames > Video Layers	Convertir fotogramas > Capas de vídeo
-	New Video Layer	Nueva capa de vídeo
-	New Video Group	Nuevo grupo de vídeo
+	Convert Frames > Video Layers	Convertir fotogramas > Capas de video
+	New Video Layer	Nueva capa de video
+	New Video Group	Nuevo grupo de video
 	Limit Playback	Limitar reproducción
 	Enable Timeline Quick Config	Activar configuración rápida de la línea de tiempo
 	Set Start Timecode…	Establecer código de tiempo inicial…
@@ -2974,7 +2974,7 @@ curves	Smooth	Suavizar
 	Timing	Temporización
 	Status Information	Información de estado
 	Saved Multichannel	Multicanal guardado
-	Mouse Coordinates	Coordenadas del ratón
+	Mouse Coordinates	Coordenadas del mouse
 	Ruler Units	Unidades de regla
 	Hide	Ocultar
 	Restore last viewed comp	Restaurar la última composición visualizada
@@ -3088,8 +3088,8 @@ curves	Smooth	Suavizar
 	After (X)	Después (X)
 	Reference point location	Ubicación del punto de referencia
 	Toggle reference point	Mostrar u ocultar el punto de referencia
-	Add Pins	Añadir chinchetas
-	Delete Pins	Eliminar chinchetas
+	Add Pins	Agregar pines
+	Delete Pins	Eliminar pines
 	Rotate Auto	Rotación automática
 	Rotate Fixed	Rotación fija
 	Select Plane	Seleccionar plano
@@ -3105,7 +3105,7 @@ curves	Smooth	Suavizar
 	Duplicate	Duplicar
 	Fast	Rápida
 	Accurate	Precisa
-	Add to	Añadir a
+	Add to	Agregar a
 	Subtract from	Restar de
 	Intersect with	Formar intersección con
 	Capture Comp	Capturar composición
@@ -3113,11 +3113,11 @@ curves	Smooth	Suavizar
 	Adobe PDF Presets…	Ajustes preestablecidos de Adobe PDF…
 	3D…	3D…
 	Technology Previews…	Previsualizaciones de tecnología…
-	Add a mask  (from the selection; ⌥ inverts)	Añadir una máscara (a partir de la selección; ⌥ invierte)
-	Add to selection  (⇧)	Añadir a la selección (⇧)
+	Add a mask  (from the selection; ⌥ inverts)	Agregar una máscara (a partir de la selección; ⌥ invierte)
+	Add to selection  (⇧)	Agregar a la selección (⇧)
 	Airbrush: keeps painting while the pointer rests.	Aerógrafo: sigue pintando mientras el puntero permanece inmóvil.
-	Click the first point or press ↵ to close · Esc cancels	Haga clic en el primer punto o pulse ↵ para cerrar · Esc cancela
-	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Haga clic para añadir un punto · arrástrelo fuera o use ⌘/Ctrl-clic o Supr para quitarlo
+	Click the first point or press ↵ to close · Esc cancels	Haga clic en el primer punto o presione ↵ para cerrar · Esc cancela
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Haga clic para agregar un punto · arrástrelo fuera o use ⌘/Ctrl-clic o Supr para quitarlo
 	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Haga clic para aplicar, use ⌥-clic para borrar anulaciones y doble clic para Opciones de estilo
 	Click to zoom in  ·  ⌥-click to zoom out	Haga clic para acercar · use ⌥-clic para alejar
 	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Clic: esquina · Arrastrar: suavizar · Clic en primer punto: cerrar · ↩ terminar · Esc cancelar
@@ -3140,7 +3140,7 @@ curves	Smooth	Suavizar
 	Subtract from selection  (⌥)	Restar de la selección (⌥)
 	Uses the foreground and background colors.	Usa los colores frontal y de fondo.
 	↑↓ navigate   ↵ run   esc close	↑↓ navegar   ↵ ejecutar   esc cerrar
-	Adds grain to the soft edges of the brush tip.	Añade granulado a los bordes suaves de la punta del pincel.
+	Adds grain to the soft edges of the brush tip.	Agrega granulado a los bordes suaves de la punta del pincel.
 	Keeps the current texture when switching presets.	Mantiene la textura actual al cambiar de ajuste preestablecido.
 	Watercolour look: lighter interior, darker rims.	Aspecto de acuarela: interior más claro y bordes más oscuros.
 	Collapse group  (⌥-click: all groups)	Contraer grupo (⌥-clic: todos los grupos)
@@ -3269,7 +3269,7 @@ layerLabel	No Color	Sin color
 	Layer Properties	Propiedades de capa
 	Groups	Grupos
 	Masks	Máscaras
-	Add Mask	Añadir máscara
+	Add Mask	Agregar máscara
 	Delete Mask	Eliminar máscara
 	Invert Mask	Invertir máscara
 	Enable Mask	Activar máscara
@@ -3279,7 +3279,7 @@ layerLabel	No Color	Sin color
 	Export Settings	Exportar ajustes
 	Shortcuts	Métodos abreviados
 	Keyboard	Teclado
-	Mouse	Ratón
+	Mouse	Mouse
 	Tablet	Tableta
 	Display	Pantalla
 	Panel	Panel
@@ -3455,7 +3455,7 @@ layerLabel	No Color	Sin color
 	Transition	Transición
 	Radius X	Radio X
 	Radius Y	Radio Y
-	Pins	Chinchetas
+	Pins	Pines
 	Speed	Velocidad
 	Taper	Estrechamiento
 	Start X	Inicio X
@@ -3507,7 +3507,7 @@ layerLabel	No Color	Sin color
 	Edit Toolbar	Editar barra de herramientas
 	Import Brushes	Importar pinceles
 	Load 3D LUT	Cargar LUT 3D
-	Press keys	Pulse las teclas
+	Press keys	Presione las teclas
 	Rename Group	Cambiar nombre del grupo
 	Rename Tool Preset	Cambiar nombre del ajuste preestablecido
 	Search commands, tools and panels	Buscar comandos, herramientas y paneles
@@ -3710,7 +3710,7 @@ layerLabel	No Color	Sin color
 	Zigzag	Zigzag
 	Wetness	Humedad
 	AI Integrations	Integraciones de IA
-	Add Noise	Añadir ruido
+	Add Noise	Agregar ruido
 	Apply Data Set	Aplicar conjunto de datos
 	Apply Image	Aplicar imagen
 	Arbitrary	Arbitrario
@@ -3800,7 +3800,7 @@ layerLabel	No Color	Sin color
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoNova under XWayland with `WAYLAND_DISPLAY= photonova`.	Arrastrar y soltar archivos de forma nativa aún no es compatible con Wayland. Use Archivo › Abrir o ejecute PhotoNova mediante XWayland con `WAYLAND_DISPLAY= photonova`.
 	Neon Glow	Resplandor de neón
 	New Guide Layout	Nuevo diseño de guías
-	New Video Layer from File	Nueva capa de vídeo desde archivo
+	New Video Layer from File	Nueva capa de video desde archivo
 	Ocean Ripple	Ondas marinas
 	Oil Paint	Pintura al óleo
 	Open As	Abrir como
@@ -3825,7 +3825,7 @@ layerLabel	No Color	Sin color
 	Raw Defaults	Valores predeterminados de Raw
 	Rectangular To Polar	Rectangular a polar
 	Relink to File	Volver a vincular al archivo
-	Render Video	Procesar vídeo
+	Render Video	Procesar video
 	Replace Color	Reemplazar color
 	Replace Contents	Reemplazar contenido
 	Replace Footage	Reemplazar material de archivo
@@ -3867,7 +3867,7 @@ layerLabel	No Color	Sin color
 	Use File › Open to open an image.	Use Archivo › Abrir para abrir una imagen.
 	Vanishing Point	Punto de fuga
 	Variable Data Sets	Conjuntos de datos variables
-	Video Frames to Layers	Fotogramas de vídeo a capas
+	Video Frames to Layers	Fotogramas de video a capas
 	WIA Support	Compatibilidad con WIA
 	Warp Text	Deformar texto
 	Wind	Viento
@@ -3957,7 +3957,7 @@ layerLabel	No Color	Sin color
 	Printed to {path}	Se imprimió en {path}
 	Exported {path} ({size})	Se exportó {path} ({size})
 	Exported {path}	Se exportó {path}
-	Added swatch {name}	Se añadió la muestra {name}
+	Added swatch {name}	Se agregó la muestra {name}
 	Step {step} ({id}) failed: {error}	Error en el paso {step} ({id}): {error}
 	Could not rename the action: {error}	No se pudo cambiar el nombre de la acción: {error}
 	Action playback failed: {error}	Error al reproducir la acción: {error}
@@ -4101,7 +4101,7 @@ navigator	Zoom	Zoom
 	Background (Default)	Fondo (predeterminado)
 # Batch / Image Processor
 	Include All Subfolders	Incluir todas las subcarpetas
-	Auto Add/Delete	Añadir/eliminar automáticamente
+	Auto Add/Delete	Agregar/eliminar automáticamente
 
 # Native Windows printing qualification
 	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	No actives también Imagen especular en Ajustes de impresión: las dos inversiones se anulan.

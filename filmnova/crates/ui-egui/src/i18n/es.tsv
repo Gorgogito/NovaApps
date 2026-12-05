@@ -15,19 +15,19 @@
 # spelling. "video" is written without an accent, as in the rest of this catalog.
 
 	About FilmNova	Acerca de FilmNova
-	Add Audio Submix Track	Añadir pista de submezcla de audio
-	Add Caption at Playhead	Añadir subtítulo en el cabezal
-	Add Chapter Marker…	Añadir marcador de capítulo…
-	Add Edit	Añadir edición
-	Add Edit to All Tracks	Añadir edición a todas las pistas
-	Add Flash Cue Marker…	Añadir marcador de referencia Flash…
-	Add Frame Hold	Añadir fotograma congelado
-	Add Guide…	Añadir guía…
-	Add Marker	Añadir marcador
-	Add New Caption Track…	Añadir nueva pista de subtítulos…
-	Add Range Marker	Añadir marcador de rango
-	Add Range Marker to In and Out	Añadir marcador de rango de entrada a salida
-	Add Tracks…	Añadir pistas…
+	Add Audio Submix Track	Agregar pista de submezcla de audio
+	Add Caption at Playhead	Agregar subtítulo en el cabezal
+	Add Chapter Marker…	Agregar marcador de capítulo…
+	Add Edit	Agregar edición
+	Add Edit to All Tracks	Agregar edición a todas las pistas
+	Add Flash Cue Marker…	Agregar marcador de referencia Flash…
+	Add Frame Hold	Agregar fotograma congelado
+	Add Guide…	Agregar guía…
+	Add Marker	Agregar marcador
+	Add New Caption Track…	Agregar nueva pista de subtítulos…
+	Add Range Marker	Agregar marcador de rango
+	Add Range Marker to In and Out	Agregar marcador de rango de entrada a salida
+	Add Tracks…	Agregar pistas…
 	Adjustment Layer…	Capa de ajuste…
 	Align to Selection	Alinear con la selección
 	Align to Video Frame	Alinear con el fotograma de video
@@ -395,13 +395,13 @@
 	Adaptive	Adaptable
 	Mono	Mono
 	Stereo	Estéreo
-	Add Tracks	Añadir pistas
+	Add Tracks	Agregar pistas
 	Amount	Cantidad
 	Placement	Ubicación
 	Track type	Tipo de pista
-	Add video tracks	Añadir pistas de video
-	Add audio tracks	Añadir pistas de audio
-	Add audio submix tracks	Añadir pistas de submezcla de audio
+	Add video tracks	Agregar pistas de video
+	Add audio tracks	Agregar pistas de audio
+	Add audio submix tracks	Agregar pistas de submezcla de audio
 	After {name}	Después de {name}
 	Before First Track	Antes de la primera pista
 	Delete Tracks	Eliminar pistas
@@ -446,7 +446,7 @@
 	Are you sure you want to discard your changes to '{file}'?	¿Seguro que quieres descartar los cambios en '{file}'?
 	Yes	Sí
 	No	No
-	Add media to your project. Drop files anywhere in the window, or choose a source below.	Añade medios a tu proyecto. Suelta archivos en cualquier parte de la ventana o elige un origen abajo.
+	Add media to your project. Drop files anywhere in the window, or choose a source below.	Agrega medios a tu proyecto. Suelta archivos en cualquier parte de la ventana o elige un origen abajo.
 	Browse files…	Examinar archivos…
 	Movies, audio and stills from disk	Películas, audio e imágenes fijas del disco
 	Demo footage	Material de demostración
@@ -482,7 +482,7 @@
 	Show or hide {color} markers	Mostrar u ocultar los marcadores de color {color}
 	Marker	Marcador
 	{tc}  Chapter	{tc}  Capítulo
-	No markers. Press M to add one.	No hay marcadores. Pulsa M para añadir uno.
+	No markers. Press M to add one.	No hay marcadores. Presiona M para agregar uno.
 	All markers are hidden by the colour filter.	El filtro de color oculta todos los marcadores.
 	Type:	Tipo:
 	Video:	Video:
@@ -527,7 +527,7 @@
 	{mode} · no clip	{mode} · sin clip
 	{mode} · no sequence	{mode} · sin secuencia
 	Remove Row	Quitar fila
-	Add a timecode row	Añadir una fila de código de tiempo
+	Add a timecode row	Agregar una fila de código de tiempo
 	Panner	Panoramizador
 	Mute	Silenciar
 	Send {n} Level	Nivel del envío {n}
@@ -556,23 +556,23 @@
 	Show:	Mostrar:
 	Search fields	Buscar campos
 	Project Metadata	Metadatos del proyecto
-	Add Property…	Añadir propiedad…
+	Add Property…	Agregar propiedad…
 	Column order	Orden de columnas
 	{n}. (empty)	{n}. (vacío)
 	Restore	Restaurar
 	Overwrite with Current View	Sobrescribir con la vista actual
 	Graphics text search arrives with M10.1–M10.2	La búsqueda de texto en gráficos llegará con M10.1–M10.2
 	Open a sequence to work with captions	Abre una secuencia para trabajar con subtítulos
-	Add captions	Añadir subtítulos
+	Add captions	Agregar subtítulos
 	Create a caption track or import a caption file.	Crea una pista de subtítulos o importa un archivo de subtítulos.
 	Create new caption track	Crear nueva pista de subtítulos
 	Import captions file…	Importar archivo de subtítulos…
 	New {format} track	Nueva pista {format}
-	Add caption at playhead	Añadir subtítulo en el cabezal
+	Add caption at playhead	Agregar subtítulo en el cabezal
 	Split caption at playhead	Dividir subtítulo en el cabezal
 	Merge selected captions	Combinar subtítulos seleccionados
 	Delete selected captions	Eliminar subtítulos seleccionados
-	No captions on this track. Press + to add one at the playhead.	No hay subtítulos en esta pista. Pulsa + para añadir uno en el cabezal.
+	No captions on this track. Press + to add one at the playhead.	No hay subtítulos en esta pista. Presiona + para agregar uno en el cabezal.
 	No matching captions.	Ningún subtítulo coincide.
 	Open a sequence to see its transcript	Abre una secuencia para ver su transcripción
 	Transcribe sequence	Transcribir secuencia
@@ -662,7 +662,7 @@
 	Multi-Camera Layout	Disposición multicámara
 	Automatic	Automática
 	Edit Cameras…	Editar cámaras…
-	Add Marker (M)	Añadir marcador (M)
+	Add Marker (M)	Agregar marcador (M)
 	Mark In (I)	Marcar entrada (I)
 	Mark Out (O)	Marcar salida (O)
 	Go to In (Shift+I)	Ir a la entrada (Mayús+I)
@@ -871,7 +871,7 @@
 	Mix	Mezcla
 	Reverb	Reverberación
 	Stereo Width	Amplitud estéreo
-	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Aún no se puede remezclar la música a una duración objetivo. Recorta el clip y añade un fundido cruzado.
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Aún no se puede remezclar la música a una duración objetivo. Recorta el clip y agrega un fundido cruzado.
 	Pan	Panorámica
 	Auto-Match	Igualar automáticamente
 	Not matched yet	Aún sin igualar
@@ -885,7 +885,7 @@
 	Clip Volume	Volumen del clip
 	(no clip selected)	(ningún clip seleccionado)
 	Master · {name}	Maestro · {name}
-	Add Lumetri Color to clip	Añadir Color Lumetri al clip
+	Add Lumetri Color to clip	Agregar Color Lumetri al clip
 	Input LUT	LUT de entrada
 	Color	Color
 	Temperature	Temperatura
@@ -944,7 +944,7 @@
 	Create ellipse mask	Crear máscara de elipse
 	Create 4-point polygon mask	Crear máscara de polígono de 4 puntos
 	Free draw bezier	Bézier a mano alzada
-	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Haz clic en el monitor de programa para colocar puntos de máscara (arrastra para curvas); haz clic en el primer punto o pulsa Intro para cerrar
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Haz clic en el monitor de programa para colocar puntos de máscara (arrastra para curvas); haz clic en el primer punto o presiona Enter para cerrar
 	Delete Mask	Eliminar máscara
 	Inverted	Invertida
 	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Arrastrar: mover · Alt+clic: suave/esquina · Cmd+clic: eliminar
@@ -985,7 +985,7 @@
 	Toggle animation	Activar/desactivar animación
 	Eyedropper (pick a color from the Program monitor)	Cuentagotas (tomar un color del monitor de programa)
 	Eyedropper: no picture to sample	Cuentagotas: no hay imagen de la que tomar el color
-	Add/Remove Keyframe	Añadir/quitar fotograma clave
+	Add/Remove Keyframe	Agregar/quitar fotograma clave
 	Temporal Interpolation	Interpolación temporal
 	Linear	Lineal
 	Bezier	Bézier
@@ -1135,12 +1135,12 @@
 	Recent Directories	Carpetas recientes
 	  (none)	  (ninguna)
 	Remove from Favorites	Quitar de favoritos
-	Add to Favorites	Añadir a favoritos
+	Add to Favorites	Agregar a favoritos
 	Clear Recent Directories	Borrar carpetas recientes
 	Open In Source Monitor	Abrir en el monitor de origen
 	Reveal in Finder	Mostrar en el explorador de archivos
 	Edit Columns…	Editar columnas…
-	Hover Scrub	Arrastre al pasar el ratón
+	Hover Scrub	Arrastre al pasar el mouse
 	New Media Browser Panel	Nuevo panel de navegador de medios
 	Create Folder For Imported Projects	Crear carpeta para los proyectos importados
 	Allow Duplicate Media During Project Import	Permitir medios duplicados al importar proyectos
@@ -1155,7 +1155,7 @@
 	Reference: next frame	Referencia: fotograma siguiente
 	Reference: previous frame	Referencia: fotograma anterior
 	RGBA Channels	Canales RGBA
-	Add Guide	Añadir guía
+	Add Guide	Agregar guía
 	Save Guides as Template	Guardar guías como plantilla
 	Manage Guides	Gestionar guías
 	Orientation:	Orientación:
@@ -1167,9 +1167,9 @@
 	Bin: {name}	Bandeja: {name}
 	Up one level	Subir un nivel
 	Video Usage: {vu}  Audio Usage: {au}	Uso de video: {vu}  Uso de audio: {au}
-	Icon View	Vista de iconos
+	Icon View	Vista de íconos
 	Freeform View	Vista de forma libre
-	Sort Icons	Ordenar iconos
+	Sort Icons	Ordenar íconos
 	Clear (Delete)	Borrar (Supr)
 	New Item	Nuevo elemento
 	New Bin	Nueva bandeja
@@ -1184,7 +1184,7 @@
 	New Search Bin	Nueva bandeja de búsqueda
 	New Project Shortcut	Nuevo acceso directo al proyecto
 	List	Lista
-	Icon	Icono
+	Icon	Ícono
 	Freeform	Forma libre
 	Preview Area	Área de previsualización
 	Thumbnails	Miniaturas
@@ -1264,8 +1264,8 @@
 	Accessible color contrast	Contraste de color accesible
 	Action-Safe Margin	Margen seguro de acción
 	Active Monitor	Monitor activo
-	Add	Añadir
-	Add tracks automatically when editing source clips onto the Timeline	Añadir pistas automáticamente al editar clips de origen en la línea de tiempo
+	Add	Agregar
+	Add tracks automatically when editing source clips onto the Timeline	Agregar pistas automáticamente al editar clips de origen en la línea de tiempo
 	Place files dropped onto the Timeline directly on the Timeline	Colocar los archivos soltados en la línea de tiempo directamente en ella
 	1 file	1 archivo
 	{n} files	{n} archivos
@@ -1680,7 +1680,7 @@
 	Exciter Mode	Modo del excitador
 	Exclusion	Exclusión
 	Exponential Fade	Fundido exponencial
-	Extended Dynamic Range Monitoring	Monitorización de rango dinámico ampliado
+	Extended Dynamic Range Monitoring	Monitoreo de rango dinámico ampliado
 	FFT Filter	Filtro FFT
 	Fade	Fundido
 	Fade Out	Fundido de salida
@@ -1968,7 +1968,7 @@
 	Lights & Glows	Luces y resplandores
 	Line Thickness	Grosor de línea
 	Linear Burn	Subexposición lineal
-	Linear Dodge (Add)	Sobreexposición lineal (añadir)
+	Linear Dodge (Add)	Sobreexposición lineal (agregar)
 	Linear Light	Luz lineal
 	Linear Ramp	Rampa lineal
 	Linear Wipe	Barrido lineal
@@ -2045,7 +2045,7 @@
 	Media Time	Tiempo del medio
 	Media Timecode	Código de tiempo del medio
 	Media Type	Tipo de medio
-	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Los análisis y transcripciones de medios se guardarán en la carpeta de caché de medios. No hará falta volver a analizar si los medios se importan en otro proyecto de este ordenador.
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Los análisis y transcripciones de medios se guardarán en la carpeta de caché de medios. No hará falta volver a analizar si los medios se importan en otro proyecto de esta computadora.
 	Median	Mediana
 	Medium Room	Sala mediana
 	Memory	Memoria
@@ -2152,7 +2152,7 @@
 	Page Peel	Despegar página
 	Page Scroll	Desplazar página
 	Page Turn	Pasar página
-	Paint Bucket	Bote de pintura
+	Paint Bucket	Balde de pintura
 	Paint On Black	Pintar sobre negro
 	Paint On Original Image	Pintar sobre la imagen original
 	Paint On Transparent	Pintar sobre transparente
@@ -2311,7 +2311,7 @@
 	Right - Right	Derecha - derecha
 	Right channel to device output	Canal derecho a la salida del dispositivo
 	Right to left	De derecha a izquierda
-	Ripple trim adds edits to keep both sides of trim in sync	El recorte de rizo añade ediciones para mantener sincronizados ambos lados
+	Ripple trim adds edits to keep both sides of trim in sync	El recorte de rizo agrega ediciones para mantener sincronizados ambos lados
 	Roll (Z Axis)	Alabeo (eje Z)
 	Room Size	Tamaño de la sala
 	Rotation Amount	Cantidad de rotación
@@ -2427,7 +2427,7 @@
 	Source Text	Texto de origen
 	Spacer	Espaciador
 	Spanish	Español
-	Speaker Angle	Ángulo del altavoz
+	Speaker Angle	Ángulo del parlante
 	Speaker Labeling	Etiquetado de hablantes
 	Special	Especial
 	Special Effects	Efectos especiales
@@ -2543,7 +2543,7 @@
 	Time	Tiempo
 	Time and Pitch	Tiempo y tono
 	Timecode Conversion	Conversión de código de tiempo
-	Timeline Mouse Scrolling	Desplazamiento con el ratón en la línea de tiempo
+	Timeline Mouse Scrolling	Desplazamiento con el mouse en la línea de tiempo
 	Timeline Playback Auto-Scrolling	Desplazamiento automático de la línea de tiempo al reproducir
 	Tint Color	Color del matiz
 	To	Hasta
@@ -2857,13 +2857,13 @@
 	{panel} Panel	Panel {panel}
 	Application shortcuts work whatever panel has focus	Los atajos de la aplicación funcionan con cualquier panel enfocado
 	Panel shortcuts override application shortcuts while that panel has focus	Los atajos de panel sustituyen a los de la aplicación mientras ese panel está enfocado
-	Modifier held / selected	Modificador pulsado / seleccionado
+	Modifier held / selected	Modificador presionado / seleccionado
 	Search commands or keys	Buscar comandos o teclas
 	Selected: {command}	Seleccionado: {command}
 	Command	Comando
 	Shortcut	Atajo
-	Type a shortcut… (Esc cancels)	Pulsa un atajo… (Esc cancela)
-	Add another shortcut	Añadir otro atajo
+	Type a shortcut… (Esc cancels)	Presiona un atajo… (Esc cancela)
+	Add another shortcut	Agregar otro atajo
 	No matching commands	Ningún comando coincide
 	Key:	Tecla:
 	Modifiers	Modificadores
@@ -2872,7 +2872,7 @@
 	Assign {key} to {command}	Asignar {key} a {command}
 	Conflict: {key} is assigned to {commands} ({ctx})	Conflicto: {key} está asignada a {commands} ({ctx})
 	 and 	 y 
-	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Haz clic en la celda Atajo de un comando y pulsa las teclas para asignarlo; + añade otro atajo.
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Haz clic en la celda Atajo de un comando y presiona las teclas para asignarlo; + agrega otro atajo.
 	Cleared {n} shortcut(s) of {command}	Se borraron {n} atajo(s) de {command}
 	No export preset named `{name}`	No hay ningún ajuste preestablecido de exportación llamado `{name}`
 	Open a sequence to export	Abre una secuencia para exportar
@@ -2947,7 +2947,7 @@
 	Estimated file size: {size}	Tamaño de archivo estimado: {size}
 	Send to Queue	Enviar a la cola
 	Exporting {path}	Exportando {path}
-	Added to the export queue	Añadido a la cola de exportación
+	Added to the export queue	Agregado a la cola de exportación
 	Preset Manager	Administrador de ajustes preestablecidos
 	Search presets	Buscar ajustes preestablecidos
 	Favorites only	Solo favoritos
@@ -3135,8 +3135,8 @@
 	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High GOP largo (0,3 bits por píxel), PCM de 24 bits y 48 kHz
 	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, PCM de 24 bits y 48 kHz, código de tiempo inicial
 	Main	Main
-	Mark In (Hover Scrub)	Marcar entrada (arrastre al pasar el ratón)
-	Mark Out (Hover Scrub)	Marcar salida (arrastre al pasar el ratón)
+	Mark In (Hover Scrub)	Marcar entrada (arrastre al pasar el mouse)
+	Mark Out (Hover Scrub)	Marcar salida (arrastre al pasar el mouse)
 	Masks	Máscaras
 	Match Source – Adaptive High Bitrate	Igual que el origen – velocidad de bits adaptable alta
 	Match Source – Adaptive Low Bitrate	Igual que el origen – velocidad de bits adaptable baja
@@ -3480,7 +3480,7 @@
 	 · {time} left	 · quedan {time}
 	Discard take	Descartar toma
 	Voice-over take discarded	Toma de voz en off descartada
-	Binary assets added	Recursos binarios añadidos
+	Binary assets added	Recursos binarios agregados
 	Binary assets removed	Recursos binarios eliminados
 	Deselect All Project Items	Deseleccionar todos los elementos del proyecto
 	Display name	Nombre visible
@@ -3488,7 +3488,7 @@
 	H.265 (HEVC)	H.265 (HEVC)
 	Last commit	Último commit
 	Line delta	Diferencia de líneas
-	Lines added	Líneas añadidas
+	Lines added	Líneas agregadas
 	Lines deleted	Líneas eliminadas
 	Merged PRs	PR fusionados
 	Name (A–Z)	Nombre (A–Z)
@@ -3498,9 +3498,9 @@
 	Vertical Type Tool	Herramienta Texto vertical
 	Go to previous keyframe	Ir al fotograma clave anterior
 	Go to next keyframe	Ir al fotograma clave siguiente
-	Add keyframe	Añadir fotograma clave
+	Add keyframe	Agregar fotograma clave
 	Remove keyframe	Quitar fotograma clave
-	Turn on animation and add keyframe	Activar la animación y añadir un fotograma clave
+	Turn on animation and add keyframe	Activar la animación y agregar un fotograma clave
 	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Haz clic para seleccionar, o haz clic en un espacio vacío y arrastra para seleccionar con un marco. Usa Mayús, Alt y Ctrl para otras opciones.
 	Click to zoom in; Alt-click to zoom out.	Haz clic para acercar; Alt+clic para alejar.
 	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Arrastrar: mover · Alt+clic: suave/esquina · Ctrl+clic: eliminar
@@ -3581,7 +3581,7 @@
 
 	Appearance Settings…	Ajustes de apariencia…
 
-	Add to favorites	Añadir a favoritos
+	Add to favorites	Agregar a favoritos
 
 	Remove from favorites	Quitar de favoritos
 	Compression	Compresión

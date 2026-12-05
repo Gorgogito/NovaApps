@@ -32,11 +32,11 @@ impl Panel {
     fn label(self) -> &'static str {
         match self {
             Self::Canvas => "Session",
-            Self::Tracks => "Tracks and Groups",
-            Self::Clips => "Clips",
-            Self::Midi => "MIDI Editor",
-            Self::Memory => "Memory Locations",
-            Self::History => "Undo History",
+            Self::Tracks => crate::i18n::tr("Tracks and Groups"),
+            Self::Clips => crate::i18n::tr("Clips"),
+            Self::Midi => crate::i18n::tr("MIDI Editor"),
+            Self::Memory => crate::i18n::tr("Memory Locations"),
+            Self::History => crate::i18n::tr("Undo History"),
         }
     }
     fn default_side(self) -> Zone {

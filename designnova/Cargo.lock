@@ -1370,6 +1370,7 @@ dependencies = [
  "designnova-tools",
  "egui",
  "egui_kittest",
+ "image",
  "log",
  "nova-ui",
  "serde",

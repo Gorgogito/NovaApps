@@ -969,8 +969,11 @@ fn main() -> eframe::Result {
                 // HDR display: SDR unless the surface, platform and display all allow HDR
                 hdr_display::report(cc.wgpu_render_state.as_ref().map(|r| r.target_format));
                 let mut app = LightnovaApp::new(session, services(cc, app_log_file.as_deref()));
-                if let Some(ui) = prefs {
-                    app.ui = ui;
+                match prefs {
+                    Some(ui) => app.ui = ui,
+                    // NovaApps starts in Spanish; LIGHTNOVA_LANGUAGE and a saved choice come first.
+                    None if std::env::var_os("LIGHTNOVA_LANGUAGE").is_none() => app.ui.language = lightnova_ui_egui::i18n::Locale::Es,
+                    None => {}
                 }
                 lightnova_ui_egui::i18n::set_language(app.ui.language);
                 app.integrated_titlebar = cfg!(target_os = "macos");

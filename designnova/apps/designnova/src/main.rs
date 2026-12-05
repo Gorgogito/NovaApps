@@ -499,6 +499,8 @@ fn main() -> std::process::ExitCode {
                 if let Some(n) = recovered.as_ref().and_then(|r| r["opened"].as_array()).map(Vec::len).filter(|n| *n > 0) {
                     app.status(format!("Recovered {n} unsaved document{} from the last session.", if n == 1 { "" } else { "s" }));
                 }
+                // NovaApps starts in Spanish; a saved choice replaces it.
+                app.ui.language = "es".into();
                 load_prefs(&mut app);
                 // After `load_prefs`, which replaces the UI state and with it the status line.
                 if let Some(note) = portable_note {

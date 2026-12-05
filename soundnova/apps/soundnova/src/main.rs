@@ -267,6 +267,8 @@ fn main() -> eframe::Result {
         "SoundNova",
         options,
         Box::new(move |cc| {
+            // NovaApps starts in Spanish; `SOUNDNOVA_LANGUAGE=en` shows the English interface.
+            soundnova_ui_egui::i18n::set_spanish(std::env::var("SOUNDNOVA_LANGUAGE").map_or(true, |v| v.starts_with("es")));
             let player =
                 if no_audio { None } else { Some(soundnova_playback::Player::with_config(Arc::new(engine.session().clone()), &prefs.audio)) };
             let mut app = SoundApp::new(engine, player, services());

@@ -68,12 +68,16 @@ del código, no con un monitor de red.
 | CADNova | Sí | ~1237 | 12 |
 | PdfNova | Sí | ~2526 | 11 |
 
+**Avance (2026-12-04):** vocabulario corregido en los 9 catálogos, y LightNova y DesignNova arrancan en
+español. La tabla y el párrafo siguiente describen la situación anterior a ese cambio.
+
 «Textos de España»: cuenta de `vídeo`, `ordenador`, `ratón`, `pulsar`, `fichero`; en Perú se dice
 `video`, `computadora`, `mouse`, `presionar/hacer clic`, `archivo`. Falta además revisar a mano el
 tono, los textos que sigan en inglés y el formato de números, fechas y moneda (S/).
 
-Las apps eligen el idioma según el sistema. Para cumplir el alcance conviene fijar español latino por
-defecto, sin depender del sistema.
+PhotoNova, VectorNova, FilmNova, EffectNova, FigNova, CADNova y PdfNova se abrieron en español en
+un equipo configurado en español. LightNova y DesignNova se abrían en inglés aunque tienen
+traducción. SoundNova solo tiene inglés.
 
 ## 5. Plan propuesto
 

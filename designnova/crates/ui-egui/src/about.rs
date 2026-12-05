@@ -3,17 +3,14 @@
 //! apps; Contributors and Models are the compiled-in credits (`crate::credits`).
 
 use designnova_engine::links;
-use egui::{Color32, Rect, Sense, Stroke, pos2, vec2};
+use egui::{Color32, Rect, Sense, pos2, vec2};
 use serde_json::json;
 
 use crate::DesignApp;
 use crate::theme::{Tokens, semibold};
 
-/// NovaApps brand blue (from `docs/brand/novaapps-mark.svg`).
-pub const BRAND: Color32 = Color32::from_rgb(0x4e, 0x7b, 0xfb);
-
-/// The NovaApps mark outline (viewBox -10 -19.42 136.34 136.34), from `docs/brand/novaapps-mark.svg`.
-const MARK_PATH: &str = "M8,0L34,0L34,97L8,97ZM82,0L108,0L108,97L82,97ZM8,0L40,0L108,97L76,97Z";
+/// The NovaApps logo (`docs/brand/novaapps-mark.svg`, rendered).
+static MARK: &[u8] = include_bytes!("../../../docs/brand/novaapps-mark.png");
 
 /// The other NovaApps apps (app-page slug, name, what it is) — same list as the README.
 pub const SIBLINGS: &[(&str, &str, &str)] = &[
@@ -28,32 +25,18 @@ pub const SIBLINGS: &[(&str, &str, &str)] = &[
 /// The About window's tabs, in `UiState::about_tab` order (`help.about {tab}` names them in lowercase).
 pub const ABOUT_TABS: [&str; 3] = ["About", "Contributors", "Models"];
 
-/// Paint the NovaApps mark into `rect` (square), rasterised once per size and cached.
-pub fn paint_mark(ui: &egui::Ui, rect: Rect, color: Color32) {
-    use designnova_render::vello_cpu::{self, kurbo, peniko};
+/// Paint the NovaApps logo into `rect` (square), decoded once and cached.
+pub fn paint_mark(ui: &egui::Ui, rect: Rect) {
     let ctx = ui.ctx();
-    let ppp = ctx.pixels_per_point();
-    let px = ((rect.width().min(rect.height()) * ppp).round() as u32).clamp(8, 1024);
-    let key = egui::Id::new(("novaapps_mark", px, color.to_array()));
-    let tex: Option<egui::TextureHandle> = ctx.data(|d| d.get_temp(key));
-    let tex = tex.unwrap_or_else(|| {
-        let mut rc = vello_cpu::RenderContext::new_with(px as u16, px as u16, vello_cpu::RenderSettings { num_threads: 0, ..Default::default() });
-        let k = px as f64 / 136.34;
-        rc.set_transform(kurbo::Affine::scale(k) * kurbo::Affine::translate((10.0, 19.42)));
-        let [r, g, b, a] = color.to_srgba_unmultiplied();
-        rc.set_paint(peniko::Color::from_rgba8(r, g, b, a));
-        if let Ok(p) = kurbo::BezPath::from_svg(MARK_PATH) {
-            rc.fill_path(&p);
-        }
-        rc.flush();
-        let mut pm = vello_cpu::Pixmap::new(px as u16, px as u16);
-        let mut res = vello_cpu::Resources::new();
-        rc.render(&mut pm, &mut res);
-        let ci = egui::ColorImage::from_rgba_premultiplied([px as usize, px as usize], pm.data_as_u8_slice());
+    let key = egui::Id::new("novaapps_mark");
+    let tex: Option<egui::TextureHandle> = ctx.data(|d| d.get_temp(key)).or_else(|| {
+        let img = image::load_from_memory_with_format(MARK, image::ImageFormat::Png).ok()?.resize(256, 256, image::imageops::FilterType::Lanczos3).to_rgba8();
+        let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
         let t = crate::widgets::load_texture(ctx, "novaapps_mark", ci, egui::TextureOptions::LINEAR);
         ctx.data_mut(|d| d.insert_temp(key, t.clone()));
-        t
+        Some(t)
     });
+    let Some(tex) = tex else { return };
     let side = rect.width().min(rect.height());
     let r = Rect::from_center_size(rect.center(), vec2(side, side));
     ui.painter().image(tex.id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
@@ -114,7 +97,7 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
         ui.vertical_centered(|ui| {
             ui.add_space(8.0);
             let (r, _) = ui.allocate_exact_size(vec2(72.0, 72.0), Sense::hover());
-            paint_mark(ui, r, BRAND);
+            paint_mark(ui, r);
             ui.add_space(6.0);
             ui.label(crate::rtl::widget(
                 ui,
