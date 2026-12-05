@@ -2503,3 +2503,24 @@ animation effects	Off	Vypnuto
 	Make properties default	Nastavit vlastnosti jako výchozí
 	Pages selected	Vybrané stránky
 	Page properties	Vlastnosti stránky
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Běží v tomto počítači přes Ollama: dokument ho neopustí. Důležité údaje si ověřte v dokumentu.
+	Ask	Zeptat se
+	Try again	Zkusit znovu
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama nemá žádný místní model. Nainstalujte některý, například: ollama pull llama3.1
+	Your question	Vaše otázka
+	Into	Do jazyka
+	Spanish	Španělština
+	Stop	Zastavit
+	Reading page {i} of {n}…	Čtení stránky {i} z {n}…
+	Working on part {i} of {n}…	Zpracování části {i} z {n}…
+	The model is thinking… the first answer takes longer.	Model přemýšlí… první odpověď trvá déle.
+	Summarize document	Shrnout dokument
+	Send question	Odeslat otázku
+	Translate text	Přeložit text
+	The document is long: only pages {pages} were consulted.	Dokument je dlouhý: prošly se jen stránky {pages}.
+	Go to page:	Přejít na stránku:
+	Copy answer	Kopírovat odpověď
+	Ollama is not running. Open Ollama and try again.	Ollama neběží. Spusťte Ollama a zkuste to znovu.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Tyto stránky nemají text. Naskenované stránky nejprve potřebují rozpoznání textu (OCR).
+	Stopped.	Zastaveno.
+	The model could not answer: {m}	Model nedokázal odpovědět: {m}

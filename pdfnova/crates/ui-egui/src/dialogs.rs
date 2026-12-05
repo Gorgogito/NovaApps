@@ -25,6 +25,10 @@ fn dialogs(app: &mut PdfNovaApp, ctx: &egui::Context) {
     if app.dialog != Some(Dialog::WordCount) {
         app.word_count_draft.cancel();
     }
+    #[cfg(not(target_arch = "wasm32"))]
+    if app.dialog != Some(Dialog::Assistant) {
+        app.assistant.cancel();
+    }
     let Some(dialog) = app.dialog else {
         app.props_draft = None;
         app.view_draft = None;
@@ -85,9 +89,21 @@ fn dialogs(app: &mut PdfNovaApp, ctx: &egui::Context) {
             Dialog::Print => 820.0,
             Dialog::FieldProps | Dialog::BulkFieldProps => 600.0,
             Dialog::About => 780.0,
+            Dialog::Assistant => 640.0,
             _ => 520.0,
         });
         match dialog {
+            Dialog::Assistant => {
+                #[cfg(not(target_arch = "wasm32"))]
+                {
+                    close = crate::assistant_ui::body(ui, app);
+                }
+                #[cfg(target_arch = "wasm32")]
+                {
+                    close = true;
+                }
+                return;
+            }
             Dialog::WordCount => {
                 close = crate::word_count_ui::body(ui, app);
             }

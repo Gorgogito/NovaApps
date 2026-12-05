@@ -191,6 +191,10 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("print.dialog", "Print…", FILE, Some(Shortcut::cmd("P")), Document, "printer"),
     c("file.properties", "Document properties…", FILE, Some(Shortcut::cmd("D")), Document, "info"),
     c("file.word_count", "Word count…", FILE, None, Copying, "hash"),
+    // The tools panel and the palette open these; they read the text, like Word count.
+    c("ai.summary", "Summarize", None, None, Copying, "sparkles"),
+    c("ai.ask", "Ask about this document", None, None, Copying, "message-circle-reply"),
+    c("ai.translate", "Translate", None, None, Copying, "languages"),
     ct("edit.undo", "Undo", EDIT, Some(Shortcut::cmd("Z")), Undo, "undo-2"),
     ct("edit.redo", "Redo", EDIT, Some(Shortcut::cmd_shift("Z")), Redo, "redo-2"),
     c("edit.find", "Find…", EDIT, Some(Shortcut::cmd("F")), Document, "search"),

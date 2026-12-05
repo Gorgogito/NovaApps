@@ -2681,3 +2681,23 @@ key	Space	Tarpas
 	This file changed on disk. Reload it to see the new version; your unsaved changes will be lost.	Šis failas diske pasikeitė. Įkelkite jį iš naujo, kad pamatytumėte naują versiją; neįrašyti pakeitimai bus prarasti.
 theme	Appearance	Išvaizda
 	Spanish	Ispanų
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Veikia šiame kompiuteryje per „Ollama“: dokumentas jo nepalieka. Svarbius duomenis patikrinkite dokumente.
+	Ask	Klausti
+	Try again	Bandyti dar kartą
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	„Ollama“ neturi vietinio modelio. Įdiekite jį, pavyzdžiui: ollama pull llama3.1
+	Your question	Jūsų klausimas
+	Into	Į
+	Stop	Stabdyti
+	Reading page {i} of {n}…	Skaitomas puslapis {i} iš {n}…
+	Working on part {i} of {n}…	Apdorojama dalis {i} iš {n}…
+	The model is thinking… the first answer takes longer.	Modelis galvoja… pirmas atsakymas užtrunka ilgiau.
+	Summarize document	Apibendrinti dokumentą
+	Send question	Siųsti klausimą
+	Translate text	Išversti tekstą
+	The document is long: only pages {pages} were consulted.	Dokumentas ilgas: peržiūrėti tik puslapiai {pages}.
+	Go to page:	Eiti į puslapį:
+	Copy answer	Kopijuoti atsakymą
+	Ollama is not running. Open Ollama and try again.	„Ollama“ neveikia. Paleiskite „Ollama“ ir bandykite dar kartą.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Šiuose puslapiuose nėra teksto. Nuskaitytiems puslapiams pirmiausia reikia teksto atpažinimo (OCR).
+	Stopped.	Sustabdyta.
+	The model could not answer: {m}	Modelis negalėjo atsakyti: {m}

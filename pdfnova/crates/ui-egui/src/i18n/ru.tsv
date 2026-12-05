@@ -2342,3 +2342,26 @@ animation effects	Off	Выкл
 	Make properties default	Сделать свойства стандартными
 	Pages selected	Выделенные страницы
 	Page properties	Свойства страницы
+	Ask	Спросить
+	Copy answer	Копировать ответ
+	English	Английский
+	Go to page:	Перейти на страницу:
+	Into	На
+	Model	Модель
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	В Ollama нет локальной модели. Установите, например: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama не запущена. Откройте её и повторите попытку.
+	Reading page {i} of {n}…	Чтение страницы {i} из {n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Работает на этом компьютере через Ollama: документ его не покидает. Проверяйте важные данные по документу.
+	Send question	Отправить вопрос
+	Spanish	Испанский
+	Stop	Остановить
+	Stopped.	Остановлено.
+	Summarize document	Составить сводку документа
+	The document is long: only pages {pages} were consulted.	Документ длинный: просмотрены только страницы {pages}.
+	The model could not answer: {m}	Модель не смогла ответить: {m}
+	The model is thinking… the first answer takes longer.	Модель думает… первый ответ занимает больше времени.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	На этих страницах нет текста. Отсканированным страницам сначала нужно распознавание текста (OCR).
+	Translate text	Перевести текст
+	Try again	Повторить
+	Working on part {i} of {n}…	Обработка части {i} из {n}…
+	Your question	Ваш вопрос

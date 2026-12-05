@@ -105,6 +105,8 @@ mod signature_drag;
 pub mod units;
 mod web_print;
 mod word_count_ui;
+#[cfg(not(target_arch = "wasm32"))]
+mod assistant_ui;
 pub use print_ui::{Handling as PrintHandling, PrintDraft, PrinterSource, Which as PrintWhich, system_printers};
 mod redact_ui;
 pub use redact_ui::{HiddenDraft, PagesDraft as RedactPagesDraft, RedactPrefs, SearchDraft as RedactSearchDraft, SearchMode as RedactSearchMode};
@@ -273,6 +275,8 @@ struct GridDrop {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Dialog {
     WordCount,
+    /// Summarise, ask and translate with a local model.
+    Assistant,
     CreateImages,
     Properties(PropsTab),
     About,
@@ -757,6 +761,8 @@ pub struct PdfNovaApp {
     /// Number pages dialog settings (1-based pages).
     pub number_draft: NumberDraft,
     pub(crate) word_count_draft: word_count_ui::Draft,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) assistant: assistant_ui::Draft,
     /// Protect Using Password dialog state.
     pub protect_draft: protect::ProtectDraft,
     /// Set Page Boxes dialog state.
@@ -1072,6 +1078,8 @@ impl PdfNovaApp {
             replace_draft: None,
             number_draft: NumberDraft { from: 1, to: 1, style: pdfnova_engine::LabelStyle::Decimal, prefix: String::new(), start: 1 },
             word_count_draft: word_count_ui::Draft::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            assistant: assistant_ui::Draft::default(),
         }
     }
 

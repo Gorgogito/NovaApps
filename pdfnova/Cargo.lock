@@ -3974,6 +3974,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "pdfnova-ai"
+version = "0.8.0"
+dependencies = [
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
 name = "pdfnova-annot"
 version = "0.8.0"
 dependencies = [
@@ -4370,6 +4378,7 @@ dependencies = [
  "objc2 0.6.4",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
+ "pdfnova-ai",
  "pdfnova-cos",
  "pdfnova-engine",
  "pdfnova-fonts",

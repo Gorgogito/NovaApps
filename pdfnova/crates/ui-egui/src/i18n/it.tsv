@@ -2641,3 +2641,24 @@ certificate	Key usage	Utilizzo chiave
 certificate	Self-signed	Autofirmato
 certificate	SHA-1 digest	Impronta SHA-1
 certificate	SHA-256 digest	Impronta SHA-256
+	Ask	Chiedi
+	Copy answer	Copia risposta
+	Go to page:	Vai alla pagina:
+	Into	In
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama non ha un modello locale. Installane uno, per esempio: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama non è in esecuzione. Aprilo e riprova.
+	Reading page {i} of {n}…	Lettura della pagina {i} di {n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Funziona su questo computer con Ollama: il documento non lo lascia. Verifica nel documento i dati importanti.
+	Send question	Invia domanda
+	Spanish	Spagnolo
+	Stop	Interrompi
+	Stopped.	Interrotto.
+	Summarize document	Riassumi il documento
+	The document is long: only pages {pages} were consulted.	Il documento è lungo: sono state consultate solo le pagine {pages}.
+	The model could not answer: {m}	Il modello non è riuscito a rispondere: {m}
+	The model is thinking… the first answer takes longer.	Il modello sta pensando… la prima risposta richiede più tempo.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Queste pagine non hanno testo. Le pagine scansionate richiedono prima il riconoscimento del testo (OCR).
+	Translate text	Traduci il testo
+	Try again	Riprova
+	Working on part {i} of {n}…	Elaborazione della parte {i} di {n}…
+	Your question	La tua domanda

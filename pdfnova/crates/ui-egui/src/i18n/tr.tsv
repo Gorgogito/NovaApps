@@ -2425,3 +2425,25 @@ animation effects	Off	Kapalı
 	Make properties default	Özellikleri varsayılan yap
 	Pages selected	Seçilen sayfalar
 	Page properties	Sayfa özellikleri
+	Ask	Sor
+	Copy answer	Yanıtı kopyala
+	English	İngilizce
+	Go to page:	Sayfaya git:
+	Into	Hedef dil
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama’da yerel model yok. Bir tane kurun, örneğin: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama çalışmıyor. Açıp yeniden deneyin.
+	Reading page {i} of {n}…	{n} sayfanın {i}. sayfası okunuyor…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Bu bilgisayarda Ollama ile çalışır: belge bilgisayardan çıkmaz. Önemli bilgileri belgeden doğrulayın.
+	Send question	Soruyu gönder
+	Spanish	İspanyolca
+	Stop	Durdur
+	Stopped.	Durduruldu.
+	Summarize document	Belgeyi özetle
+	The document is long: only pages {pages} were consulted.	Belge uzun: yalnızca {pages} numaralı sayfalara bakıldı.
+	The model could not answer: {m}	Model yanıt veremedi: {m}
+	The model is thinking… the first answer takes longer.	Model düşünüyor… ilk yanıt daha uzun sürer.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Bu sayfalarda metin yok. Taranmış sayfalara önce metin tanıma (OCR) gerekir.
+	Translate text	Metni çevir
+	Try again	Yeniden dene
+	Working on part {i} of {n}…	{n} bölümün {i}. bölümü işleniyor…
+	Your question	Sorunuz

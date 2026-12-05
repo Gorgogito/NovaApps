@@ -2429,3 +2429,25 @@ animation effects	Off	Désactivés
 	Make properties default	Définir comme propriétés par défaut
 	Pages selected	Pages sélectionnées
 	Page properties	Propriétés de la page
+	Ask	Demander
+	Copy answer	Copier la réponse
+	English	Anglais
+	Go to page:	Aller à la page :
+	Into	Vers
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama n’a aucun modèle local. Installez-en un, par exemple : ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama n’est pas lancé. Ouvrez-le puis réessayez.
+	Reading page {i} of {n}…	Lecture de la page {i} sur {n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Fonctionne sur cet ordinateur avec Ollama : le document n’en sort pas. Vérifiez les données importantes dans le document.
+	Send question	Envoyer la question
+	Spanish	Espagnol
+	Stop	Arrêter
+	Stopped.	Arrêté.
+	Summarize document	Résumer le document
+	The document is long: only pages {pages} were consulted.	Le document est long : seules les pages {pages} ont été consultées.
+	The model could not answer: {m}	Le modèle n’a pas pu répondre : {m}
+	The model is thinking… the first answer takes longer.	Le modèle réfléchit… la première réponse est plus longue.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Ces pages n’ont pas de texte. Les pages numérisées nécessitent d’abord la reconnaissance de texte (OCR).
+	Translate text	Traduire le texte
+	Try again	Réessayer
+	Working on part {i} of {n}…	Traitement de la partie {i} sur {n}…
+	Your question	Votre question

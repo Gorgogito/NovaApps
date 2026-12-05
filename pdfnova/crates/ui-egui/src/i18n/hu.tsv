@@ -2428,3 +2428,25 @@ animation effects	Off	Ki
 	Make properties default	Tulajdonságok beállítása alapértelmezettként
 	Pages selected	Kijelölt oldalak
 	Page properties	Oldaltulajdonságok
+	Ask	Kérdezés
+	Copy answer	Válasz másolása
+	English	Angol
+	Go to page:	Ugrás az oldalra:
+	Into	Célnyelv
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Az Ollamában nincs helyi modell. Telepítsen egyet, például: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Az Ollama nem fut. Nyissa meg, majd próbálja újra.
+	Reading page {i} of {n}…	{i}. oldal olvasása ({n} oldalból)…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Ezen a számítógépen fut az Ollamával: a dokumentum nem hagyja el. A fontos adatokat ellenőrizze a dokumentumban.
+	Send question	Kérdés elküldése
+	Spanish	Spanyol
+	Stop	Leállítás
+	Stopped.	Leállítva.
+	Summarize document	Dokumentum összefoglalása
+	The document is long: only pages {pages} were consulted.	A dokumentum hosszú: csak a(z) {pages}. oldalakat vettük figyelembe.
+	The model could not answer: {m}	A modell nem tudott válaszolni: {m}
+	The model is thinking… the first answer takes longer.	A modell gondolkodik… az első válasz tovább tart.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Ezeken az oldalakon nincs szöveg. A beolvasott oldalakhoz előbb szövegfelismerés (OCR) kell.
+	Translate text	Szöveg lefordítása
+	Try again	Újra
+	Working on part {i} of {n}…	{i}. rész feldolgozása ({n} részből)…
+	Your question	Az Ön kérdése

@@ -2683,3 +2683,23 @@ key	Space	Space
 	You are viewing the signed version of “{from}” (revision {rev}). It is a snapshot: changes here won't affect the original.	Bạn đang xem phiên bản đã ký của “{from}” (bản sửa đổi {rev}). Đây là ảnh nhanh: các thay đổi ở đây không được áp dụng đến bản gốc.
 	You are viewing revision {rev} of “{from}”. It is a snapshot: changes here won't affect the original.	Bạn đang xem bản sửa đổi {rev} của “{from}”. Đây là ảnh nhanh: các thay đổi ở đây không được áp dụng đến bản gốc.
 	Spanish	Tiếng Tây Ban Nha
+	Ask	Hỏi
+	Copy answer	Sao chép câu trả lời
+	Go to page:	Đến trang:
+	Into	Sang
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama chưa có mô hình cục bộ. Hãy cài một mô hình, ví dụ: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama chưa chạy. Hãy mở Ollama rồi thử lại.
+	Reading page {i} of {n}…	Đang đọc trang {i}/{n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Chạy trên máy này bằng Ollama: tài liệu không rời khỏi máy. Hãy kiểm tra dữ liệu quan trọng trong tài liệu.
+	Send question	Gửi câu hỏi
+	Stop	Dừng
+	Stopped.	Đã dừng.
+	Summarize document	Tóm tắt tài liệu
+	The document is long: only pages {pages} were consulted.	Tài liệu dài: chỉ tham khảo các trang {pages}.
+	The model could not answer: {m}	Mô hình không thể trả lời: {m}
+	The model is thinking… the first answer takes longer.	Mô hình đang suy nghĩ… câu trả lời đầu tiên mất nhiều thời gian hơn.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Các trang này không có văn bản. Trang quét cần nhận dạng văn bản (OCR) trước.
+	Translate text	Dịch văn bản
+	Try again	Thử lại
+	Working on part {i} of {n}…	Đang xử lý phần {i}/{n}…
+	Your question	Câu hỏi của bạn

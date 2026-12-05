@@ -2706,3 +2706,24 @@ certificate	Version	الإصدار
 	Make properties default	جعل الخصائص افتراضية
 	Pages selected	الصفحات المحددة
 	Page properties	خصائص الصفحة
+	Ask	اسأل
+	Copy answer	نسخ الإجابة
+	Go to page:	الانتقال إلى الصفحة:
+	Into	إلى
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	لا يوجد في Ollama نموذج محلي. ثبّت واحدًا، مثلًا: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama لا يعمل. افتحه ثم حاول مرة أخرى.
+	Reading page {i} of {n}…	قراءة الصفحة {i} من {n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	يعمل على هذا الحاسوب عبر Ollama: لا يغادر المستند الجهاز. تحقق من البيانات المهمة في المستند.
+	Send question	إرسال السؤال
+	Spanish	الإسبانية
+	Stop	إيقاف
+	Stopped.	تم الإيقاف.
+	Summarize document	تلخيص المستند
+	The document is long: only pages {pages} were consulted.	المستند طويل: تمت مراجعة الصفحات {pages} فقط.
+	The model could not answer: {m}	تعذر على النموذج الإجابة: {m}
+	The model is thinking… the first answer takes longer.	النموذج يفكر… الإجابة الأولى تستغرق وقتًا أطول.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	لا يوجد نص في هذه الصفحات. تحتاج الصفحات الممسوحة ضوئيًا إلى التعرف على النص (OCR) أولًا.
+	Translate text	ترجمة النص
+	Try again	إعادة المحاولة
+	Working on part {i} of {n}…	معالجة الجزء {i} من {n}…
+	Your question	سؤالك

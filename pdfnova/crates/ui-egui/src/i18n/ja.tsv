@@ -2429,3 +2429,25 @@ animation effects	Off	オフ
 	Make properties default	プロパティをデフォルトに設定
 	Pages selected	選択したページ
 	Page properties	ページのプロパティ
+	Ask	質問
+	Copy answer	回答をコピー
+	English	英語
+	Go to page:	ページへ移動:
+	Into	翻訳先
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama にローカルモデルがありません。例: ollama pull llama3.1 でインストールしてください
+	Ollama is not running. Open Ollama and try again.	Ollama が起動していません。起動してからもう一度お試しください。
+	Reading page {i} of {n}…	{n} ページ中 {i} ページを読み込んでいます…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	このコンピューター上の Ollama で動作し、文書は外部に送られません。重要な情報は文書で確認してください。
+	Send question	質問を送信
+	Spanish	スペイン語
+	Stop	停止
+	Stopped.	停止しました。
+	Summarize document	文書を要約
+	The document is long: only pages {pages} were consulted.	文書が長いため、{pages} ページのみを参照しました。
+	The model could not answer: {m}	モデルが回答できませんでした: {m}
+	The model is thinking… the first answer takes longer.	モデルが考えています… 最初の回答には時間がかかります。
+	These pages have no text. Scanned pages need text recognition (OCR) first.	これらのページにはテキストがありません。スキャンしたページは先に文字認識 (OCR) が必要です。
+	Translate text	テキストを翻訳
+	Try again	再試行
+	Working on part {i} of {n}…	{n} 個中 {i} 個目の部分を処理しています…
+	Your question	質問内容

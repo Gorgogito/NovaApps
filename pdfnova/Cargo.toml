@@ -49,6 +49,7 @@ pdfnova-forms = { path = "crates/forms", version = "0.8.0" }
 pdfnova-xfa = { path = "crates/xfa", version = "0.8.0" }
 pdfnova-render = { path = "crates/render", version = "0.8.0" }
 pdfnova-engine = { path = "crates/engine", version = "0.8.0" }
+pdfnova-ai = { path = "crates/ai" }
 pdfnova-platform = { path = "crates/platform", version = "0.8.0" }
 pdfnova-ui-egui = { path = "crates/ui-egui", version = "0.8.0" }
 pdfnova-automation = { path = "crates/automation", version = "0.8.0", default-features = false }

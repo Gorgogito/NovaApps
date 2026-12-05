@@ -1,0 +1,15 @@
+[package]
+name = "pdfnova-ai"
+description = "PdfNova's document assistant: summaries, questions and translation with a model run on this computer by Ollama"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+# Plain HTTP to the loopback interface only, so no TLS backend; already in the tree through the app.
+ureq = { version = "3.4", default-features = false }

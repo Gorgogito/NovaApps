@@ -531,13 +531,13 @@ pub static TOOL_GROUPS: &[ToolGroup] = &[
         icon: "sparkles",
         hue: PINK,
         badge: Some("Optional"),
-        availability: Provider,
+        availability: Ready,
         sections: &[ToolSection {
             title: "Bring your own model (off by default)",
             items: &[
-                item("Summarize", "sparkles", "ai.summary", Provider),
-                item("Ask about this document", "message-circle-reply", "ai.ask", Provider),
-                item("Translate", "languages", "ai.translate", Provider),
+                item("Summarize", "sparkles", "ai.summary", Ready),
+                item("Ask about this document", "message-circle-reply", "ai.ask", Ready),
+                item("Translate", "languages", "ai.translate", Ready),
             ],
         }],
     },

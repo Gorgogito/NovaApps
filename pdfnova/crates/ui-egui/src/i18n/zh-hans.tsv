@@ -2393,3 +2393,25 @@ animation effects	Off	关
 	Make properties default	将属性设为默认
 	Pages selected	选定的页面
 	Page properties	页面属性
+	Ask	提问
+	Copy answer	复制回答
+	English	英语
+	Go to page:	转到页面：
+	Into	译为
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama 中没有本地模型。请安装一个，例如：ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama 未运行。请打开它后重试。
+	Reading page {i} of {n}…	正在读取第 {i} 页，共 {n} 页…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	通过 Ollama 在本机运行：文档不会离开这台电脑。重要数据请在文档中核对。
+	Send question	发送问题
+	Spanish	西班牙语
+	Stop	停止
+	Stopped.	已停止。
+	Summarize document	总结文档
+	The document is long: only pages {pages} were consulted.	文档较长：仅查阅了第 {pages} 页。
+	The model could not answer: {m}	模型无法回答：{m}
+	The model is thinking… the first answer takes longer.	模型正在思考…第一次回答耗时较长。
+	These pages have no text. Scanned pages need text recognition (OCR) first.	这些页面没有文字。扫描页面需要先进行文字识别（OCR）。
+	Translate text	翻译文本
+	Try again	重试
+	Working on part {i} of {n}…	正在处理第 {i} 部分，共 {n} 部分…
+	Your question	您的问题

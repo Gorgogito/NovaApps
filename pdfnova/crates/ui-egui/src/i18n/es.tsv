@@ -2570,3 +2570,24 @@ animation effects	Off	Desactivados
 	You are viewing the signed version of “{from}” (revision {rev}). It is a snapshot: changes here won't affect the original.	Estás viendo la versión firmada de «{from}» (revisión {rev}). Es una instantánea: los cambios aquí no afectarán al original.
 	You are viewing revision {rev} of “{from}”. It is a snapshot: changes here won't affect the original.	Estás viendo la revisión {rev} de «{from}». Es una instantánea: los cambios aquí no afectarán al original.
 	Spanish	Español
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Funciona en este equipo con Ollama: el documento no sale de él. Verifica en el documento los datos importantes.
+	Ask	Preguntar
+	Try again	Reintentar
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama no tiene ningún modelo local. Instala uno, por ejemplo: ollama pull llama3.1
+	Your question	Tu pregunta
+	Into	Al
+	English	Inglés
+	Stop	Detener
+	Reading page {i} of {n}…	Leyendo la página {i} de {n}…
+	Working on part {i} of {n}…	Procesando la parte {i} de {n}…
+	The model is thinking… the first answer takes longer.	El modelo está pensando… la primera respuesta tarda más.
+	Summarize document	Resumir el documento
+	Send question	Enviar pregunta
+	Translate text	Traducir el texto
+	The document is long: only pages {pages} were consulted.	El documento es largo: solo se consultaron las páginas {pages}.
+	Go to page:	Ir a la página:
+	Copy answer	Copiar respuesta
+	Ollama is not running. Open Ollama and try again.	Ollama no está en ejecución. Abre Ollama y vuelve a intentarlo.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Estas páginas no tienen texto. Las páginas escaneadas necesitan primero el reconocimiento de texto (OCR).
+	Stopped.	Detenido.
+	The model could not answer: {m}	El modelo no pudo responder: {m}

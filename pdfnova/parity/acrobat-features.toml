@@ -9537,11 +9537,11 @@ title = "Summarize a document"
 area = "N"
 tier = "P2"
 milestone = "M13"
-status = "planned"
-commands = []
+status = "partial"
+commands = ["ai.summary", "ai.ask", "ai.translate"]
 tools = []
-evidence = []
-notes = ""
+evidence = ["crates/ai/src/tasks.rs::a_long_document_is_summarised_in_parts", "crates/ui-egui/src/assistant_ui.rs::a_cited_page_can_be_opened_and_another_task_starts_clean"]
+notes = "summarise, ask with page citations and translate with a local Ollama model; no headless automation tool yet"
 
 [[feature]]
 id = "misc.ai-ask"

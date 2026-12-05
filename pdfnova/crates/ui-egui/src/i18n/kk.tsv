@@ -2427,3 +2427,25 @@ animation effects	Off	Өшірулі
 	Make properties default	Қасиеттерді әдепкі ету
 	Pages selected	Таңдалған беттер
 	Page properties	Бет қасиеттері
+	Ask	Сұрау
+	Copy answer	Жауапты көшіру
+	English	Ағылшын тілі
+	Go to page:	Бетке өту:
+	Into	Тілі
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama-да жергілікті модель жоқ. Біреуін орнатыңыз, мысалы: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama іске қосылмаған. Оны ашып, қайталап көріңіз.
+	Reading page {i} of {n}…	{n} беттің {i}-беті оқылуда…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Осы компьютерде Ollama арқылы жұмыс істейді: құжат одан шықпайды. Маңызды деректерді құжаттан тексеріңіз.
+	Send question	Сұрақты жіберу
+	Spanish	Испан тілі
+	Stop	Тоқтату
+	Stopped.	Тоқтатылды.
+	Summarize document	Құжатты түйіндеу
+	The document is long: only pages {pages} were consulted.	Құжат ұзын: тек {pages} беттері қаралды.
+	The model could not answer: {m}	Модель жауап бере алмады: {m}
+	The model is thinking… the first answer takes longer.	Модель ойлануда… алғашқы жауап ұзағырақ күттіреді.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Бұл беттерде мәтін жоқ. Сканерленген беттерге алдымен мәтінді тану (OCR) қажет.
+	Translate text	Мәтінді аудару
+	Try again	Қайталау
+	Working on part {i} of {n}…	{n} бөліктің {i}-бөлігі өңделуде…
+	Your question	Сұрағыңыз

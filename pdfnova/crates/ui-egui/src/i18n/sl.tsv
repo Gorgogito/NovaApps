@@ -2434,3 +2434,25 @@ animation effects	Off	Izklopljeni
 	Make properties default	Nastavi lastnosti kot privzete
 	Pages selected	Izbrane strani
 	Page properties	Lastnosti strani
+	Ask	Vprašaj
+	Copy answer	Kopiraj odgovor
+	English	Angleščina
+	Go to page:	Pojdi na stran:
+	Into	V
+	Ollama has no local model. Install one, for example: ollama pull llama3.1	Ollama nima lokalnega modela. Namestite ga, na primer: ollama pull llama3.1
+	Ollama is not running. Open Ollama and try again.	Ollama ne teče. Odprite ga in poskusite znova.
+	Reading page {i} of {n}…	Branje strani {i} od {n}…
+	Runs on this computer with Ollama: the document does not leave it. Check important data in the document.	Deluje v tem računalniku z Ollamo: dokument ga ne zapusti. Pomembne podatke preverite v dokumentu.
+	Send question	Pošlji vprašanje
+	Spanish	Španščina
+	Stop	Ustavi
+	Stopped.	Ustavljeno.
+	Summarize document	Povzemi dokument
+	The document is long: only pages {pages} were consulted.	Dokument je dolg: pregledane so bile le strani {pages}.
+	The model could not answer: {m}	Model ni mogel odgovoriti: {m}
+	The model is thinking… the first answer takes longer.	Model razmišlja… prvi odgovor traja dlje.
+	These pages have no text. Scanned pages need text recognition (OCR) first.	Te strani nimajo besedila. Optično prebrane strani najprej potrebujejo prepoznavanje besedila (OCR).
+	Translate text	Prevedi besedilo
+	Try again	Poskusi znova
+	Working on part {i} of {n}…	Obdelava dela {i} od {n}…
+	Your question	Vaše vprašanje
