@@ -23,6 +23,8 @@ pub enum MatteKind {
     Hair,
     Teeth,
     Glasses,
+    /// The main subject, whatever it is (computed here, not stored in files).
+    Subject,
 }
 
 /// Segmentation mattes that came with the source: 0..255 alpha planes, each covering the whole
@@ -56,6 +58,11 @@ impl Mattes {
         self.mattes.iter().map(|(_, m)| m.data.len()).sum()
     }
 
+    /// Whether the file itself says where the people are.
+    pub(crate) fn has_person(&self) -> bool {
+        !self.of(&[MatteKind::Person, MatteKind::Skin, MatteKind::Hair, MatteKind::Teeth, MatteKind::Glasses]).is_empty()
+    }
+
     fn of(&self, kinds: &[MatteKind]) -> Vec<&Image<u8>> {
         self.mattes.iter().filter(|(k, _)| kinds.contains(k)).map(|(_, m)| m).collect()
     }
@@ -70,7 +77,10 @@ impl Mattes {
         };
         match shape {
             MaskShape::Sky => self.of(&[Sky]),
-            MaskShape::Subject => person(),
+            MaskShape::Subject => {
+                let p = person();
+                if p.is_empty() { self.of(&[Subject]) } else { p }
+            }
             MaskShape::People { parts, .. } => {
                 let wanted: Vec<MatteKind> = parts
                     .iter()

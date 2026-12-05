@@ -42,7 +42,9 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/Gorgogito/NovaApps" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="FigNova" />
+      <Directory Id="INSTALLFOLDER" Name="FigNova">
+        <Directory Id="ModelsFolder" Name="models" />
+      </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
@@ -53,6 +55,7 @@
 
     <Feature Id="Main" Title="FigNova" Level="1">
       <ComponentGroupRef Id="FignovaFiles" />
+      <ComponentGroupRef Id="FignovaModels" />
     </Feature>
 
     <!-- The setup wizard: WixUI_InstallDir without its licence page (the code is MIT OR
@@ -82,6 +85,11 @@
   </Package>
 
   <Fragment>
+    <!-- The subject model and its licence (package.ps1), in models\ beside fignova.exe. -->
+    <ComponentGroup Id="FignovaModels" Directory="ModelsFolder">
+      <Files Include="$(var.ModelsDir)\**" />
+    </ComponentGroup>
+
     <ComponentGroup Id="FignovaFiles" Directory="INSTALLFOLDER">
       <Component Id="FignovaApp" Guid="238228C3-4C1D-4B33-8C5D-C31B65BC2DA4">
         <File Id="FignovaExe" Source="$(var.BinDir)\fignova.exe" KeyPath="yes">

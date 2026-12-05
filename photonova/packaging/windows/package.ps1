@@ -91,6 +91,10 @@ Copy-Item (Join-Path $Bin 'photonova.exe'), (Join-Path $Bin 'photonova-cli.exe')
 
 & (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'photonova.exe') (Join-Path $Stage 'photonova-cli.exe')
 
+# The subject model, in models\ beside the app (nova-libs/scripts/package-matte-model.ps1).
+$Models = Join-Path $Stage 'models'
+& (Join-Path $Root '..\nova-libs\scripts\package-matte-model.ps1') -Destination $Models
+
 # ---- MSI ---------------------------------------------------------------------------------------
 # The setup wizard's art, drawn here from the app icon so the MSI shows PhotoNova rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
@@ -136,7 +140,7 @@ Invoke-Native 'wix build' {
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
     -culture en-US -loc (Join-Path $PSScriptRoot 'photonova.en-us.wxl') `
     -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\photonova.ico')" `
-    -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" `
+    -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" -d "ModelsDir=$Models" `
     -o $Msi
 }
 Invoke-Native 'MSI shortcut icon validation (ICE50)' {
@@ -163,6 +167,7 @@ if ($env:NOVA_FONTS_DIR) {
     if (Test-Path $lic) { Copy-Item $lic (Join-Path $Portable "OFL-$($_.Name).txt") }
   }
 }
+Copy-Item -Recurse $Models (Join-Path $Portable 'models')
 # portable.txt beside photonova.exe switches on portable mode: settings, presets and recovery
 # files go to PhotoNovaData\ next to the exe instead of %APPDATA% (#228; see app_dirs.rs).
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable

@@ -28,6 +28,7 @@ fignova-tools = { path = "crates/tools" }
 fignova-collab = { path = "crates/collab" }
 fignova-engine = { path = "crates/engine" }
 fignova-ui-egui = { path = "crates/ui-egui" }
+nova-matte = { path = "../nova-libs/crates/matte" }
 fignova-mcp = { path = "crates/mcp" }
 fignova-collab-net = { path = "crates/collab-net" }
 fignova-plugin = { path = "crates/plugin" }

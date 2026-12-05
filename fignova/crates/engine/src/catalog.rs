@@ -147,6 +147,7 @@ pub static MENU: &[MenuItem] = &[
     m!("Object", "Push changes to main component", "component.pushChanges"),
     m!("Object", "Restore main component", "component.restoreMain"),
     m!("Object", SEP, ""),
+    m!("Object", "Remove background", "image.removeBackground"),
     m!("Object", "Use as mask", "object.mask"),
     m!("Object", "Release mask", "object.releaseMask"),
     m!("Object", "Set as thumbnail", "object.setThumbnail"),

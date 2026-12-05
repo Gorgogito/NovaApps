@@ -39,6 +39,7 @@ pub mod output;
 pub mod profiles;
 pub mod redeye;
 pub mod spots;
+mod subject;
 pub mod tone;
 pub mod transform;
 pub mod upright;
@@ -455,7 +456,8 @@ pub fn plan<'a>(src: &Rgb32f, info: &SourceInfo, s: &'a DevelopSettings, req: &R
         [d.nr_luminance, d.nr_detail, d.nr_color, d.nr_color_detail, d.nr_color_smoothness].map(f64::to_bits),
         detail_scale.to_bits(),
     ));
-    Plan { settings, frame, w, h, px_per_long, src_long, detail_scale, geo, lin_key, pre_nr_key, eyes, fixed_air, keep, mattes: info.mattes.clone() }
+    let mattes = subject::with_subject(info.mattes.clone(), src, s);
+    Plan { settings, frame, w, h, px_per_long, src_long, detail_scale, geo, lin_key, pre_nr_key, eyes, fixed_air, keep, mattes }
 }
 
 /// Whether the scene-linear stage needs work only the CPU does (defringe, spot removal).

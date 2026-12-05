@@ -1,4 +1,4 @@
-//! Image paints: adjustment presets, built in and saved in the file.
+//! Image paints: adjustment presets, built in and saved in the file, and background removal.
 
 use fignova_color::{ImageFilters, PaintKind};
 use fignova_doc::{Document, ImagePreset};
@@ -6,10 +6,11 @@ use serde_json::{Value, json};
 
 use super::{CommandSpec, ok};
 use crate::params::*;
-use crate::{Result, Session, bad, spec};
+use crate::{EngineError, Result, Session, bad, spec};
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        spec!("image.removeBackground", "Remove background", "{ids?}  make the background of every image fill transparent (local model)", true, remove_background),
         spec!(
             "image.adjust",
             "Adjust image",
@@ -170,4 +171,137 @@ fn save_preset(s: &mut Session, p: &Value) -> Result<Value> {
         None => doc.image_presets.push(preset),
     }
     Ok(json!({"name": name, "filters": filters}))
+}
+
+/// Replace each image fill's picture with a copy whose background is transparent, using the
+/// local subject model (`nova-matte`). The original picture stays in the file for undo.
+fn remove_background(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "image.removeBackground";
+    let ids = req_targets(cmd, s, p)?;
+    let mut hashes = std::collections::BTreeSet::new();
+    let doc = s.doc()?;
+    for id in &ids {
+        for paint in &doc.get(*id)?.fills {
+            if let PaintKind::Image(img) = &paint.kind {
+                hashes.insert(img.image.clone());
+            }
+        }
+    }
+    if hashes.is_empty() {
+        return Err(bad(cmd, "the layers have no image fills"));
+    }
+    // Every picture is cut out before anything changes, so a failure leaves the file as it was.
+    let mut cut = Vec::new();
+    for hash in hashes {
+        let data = doc.images.get(&hash).ok_or_else(|| bad(cmd, "the picture is missing from the file"))?;
+        cut.push((hash, cut_out(&data.bytes)?));
+    }
+    let doc = s.doc_mut()?;
+    let mut replaced = std::collections::BTreeMap::new();
+    for (old, png) in cut {
+        let (new, _, _) = fignova_format::add_image(doc, png).map_err(|e| bad(cmd, e.to_string()))?;
+        replaced.insert(old, new);
+    }
+    let mut changed = 0;
+    for id in ids {
+        let n = doc.get_mut(id)?;
+        let mut touched = false;
+        for paint in &mut n.fills {
+            let PaintKind::Image(img) = &mut paint.kind else { continue };
+            if let Some(new) = replaced.get(&img.image) {
+                img.image = new.clone();
+                touched = true;
+                changed += 1;
+            }
+        }
+        if touched {
+            // Like any paint edit, the layer leaves its paint style.
+            n.styles.fill = None;
+        }
+    }
+    Ok(json!({"changed": changed}))
+}
+
+#[cfg(target_arch = "wasm32")]
+fn cut_out(_: &[u8]) -> Result<Vec<u8>> {
+    Err(EngineError::Other("removing backgrounds is not available in the browser".into()))
+}
+
+/// The picture `bytes` as a PNG with its background transparent, in its own colour profile.
+#[cfg(not(target_arch = "wasm32"))]
+fn cut_out(bytes: &[u8]) -> Result<Vec<u8>> {
+    use image::{ImageDecoder, ImageEncoder};
+    let fail = |e: &dyn std::fmt::Display| EngineError::Other(e.to_string());
+    let model = nova_matte::Matte::shared()
+        .ok_or_else(|| EngineError::Other("the subject model is not installed (models folder beside the app)".into()))?
+        .map_err(|e| fail(&e))?;
+    let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes)).with_guessed_format().map_err(|e| fail(&e))?;
+    let mut limits = image::Limits::default();
+    limits.max_image_width = Some(16_384);
+    limits.max_image_height = Some(16_384);
+    limits.max_alloc = Some(512 << 20);
+    reader.limits(limits);
+    let mut decoder = reader.into_decoder().map_err(|e| fail(&e))?;
+    // Only an RGB profile still describes the samples once they are RGB.
+    let profile = decoder.icc_profile().ok().flatten().filter(|p| p.get(16..20) == Some(b"RGB "));
+    let mut img = image::DynamicImage::from_decoder(decoder).map_err(|e| fail(&e))?.into_rgba8();
+    let (width, height) = img.dimensions();
+    // The model reads a small picture; give it a box-averaged copy of large ones.
+    let step = width.max(height).div_ceil(nova_matte::MAX_SIDE as u32).max(1);
+    let small = if step > 1 { image::imageops::thumbnail(&img, (width / step).max(1), (height / step).max(1)) } else { img.clone() };
+    let rgb: Vec<[f32; 3]> = small.pixels().map(|p| [p.0[0], p.0[1], p.0[2]].map(|v| f32::from(v) / 255.0)).collect();
+    let alpha = model.alpha(&rgb, small.width() as usize, small.height() as usize).map_err(|e| fail(&e))?;
+    if !alpha.iter().any(|&a| a >= 0.5) {
+        return Err(EngineError::Other("no subject was found in the picture".into()));
+    }
+    let mask = image::GrayImage::from_raw(
+        small.width(),
+        small.height(),
+        alpha.iter().map(|a| (a * 255.0).round().clamp(0.0, 255.0) as u8).collect(),
+    )
+    .ok_or_else(|| EngineError::Other("unexpected mask size".into()))?;
+    let mask = if step > 1 { image::imageops::resize(&mask, width, height, image::imageops::FilterType::Triangle) } else { mask };
+    for (pixel, m) in img.pixels_mut().zip(mask.pixels()) {
+        pixel.0[3] = ((u16::from(pixel.0[3]) * u16::from(m.0[0]) + 127) / 255) as u8;
+    }
+    let mut out = Vec::new();
+    let mut encoder = image::codecs::png::PngEncoder::new(&mut out);
+    if let Some(p) = profile {
+        // A PNG that can't carry the profile is still the cut-out.
+        let _ = encoder.set_icc_profile(p);
+    }
+    encoder.write_image(&img, width, height, image::ExtendedColorType::Rgba8).map_err(|e| fail(&e))?;
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    /// With `NOVA_MODELS` pointing at a model this cuts the picture out; without one it fails and
+    /// leaves the file alone.
+    #[test]
+    fn removing_a_background_replaces_the_picture_or_changes_nothing() {
+        let mut s = Session::new();
+        s.execute("file.new", &json!({})).unwrap();
+        let mut png = Vec::new();
+        let square = image::RgbImage::from_fn(64, 64, |x, y| if (16..48).contains(&x) && (16..48).contains(&y) { image::Rgb([230, 40, 40]) } else { image::Rgb([250, 250, 250]) });
+        square.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        use base64::Engine as _;
+        let placed = s.execute("image.place", &json!({"data": base64::engine::general_purpose::STANDARD.encode(&png)})).unwrap();
+        let (id, before) = (placed["id"].clone(), placed["image"].as_str().unwrap().to_string());
+        let result = s.execute("image.removeBackground", &json!({"ids": [id]}));
+        let doc = s.doc().unwrap();
+        let now = doc.images.len();
+        if nova_matte::find_model().is_none() {
+            assert!(result.is_err() && now == 1, "{result:?}");
+            return;
+        }
+        assert_eq!(result.unwrap()["changed"], 1);
+        assert_eq!(now, 2, "the original stays for undo");
+        let (_, data) = doc.images.iter().find(|(h, _)| **h != before).unwrap();
+        let cut = image::load_from_memory(&data.bytes).unwrap().into_rgba8();
+        assert!(cut.get_pixel(32, 32).0[3] > 200 && cut.get_pixel(2, 2).0[3] < 40, "{:?} {:?}", cut.get_pixel(32, 32), cut.get_pixel(2, 2));
+    }
 }

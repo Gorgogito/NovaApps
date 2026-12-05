@@ -18,6 +18,10 @@ lightnova-inpaint = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
 
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Subject and Background masks with a local model, when one is installed.
+nova-matte = { workspace = true }
+
 [dev-dependencies]
 lightnova-scenes = { workspace = true }
 proptest = { workspace = true }

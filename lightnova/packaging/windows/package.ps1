@@ -122,6 +122,10 @@ Write-FontLicences (Join-Path $Stage 'FONT-LICENCES.txt') (Join-Path $Root 'asse
 
 & (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'lightnova.exe') (Join-Path $Stage 'lightnova-cli.exe')
 
+# The subject model, in models\ beside the app (nova-libs/scripts/package-matte-model.ps1).
+$Models = Join-Path $Stage 'models'
+& (Join-Path $Root '..\nova-libs\scripts\package-matte-model.ps1') -Destination $Models
+
 # ---- MSI ---------------------------------------------------------------------------------------
 # Extensions must match the WiX tool version (5.0.2, see release.yml). Re-adding is harmless.
 $WixVersion = '5.0.2'
@@ -142,7 +146,7 @@ $Msi = Join-Path $Dist "lightnova-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
   wix build (Join-Path $PSScriptRoot 'lightnova.wxs') -arch $Arch -culture en-us @ExtArgs `
     -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\lightnova.ico')" `
-    -d "UiDialogBmp=$UiDialogBmp" -d "UiBannerBmp=$UiBannerBmp" `
+    -d "UiDialogBmp=$UiDialogBmp" -d "UiBannerBmp=$UiBannerBmp" -d "ModelsDir=$Models" `
     -o $Msi
 }
 # wix writes its debug symbols (.wixpdb) next to the MSI; keep them out of the release assets.
@@ -165,6 +169,7 @@ if ($env:NOVA_FONTS_DIR) {
     Copy-Item $_.FullName (Join-Path $Portable "OFL-$($_.Directory.Name).txt")
   }
 }
+Copy-Item -Recurse $Models (Join-Path $Portable 'models')
 $Zip = Join-Path $Dist "lightnova-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip

@@ -11,6 +11,7 @@ repository = "https://github.com/Gorgogito/NovaApps"
 
 [workspace.dependencies]
 nova-ui = { path = "../nova-libs/crates/ui",  features = ["serde"] }
+nova-matte = { path = "../nova-libs/crates/matte" }
 # internal
 lightnova-denoise-core = { path = "crates/denoise-core" }
 lightnova-denoise = { path = "crates/denoise", default-features = false }

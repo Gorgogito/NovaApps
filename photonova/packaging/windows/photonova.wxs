@@ -40,7 +40,9 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/Gorgogito/NovaApps" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="PhotoNova" />
+      <Directory Id="INSTALLFOLDER" Name="PhotoNova">
+        <Directory Id="ModelsFolder" Name="models" />
+      </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
@@ -51,6 +53,7 @@
 
     <Feature Id="Main" Title="PhotoNova" Level="1">
       <ComponentGroupRef Id="PhotonovaFiles" />
+      <ComponentGroupRef Id="PhotonovaModels" />
     </Feature>
 
     <!-- The setup wizard: WixUI_InstallDir without its licence page (the code is MIT OR
@@ -80,6 +83,11 @@
   </Package>
 
   <Fragment>
+    <!-- The subject model and its licence (package.ps1), in models\ beside photonova.exe. -->
+    <ComponentGroup Id="PhotonovaModels" Directory="ModelsFolder">
+      <Files Include="$(var.ModelsDir)\*" />
+    </ComponentGroup>
+
     <ComponentGroup Id="PhotonovaFiles" Directory="INSTALLFOLDER">
       <Component Id="PhotonovaApp" Guid="A6DE41B7-A80F-4C59-A17E-BB68065BF67E">
         <File Id="PhotonovaExe" Source="$(var.BinDir)\photonova.exe" KeyPath="yes">

@@ -485,6 +485,7 @@ pub fn popups(app: &mut FigApp, ctx: &egui::Context) {
                         (tr("Flatten"), "vector.flatten"),
                         (tr("Outline stroke"), "vector.outlineStroke"),
                         (tr("Use as mask"), "object.mask"),
+                        (tr("Remove background"), "image.removeBackground"),
                         ("-", ""),
                         (tr("Add auto layout"), "layout.add"),
                         (tr("Create component"), "component.create"),

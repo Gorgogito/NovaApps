@@ -98,6 +98,10 @@ foreach ($exe in $Exes) { Copy-Item (Join-Path $Bin $exe) $Stage }
 
 & (Join-Path $PSScriptRoot 'sign.ps1') @($Exes | ForEach-Object { Join-Path $Stage $_ })
 
+# The subject model, in models\ beside the app (nova-libs/scripts/package-matte-model.ps1).
+$Models = Join-Path $Stage 'models'
+& (Join-Path $Root '..\nova-libs\scripts\package-matte-model.ps1') -Destination $Models
+
 # ---- MSI ---------------------------------------------------------------------------------------
 # The setup wizard's art, drawn here from the app icon so the MSI shows FigNova rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
@@ -143,7 +147,7 @@ Invoke-Native 'wix build' {
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
     -culture en-US -loc (Join-Path $PSScriptRoot 'fignova.en-us.wxl') `
     -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\fignova.ico')" `
-    -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" -d "HasCli=$([int]$HasCli)" `
+    -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" -d "HasCli=$([int]$HasCli)" -d "ModelsDir=$Models" `
     -o $Msi
 }
 Invoke-Native 'MSI shortcut icon validation (ICE50)' {
@@ -171,6 +175,7 @@ if ($env:NOVA_FONTS_DIR) {
   }
 }
 # files go to FigNovaData\ next to the exe instead of %APPDATA% (#228; see app_dirs.rs).
+Copy-Item -Recurse $Models (Join-Path $Portable 'models')
 $Zip = Join-Path $Dist "fignova-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
