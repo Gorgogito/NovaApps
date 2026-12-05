@@ -62,7 +62,7 @@ if (-not $SkipBuild) {
   [Environment]::SetEnvironmentVariable($flagVar, '-C target-feature=+crt-static')
   # Fail the build (rather than warn) if the icon/VERSIONINFO can't be embedded.
   $env:FILMNOVA_REQUIRE_WINRES = '1'
-  Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p filmnova -p filmnova-cli --target $Target }
+  Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p filmnova -p filmnova-cli --features filmnova/whisper,filmnova-cli/whisper --target $Target }
 }
 
 $Bin = Join-Path $TargetDir "$Target\release"

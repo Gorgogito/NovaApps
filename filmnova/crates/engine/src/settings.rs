@@ -647,7 +647,8 @@ impl Default for MediaAnalysisPrefs {
             auto_transcribe_scope: "sequenceClips".into(),
             speaker_labeling: "on".into(),
             language_auto_detect: false,
-            default_language: "en".into(),
+            // NovaApps is set up for Peru.
+            default_language: "es".into(),
             whisper_model: filmnova_speech::models::DEFAULT_MODEL.into(),
         }
     }
