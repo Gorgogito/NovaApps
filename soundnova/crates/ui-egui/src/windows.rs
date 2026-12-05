@@ -37,10 +37,10 @@ fn audio_health(app: &mut SoundApp, ctx: &egui::Context) {
         let Some(result) = &app.audio_health_report else { return };
         match result {
             Ok(report) => {
-                ui.label(format!("{} audio clips checked · {} issues", report["audio_clips"], report["issue_count"]));
+                ui.label(crate::i18n::trf("{} audio clips checked · {} issues", &[&report["audio_clips"], &report["issue_count"]]));
                 ui.label(match report["active_audio_end_seconds"].as_f64() {
-                    Some(seconds) => format!("Active audio ends at {seconds:.2} seconds"),
-                    None => "Active audio end time is unknown (invalid session sample rate)".into(),
+                    Some(seconds) => crate::i18n::trf("Active audio ends at {} seconds", &[&format!("{seconds:.2}")]),
+                    None => crate::i18n::tr("Active audio end time is unknown (invalid session sample rate)").into(),
                 });
                 ui.label(crate::i18n::tr("Includes alternate takes and muted clips. Refresh after editing."));
                 ui.separator();
@@ -57,7 +57,7 @@ fn audio_health(app: &mut SoundApp, ctx: &egui::Context) {
                                     text("track"),
                                     text("playlist"),
                                     text("clip"),
-                                    if issue["active"] == true { "" } else { " (alternate playlist)" }
+                                    if issue["active"] == true { "" } else { crate::i18n::tr(" (alternate playlist)") }
                                 ));
                                 ui.label(text("message"));
                                 if let Some(path) = issue["path"].as_str() {
@@ -157,11 +157,11 @@ fn disk_usage(app: &mut SoundApp, ctx: &egui::Context) {
     win(ctx, &mut open, "Disk Usage", vec2(360.0, 160.0), |ui| {
         let s = app.engine.session();
         let bytes: u64 = s.sources.iter().map(|x| x.frames * u64::from(x.channels) * 4).sum();
-        ui.label(format!("Session media: {} files, {:.1} MB in memory (32-bit float)", s.sources.len(), bytes as f64 / 1_048_576.0));
+        ui.label(crate::i18n::trf("Session media: {} files, {} MB in memory (32-bit float)", &[&s.sources.len(), &format!("{:.1}", bytes as f64 / 1_048_576.0)]));
         let per_min = f64::from(s.sample_rate.hz()) * 60.0 * 3.0 / 1_048_576.0;
-        ui.label(format!("Recording at 24-bit uses {per_min:.1} MB per mono track-minute"));
+        ui.label(crate::i18n::trf("Recording at 24-bit uses {} MB per mono track-minute", &[&format!("{per_min:.1}")]));
         if let Some(p) = &app.engine.path {
-            ui.label(format!("Session file: {p}"));
+            ui.label(crate::i18n::trf("Session file: {}", &[&p]));
         }
     });
     app.ui.show_disk_usage = open;
@@ -170,12 +170,12 @@ fn disk_usage(app: &mut SoundApp, ctx: &egui::Context) {
 fn system_usage(app: &mut SoundApp, ctx: &egui::Context) {
     let mut open = app.ui.show_system_usage;
     win(ctx, &mut open, "System Usage", vec2(320.0, 140.0), |ui| {
-        ui.label(format!("UI frame time: {:.1} ms", app.frame_ms));
-        ui.label(format!("Audio: {}", app.player.as_ref().map_or("no engine".to_string(), |p| format!("{} @ {} Hz", p.device_name, p.device_rate))));
+        ui.label(crate::i18n::trf("UI frame time: {} ms", &[&format!("{:.1}", app.frame_ms)]));
+        ui.label(format!("Audio: {}", app.player.as_ref().map_or(crate::i18n::tr("no engine").to_string(), |p| format!("{} @ {} Hz", p.device_name, p.device_rate))));
         let plugins: usize = app.engine.session().tracks.iter().map(|t| t.mixer.inserts.iter().flatten().count()).sum();
-        ui.label(format!("Active plugin instances: {plugins}"));
-        ui.label(format!("Tracks: {}", app.engine.session().tracks.len()));
-        ui.label(format!("Undo steps: {}", app.engine.undo_history().len()));
+        ui.label(crate::i18n::trf("Active plugin instances: {}", &[&plugins]));
+        ui.label(crate::i18n::trf("Tracks: {}", &[&app.engine.session().tracks.len()]));
+        ui.label(crate::i18n::trf("Undo steps: {}", &[&app.engine.undo_history().len()]));
     });
     app.ui.show_system_usage = open;
 }
@@ -185,7 +185,7 @@ fn task_manager(app: &mut SoundApp, ctx: &egui::Context) {
     win(ctx, &mut open, "Task Manager", vec2(320.0, 120.0), |ui| {
         match &app.bounce {
             Some(b) => {
-                ui.label(format!("Bouncing {} ({:.0}%)", b.path().display(), b.progress() * 100.0));
+                ui.label(crate::i18n::trf("Bouncing {} ({}%)", &[&b.path().display(), &format!("{:.0}", b.progress() * 100.0)]));
                 ui.add(egui::ProgressBar::new(b.progress()));
             }
             None => {
@@ -438,9 +438,9 @@ fn chosen_device<'a>(devices: &'a [DeviceInfo], name: Option<&str>) -> Option<&'
 
 fn device_combo(ui: &mut egui::Ui, id: &str, value: &mut Option<String>, devices: &[DeviceInfo]) {
     let default = devices.iter().find(|d| d.is_default).map_or("none".to_string(), |d| d.name.clone());
-    let shown = value.clone().unwrap_or_else(|| format!("Default ({default})"));
+    let shown = value.clone().unwrap_or_else(|| crate::i18n::trf("Default ({})", &[&default]));
     egui::ComboBox::from_id_salt(id).width(300.0).selected_text(shown).show_ui(ui, |ui| {
-        ui.selectable_value(value, None, format!("Default ({default})"));
+        ui.selectable_value(value, None, crate::i18n::trf("Default ({})", &[&default]));
         for d in devices {
             ui.selectable_value(value, Some(d.name.clone()), format!("{} ({} ch)", d.name, d.max_channels));
         }
@@ -473,10 +473,10 @@ pub fn playback_engine(app: &mut SoundApp, ctx: &egui::Context) {
         egui::Grid::new("pe").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
             ui.label(crate::i18n::tr("Audio system"));
             let def = systems.iter().find(|s| s.is_default).map_or("none".to_string(), |s| s.name.clone());
-            let shown = draft.system.clone().unwrap_or_else(|| format!("Default ({def})"));
+            let shown = draft.system.clone().unwrap_or_else(|| crate::i18n::trf("Default ({})", &[&def]));
             egui::ComboBox::from_id_salt("pe-system").width(300.0).selected_text(shown).show_ui(ui, |ui| {
                 let before = draft.system.clone();
-                ui.selectable_value(&mut draft.system, None, format!("Default ({def})"));
+                ui.selectable_value(&mut draft.system, None, crate::i18n::trf("Default ({})", &[&def]));
                 for s in systems.iter() {
                     ui.selectable_value(&mut draft.system, Some(s.name.clone()), &s.name);
                 }
@@ -519,17 +519,17 @@ pub fn playback_engine(app: &mut SoundApp, ctx: &egui::Context) {
         ui.separator();
         egui::Grid::new("pe-state").num_columns(2).show(ui, |ui| {
             ui.label(crate::i18n::tr("Output"));
-            ui.label(app.player.as_ref().map_or("none".to_string(), |p| {
+            ui.label(app.player.as_ref().map_or(crate::i18n::tr("none").to_string(), |p| {
                 if p.silent {
-                    "no device (silent clock)".to_string()
+                    crate::i18n::tr("no device (silent clock)").to_string()
                 } else {
-                    let buf = p.device_buffer.map_or("default buffer".to_string(), |b| format!("{b} samples"));
+                    let buf = p.device_buffer.map_or(crate::i18n::tr("default buffer").to_string(), |b| crate::i18n::trf("{} samples", &[&b]));
                     format!("{} · {} Hz · {} ch · {buf}", p.device_name, p.device_rate, p.device_channels)
                 }
             }));
             ui.end_row();
             ui.label(crate::i18n::tr("Input"));
-            ui.label(app.recorder.as_ref().map_or("opened on first record or monitor".to_string(), |r| {
+            ui.label(app.recorder.as_ref().map_or(crate::i18n::tr("opened on first record or monitor").to_string(), |r| {
                 format!("{} · {} Hz · {} ch", r.device_name, r.sample_rate, r.channels)
             }));
             ui.end_row();
@@ -539,7 +539,7 @@ pub fn playback_engine(app: &mut SoundApp, ctx: &egui::Context) {
                 .player
                 .as_ref()
                 .filter(|p| !p.silent && p.device_rate != sr)
-                .map_or(String::new(), |_| " (resampled to the device rate)".to_string());
+                .map_or(String::new(), |_| crate::i18n::tr(" (resampled to the device rate)").to_string());
             ui.label(format!("{sr} Hz{note}"));
             ui.end_row();
         });

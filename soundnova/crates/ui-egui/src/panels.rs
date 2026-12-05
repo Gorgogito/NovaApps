@@ -433,7 +433,7 @@ pub(crate) fn undo_history(app: &mut SoundApp, ui: &mut Ui) {
             }
         }
         if let Some(r) = app.engine.redo_label() {
-            ui.label(egui::RichText::new(format!("(redo) {r}")).italics().color(Tokens::current().text_dim));
+            ui.label(egui::RichText::new(crate::i18n::trf("(redo) {}", &[&r])).italics().color(Tokens::current().text_dim));
         }
     });
 }
@@ -610,7 +610,7 @@ fn about(app: &mut SoundApp, ctx: &egui::Context) {
             2 => crate::credits::models_ui(ui),
             _ => {
                 ui.label(egui::RichText::new(crate::i18n::tr("SoundNova")).font(bold(22.0)));
-                ui.label(format!("Version {}", env!("CARGO_PKG_VERSION")));
+                ui.label(crate::i18n::trf("Version {}", &[&env!("CARGO_PKG_VERSION")]));
                 ui.label(crate::i18n::tr("An open-source digital audio workstation from the NovaApps team."));
                 ui.label(crate::i18n::tr("Dual-licensed MIT OR Apache-2.0. Made with Rust and egui."));
                 ui.hyperlink_to("github.com/Gorgogito/NovaApps", "https://github.com/Gorgogito/NovaApps");

@@ -80,10 +80,10 @@ fn edit_modes(app: &mut SoundApp, ui: &mut Ui) {
                 mode_click(app, m, ui.input(|i| i.modifiers));
             }
             resp.on_hover_text(match m {
-                EditMode::Shuffle if locked => format!("Shuffle is locked ({cmd}-click to unlock)"),
-                EditMode::Shuffle => format!("Shuffle mode ({fkey}); {cmd}-click locks it out"),
-                EditMode::Grid => format!("Grid mode ({fkey}; again for Relative); Shift-click: Snap to Grid in the other modes"),
-                _ => format!("{} mode ({fkey}); Shift-click adds Snap to Grid", if m == EditMode::Slip { crate::i18n::tr("Slip") } else { crate::i18n::tr("Spot") }),
+                EditMode::Shuffle if locked => crate::i18n::trf("Shuffle is locked ({}-click to unlock)", &[&cmd]),
+                EditMode::Shuffle => crate::i18n::trf("Shuffle mode ({}); {}-click locks it out", &[&fkey, &cmd]),
+                EditMode::Grid => crate::i18n::trf("Grid mode ({}; again for Relative); Shift-click: Snap to Grid in the other modes", &[&fkey]),
+                _ => crate::i18n::trf("{} mode ({}); Shift-click adds Snap to Grid", &[&if m == EditMode::Slip { crate::i18n::tr("Slip") } else { crate::i18n::tr("Spot") }, &fkey]),
             });
         }
     });
@@ -258,6 +258,11 @@ fn counters(app: &mut SoundApp, ui: &mut Ui) {
     ui.painter().text(pos2(r.max.x - 8.0, y), Align2::RIGHT_CENTER, format!("{st} · {dev}"), regular(10.0), t.text_dim);
 }
 
+/// The engine's grid and nudge values ("1/16 note", "1.000 sec") with their unit translated.
+fn units(value: &str) -> String {
+    value.split(' ').map(crate::i18n::tr).collect::<Vec<_>>().join(" ")
+}
+
 fn grid_nudge(app: &mut SoundApp, ui: &mut Ui) {
     let t = Tokens::current();
     let (grid, nudge, lines) = {
@@ -274,12 +279,12 @@ fn grid_nudge(app: &mut SoundApp, ui: &mut Ui) {
         let _ = app.run("view.grid_lines", json!({}));
     }
     let gr = Rect::from_min_max(pos2(r.min.x + 60.0, r.min.y + 6.0), pos2(r.max.x - 4.0, r.min.y + 26.0));
-    ui.painter().text(pos2(gr.max.x - 14.0, gr.center().y), Align2::RIGHT_CENTER, grid.label(), mono(11.0), t.counter_text);
+    ui.painter().text(pos2(gr.max.x - 14.0, gr.center().y), Align2::RIGHT_CENTER, units(&grid.label()), mono(11.0), t.counter_text);
     let gresp = ui.interact(gr, ui.id().with("grid_value"), Sense::click());
     value_menu(app, &gresp, "view.grid");
     ui.painter().text(pos2(r.min.x + 10.0, r.min.y + 44.0), Align2::LEFT_CENTER, crate::i18n::tr("Nudge"), regular(11.0), t.counter_label);
     let nr = Rect::from_min_max(pos2(r.min.x + 60.0, r.min.y + 34.0), pos2(r.max.x - 4.0, r.min.y + 54.0));
-    ui.painter().text(pos2(nr.max.x - 14.0, nr.center().y), Align2::RIGHT_CENTER, nudge.label(), mono(11.0), t.counter_text);
+    ui.painter().text(pos2(nr.max.x - 14.0, nr.center().y), Align2::RIGHT_CENTER, units(&nudge.label()), mono(11.0), t.counter_text);
     let nresp = ui.interact(nr, ui.id().with("nudge_value"), Sense::click());
     value_menu(app, &nresp, "view.nudge");
     for rr in [gr, nr] {

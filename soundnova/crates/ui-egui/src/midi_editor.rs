@@ -92,12 +92,7 @@ pub fn show(app: &mut SoundApp, ui: &mut Ui) {
     ui.painter().text(
         pos2(header.min.x + 110.0, header.center().y),
         Align2::LEFT_CENTER,
-        format!(
-            "{} · {} notes · {} selected · Pencil: add · drag: move/select · arrows: move · Delete: remove",
-            clip.name,
-            sequence.notes.len(),
-            app.midi.selected.len()
-        ),
+        crate::i18n::trf("{} · {} notes · {} selected · Pencil: add · drag: move/select · arrows: move · Delete: remove", &[&clip.name, &sequence.notes.len(), &app.midi.selected.len()]),
         regular(11.0),
         t.text_dim,
     );

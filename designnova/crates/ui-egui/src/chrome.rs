@@ -915,7 +915,7 @@ pub fn start_screen(app: &mut DesignApp, ui: &mut egui::Ui) {
                     let k = (80.0 / p.width.max(p.height)) as f32;
                     let pr = egui::Rect::from_center_size(cr.center() - vec2(0.0, 14.0), vec2(p.width as f32 * k, p.height as f32 * k));
                     ui.painter().rect_filled(pr, 0.0, Color32::from_gray(245));
-                    ui.painter().text(egui::pos2(cr.center().x, cr.max.y - 26.0), egui::Align2::CENTER_CENTER, p.name, semibold(12.0), t.text_strong);
+                    ui.painter().text(egui::pos2(cr.center().x, cr.max.y - 26.0), egui::Align2::CENTER_CENTER, crate::i18n::tr(&app.ui.language, p.name), semibold(12.0), t.text_strong);
                     ui.painter().text(
                         egui::pos2(cr.center().x, cr.max.y - 11.0),
                         egui::Align2::CENTER_CENTER,
@@ -1075,7 +1075,7 @@ fn community_card(app: &mut DesignApp, ui: &mut egui::Ui) {
                     {
                         let url = designnova_engine::links::get(&id[5..]).unwrap_or_default();
                         let l = ui
-                            .add(egui::Label::new(egui::RichText::new(text).size(12.0).color(t.accent).underline()).sense(Sense::click()))
+                            .add(egui::Label::new(egui::RichText::new(crate::i18n::tr(&app.ui.language, text)).size(12.0).color(t.accent).underline()).sense(Sense::click()))
                             .on_hover_text(url)
                             .on_hover_cursor(egui::CursorIcon::PointingHand);
                         if l.clicked() {

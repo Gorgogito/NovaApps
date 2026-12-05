@@ -795,7 +795,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
     ),
     ("Redefine Style", ["Format neu definieren", "Redéfinir le style", "Redefinir estilo", "スタイルを再定義", "重新定义样式"]),
     ("Bullets and Numbering", ["Bullets and Numbering", "Puces et numérotation", "Viñetas y numeración", "Bullets and Numbering", "项目符号和编号"]),
-    ("Business Card", ["Business Card", "Carte de visite", "Tarjeta de presentación", "Business Card", "名片"]),
+    ("Business Card", ["Business Card", "Carte de visite", "Tarjeta personal", "Business Card", "名片"]),
     ("CMYK", ["CMYK", "CMJN", "CMYK", "CMYK", "CMYK"]),
     ("Cancel", ["Cancel", "Annuler", "Cancelar", "Cancel", "取消"]),
     (

@@ -15,9 +15,9 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
         .resizable(false)
         .anchor(Align2::CENTER_CENTER, vec2(0.0, -80.0))
         .show(ctx, |ui| {
-            let age = left.saved.elapsed().map_or_else(|_| "recently".into(), |d| ago(d.as_secs()));
-            let what = if left.recording { "unsaved changes and an unfinished recording" } else { "unsaved changes" };
-            ui.label(format!("“{}” has {what} from an earlier run, autosaved {age}.", left.name));
+            let age = left.saved.elapsed().map_or_else(|_| crate::i18n::tr("recently").into(), |d| ago(d.as_secs()));
+            let what = if left.recording { crate::i18n::tr("unsaved changes and an unfinished recording") } else { crate::i18n::tr("unsaved changes") };
+            ui.label(crate::i18n::trf("“{}” has {} from an earlier run, autosaved {}.", &[&left.name, &what, &age]));
             ui.separator();
             ui.horizontal(|ui| {
                 if ui.button(crate::i18n::tr("Discard")).clicked() {
@@ -40,11 +40,11 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
 }
 
 fn ago(secs: u64) -> String {
-    let (n, unit) = match secs {
-        0..60 => return "less than a minute ago".into(),
-        60..3_600 => (secs / 60, "minute"),
-        3_600..86_400 => (secs / 3_600, "hour"),
-        _ => (secs / 86_400, "day"),
+    let (n, template) = match secs {
+        0..60 => return crate::i18n::tr("less than a minute ago").into(),
+        60..3_600 => (secs / 60, if secs / 60 == 1 { "{} minute ago" } else { "{} minutes ago" }),
+        3_600..86_400 => (secs / 3_600, if secs / 3_600 == 1 { "{} hour ago" } else { "{} hours ago" }),
+        _ => (secs / 86_400, if secs / 86_400 == 1 { "{} day ago" } else { "{} days ago" }),
     };
-    format!("{n} {unit}{} ago", if n == 1 { "" } else { "s" })
+    crate::i18n::trf(template, &[&n])
 }

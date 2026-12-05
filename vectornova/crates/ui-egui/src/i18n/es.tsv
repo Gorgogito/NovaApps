@@ -2444,7 +2444,7 @@
 	Reset Bounding Box	Restablecer cuadro delimitador
 	Reset Envelope Mesh	Restablecer malla de envolvente
 	Reset Envelope Shape	Restablecer forma de envolvente
-	Reset Essentials	Restablecer Essentials
+	Reset Essentials	Restablecer Aspectos esenciales
 	Reset Keyboard Shortcuts	Restablecer métodos abreviados de teclado
 	Reset OpenType Features	Restablecer funciones OpenType
 	Reset Panel	Restablecer panel
@@ -4937,3 +4937,12 @@ mark-style	Japanese	Japonesas
 	Movie Clip	Clip de película
 @msg	name is empty	el nombre está vacío
 @msg	no symbol named `{n}`	no hay ningún símbolo llamado `{n}`
+	Essentials	Aspectos esenciales
+	Essentials Classic	Clásico esencial
+	Automation	Automatización
+	Layout	Maquetación
+	Painting	Pintura
+	Printing and Proofing	Impresión y pruebas
+	Tracing	Calco
+	Typography	Tipografía
+	Web	Web

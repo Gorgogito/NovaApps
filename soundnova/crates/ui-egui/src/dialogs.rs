@@ -450,7 +450,7 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
                     let file = soundnova_engine::io::session_file(path);
                     let replaces = soundnova_engine::io::replaces(&app.engine, cmd, &file);
                     if replaces {
-                        ui.label(format!("“{}” already exists. Do you want to replace it?", file.file_name().unwrap_or_default().to_string_lossy()));
+                        ui.label(crate::i18n::trf("“{}” already exists. Do you want to replace it?", &[&file.file_name().unwrap_or_default().to_string_lossy()]));
                     }
                     if buttons(ui, if replaces { "Replace" } else { "OK" }, enter && !replaces) {
                         let mut v = json!({});
@@ -568,16 +568,16 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
                     let revert = then.0 == "session.revert";
                     if revert || cfg!(target_arch = "wasm32") {
                         let (question, ok) = if revert {
-                            (format!("Revert “{name}” to its last saved version?"), "Revert")
+                            (crate::i18n::trf("Revert “{}” to its last saved version?", &[&name]), "Revert")
                         } else {
-                            (format!("Close “{name}” without saving?"), "Don't Save")
+                            (crate::i18n::trf("Close “{}” without saving?", &[&name]), "Don't Save")
                         };
-                        ui.label(format!("{question} Your changes will be lost."));
+                        ui.label(crate::i18n::trf("{} Your changes will be lost.", &[&question]));
                         if buttons(ui, ok, false) {
                             action = Some(then.clone());
                         }
                     } else {
-                        ui.label(format!("Save changes to “{name}” before closing?"));
+                        ui.label(crate::i18n::trf("Save changes to “{}” before closing?", &[&name]));
                         ui.separator();
                         ui.horizontal(|ui| {
                             if ui.button(crate::i18n::tr("Don't Save")).clicked() {
@@ -641,7 +641,7 @@ fn buttons(ui: &mut egui::Ui, ok: &str, enter: bool) -> bool {
         if ui.button(crate::i18n::tr("Cancel")).clicked() {
             ui.ctx().memory_mut(|m| m.data.insert_temp(egui::Id::new("dlg_cancel"), true));
         }
-        if ui.add(egui::Button::new(egui::RichText::new(ok).strong()).fill(Tokens::current().accent)).clicked() {
+        if ui.add(egui::Button::new(egui::RichText::new(crate::i18n::tr(ok)).strong()).fill(Tokens::current().accent)).clicked() {
             pressed = true;
         }
     });

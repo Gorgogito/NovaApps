@@ -486,6 +486,10 @@ const KEEPS_MENU_NAMES: [&str; 16] = ["cs", "de", "el", "es", "fr", "hu", "it", 
 /// Menu labels the menu-complete catalogs (Czech, German, Spanish, Italian, Japanese, Brazilian Portuguese) show as they are: the product name, a format name, the built-in workspace
 /// names and the perspective grid presets (names, shown untranslated wherever else they appear).
 /// Each language's own name in the Language menu is left alone too.
+/// NovaApps (Peru) shows the built-in workspace names in Spanish; the other languages keep them.
+const SPANISH_TRANSLATES: &[&str] =
+    &["Essentials", "Essentials Classic", "Automation", "Layout", "Painting", "Printing and Proofing", "Tracing", "Typography", "Web"];
+
 const MENU_KEEP_AS_IS: &[&str] = &[
     "VectorNova",
     "OpenType",
@@ -601,7 +605,8 @@ fn menu_catalogs_translate_every_menu_label() {
         assert!(missing.is_empty(), "{code}: untranslated menu labels: {missing:?}");
         for keep in MENU_KEEP_AS_IS {
             assert!(labels.iter().any(|(l, ..)| l == keep), "`{keep}` isn't a menu label");
-            assert!(!has(lang, keep), "{code}: `{keep}` is both kept and translated");
+            let ours = code == "es" && SPANISH_TRANSLATES.contains(keep);
+            assert!(ours || !has(lang, keep), "{code}: `{keep}` is both kept and translated");
         }
     }
     assert_eq!(tr(cs(), "File"), "Soubor");

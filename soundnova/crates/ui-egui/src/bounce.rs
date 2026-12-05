@@ -70,7 +70,7 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
         ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
         ui.set_width(320.0);
         let name = job.path().file_name().unwrap_or_default().to_string_lossy();
-        ui.label(egui::RichText::new(format!("Bouncing {name}")).font(bold(13.0)));
+        ui.label(egui::RichText::new(crate::i18n::trf("Bouncing {}", &[&name])).font(bold(13.0)));
         ui.add(egui::ProgressBar::new(job.progress()));
         ui.horizontal(|ui| {
             cancel |= ui.button(crate::i18n::tr("Cancel")).clicked();

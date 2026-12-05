@@ -138,7 +138,7 @@ fn renderer(app: &mut SoundApp, ctx: &egui::Context) {
                         .color(t.text_dim),
                 );
             } else {
-                ui.label(egui::RichText::new(format!("{} object track(s)", objects.len())).small().color(t.text_dim));
+                ui.label(egui::RichText::new(crate::i18n::trf("{} object track(s)", &[&objects.len()])).small().color(t.text_dim));
             }
         },
     );

@@ -1190,6 +1190,7 @@ fn arrow(p: &egui::Painter, c: Pos2, down: bool, color: Color32) {
 /// A header selector (track view, automation mode…): the value centred, and for menus an arrow
 /// in the top-right corner.
 fn header_selector(ui: &Ui, r: Rect, id: egui::Id, text: &str, color: Color32, menu: bool) -> egui::Response {
+    let text = crate::i18n::tr(text);
     let resp = ui.interact(r, id, Sense::click());
     raised_key(ui.painter(), r, Tokens::current().slot_face, resp.hovered());
     let tr = if menu { r.with_max_x(r.max.x - 7.0) } else { r };
@@ -1842,7 +1843,7 @@ fn draw_automation(painter: &egui::Painter, s: &Session, track: &Track, p: &Auto
             }
         }
     }
-    painter.text(pos2(lane.min.x + 6.0, lane.min.y + 9.0), Align2::LEFT_CENTER, p.label(), regular(10.0), t.text_dim);
+    painter.text(pos2(lane.min.x + 6.0, lane.min.y + 9.0), Align2::LEFT_CENTER, crate::i18n::tr(&p.label()), regular(10.0), t.text_dim);
 }
 
 fn plugin_range(track: &Track, p: &AutoParam) -> (f32, f32) {

@@ -371,4 +371,10 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("To Header", "A encabezado"),
     ("To Body", "A cuerpo"),
     ("To Footer", "A pie"),
+    ("Letter", "Carta"),
+    ("Tabloid", "Tabloide"),
+    ("Letter - Half", "Media carta"),
+    ("Postcard", "Postal"),
+    ("Mobile 1080 × 1920", "Móvil 1080 × 1920"),
+    ("Mobile 390 × 844", "Móvil 390 × 844"),
 ];

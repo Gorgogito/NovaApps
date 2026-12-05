@@ -452,7 +452,7 @@ pub fn draw_lane(app: &mut SoundApp, painter: &Painter, s: &Session, track: &Tra
         }
         let key = MovieKey::new(source, &v.path);
         if let Some(Err(e)) = app.video.info(key) {
-            p.text(vis.center(), egui::Align2::CENTER_CENTER, format!("media offline: {e}"), regular(10.0), Color32::from_rgb(220, 120, 120));
+            p.text(vis.center(), egui::Align2::CENTER_CENTER, crate::i18n::trf("media offline: {}", &[&e]), regular(10.0), Color32::from_rgb(220, 120, 120));
             continue;
         }
         let aspect = app.video.info(key).and_then(|i| i.as_ref().ok()).map_or(v.aspect(), MovieInfo::display_aspect) as f32;
