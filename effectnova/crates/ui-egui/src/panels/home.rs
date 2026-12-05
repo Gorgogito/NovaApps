@@ -95,7 +95,15 @@ pub fn format_ago(now: i64, then: i64) -> String {
         3_600..86_400 => plural(d / 3_600, "{} hour ago", "{} hours ago"),
         86_400..172_800 => tr("Yesterday").to_string(),
         172_800..604_800 => plural(d / 86_400, "{} day ago", "{} days ago"),
-        _ => format_utc(then).get(..10).unwrap_or_default().to_string(),
+        _ => short_date(format_utc(then).get(..10).unwrap_or_default(), crate::i18n::current() == "es"),
+    }
+}
+
+/// `2026-08-22` as the interface language writes it: `22/08/2026` in Spanish, unchanged otherwise.
+fn short_date(iso: &str, spanish: bool) -> String {
+    match iso.split('-').collect::<Vec<_>>().as_slice() {
+        [year, month, day] if spanish => format!("{day}/{month}/{year}"),
+        _ => iso.to_string(),
     }
 }
 

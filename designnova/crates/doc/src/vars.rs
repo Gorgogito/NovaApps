@@ -102,11 +102,11 @@ impl TextVariable {
 pub fn defaults() -> Vec<TextVariable> {
     vec![
         TextVariable::new("Chapter Number", VarKind::ChapterNumber),
-        TextVariable::new("Creation Date", VarKind::CreationDate { format: "MM/dd/yy".into() }),
+        TextVariable::new("Creation Date", VarKind::CreationDate { format: "dd/MM/yyyy".into() }),
         TextVariable::new("File Name", VarKind::FileName { extension: false }),
         TextVariable::new("Last Page Number", VarKind::LastPageNumber { section: false }),
-        TextVariable::new("Modification Date", VarKind::ModificationDate { format: "MMMM d, yyyy h:mm aa".into() }),
-        TextVariable::new("Output Date", VarKind::OutputDate { format: "MM/dd/yy".into() }),
+        TextVariable::new("Modification Date", VarKind::ModificationDate { format: "dd/MM/yyyy h:mm aa".into() }),
+        TextVariable::new("Output Date", VarKind::OutputDate { format: "dd/MM/yyyy".into() }),
         TextVariable::new(
             "Running Header",
             VarKind::RunningHeader { style: crate::story::BASIC_PARAGRAPH.into(), use_: Use::FirstOnPage, character: false },

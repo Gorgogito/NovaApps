@@ -135,7 +135,7 @@ fn unvar(st: &mut designnova_doc::Story, i: usize, n: usize, value: &str, depth:
 
 fn define(s: &mut Session, p: &Value) -> Result<Value> {
     let name = str_param(p, "name").ok_or_else(|| bad("variables.define", "missing name"))?.to_string();
-    let fmt = || str_param(p, "format").unwrap_or("MM/dd/yy").to_string();
+    let fmt = || str_param(p, "format").unwrap_or("dd/MM/yyyy").to_string();
     let kind = match str_param(p, "type").unwrap_or("custom") {
         "custom" => VarKind::Custom { text: str_param(p, "text").unwrap_or("").into() },
         "lastPageNumber" => VarKind::LastPageNumber { section: p.get("section").and_then(Value::as_bool).unwrap_or(false) },

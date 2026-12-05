@@ -169,7 +169,7 @@
   "{stage}… {:.0}%": "{stage}… {:.0}%",
   "{verb} {n} Photo{}": "{verb} {n} foto{}",
   "{weekday}, {day}": "{weekday}, {day}",
-  "{weekday}, {day} {month} {year}": "{weekday}, {day}/{month:02}/{year}",
+  "{weekday}, {day} {month} {year}": "{weekday}, {day:02}/{month:02}/{year}",
   "{what} merge added": "Combinación {what} agregada",
   "{what} merge failed: {e}": "Error en la combinación {what}: {e}",
   "{year}": "{year}",

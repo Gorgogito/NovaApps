@@ -557,7 +557,7 @@ fn list(app: &mut FilmnovaApp, ui: &mut egui::Ui, r: Rect, entries: &[Entry], co
                     icons::paint(&p, Rect::from_center_size(pos2(cr.min.x + 9.0, cr.center().y), vec2(14.0, 14.0)), icon, col);
                     p.text(pos2(cr.min.x + 22.0, cr.center().y), Align2::LEFT_CENTER, &e.name, Tokens::ui(12.0), t.text);
                 } else {
-                    p.text(pos2(cr.min.x + 4.0, cr.center().y), Align2::LEFT_CENTER, mb::column_text(e, c, info.as_ref()), Tokens::ui(11.5), t.text_dim);
+                    p.text(pos2(cr.min.x + 4.0, cr.center().y), Align2::LEFT_CENTER, shown_column(e, c, info.as_ref()), Tokens::ui(11.5), t.text_dim);
                 }
                 x += w;
             }
@@ -865,6 +865,18 @@ pub fn dialogs(app: &mut FilmnovaApp, ctx: &egui::Context) {
         close = true;
     }
     app.ui.media_browser.edit_columns = if close || crate::widgets::escape_closes(ctx) { None } else { Some(cols) };
+}
+
+/// A list column as the interface language shows it: Spanish writes dates day/month/year.
+fn shown_column(e: &mb::Entry, column: &str, info: Option<&filmnova_media::MediaInfo>) -> String {
+    let text = mb::column_text(e, column, info);
+    if column != "Date Modified" || crate::i18n::current() != crate::i18n::Language::Es {
+        return text;
+    }
+    match text.split(['-', ' ']).collect::<Vec<_>>().as_slice() {
+        [year, month, day, time] => format!("{day}/{month}/{year} {time}"),
+        _ => text,
+    }
 }
 
 #[cfg(test)]

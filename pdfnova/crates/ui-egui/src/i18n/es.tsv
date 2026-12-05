@@ -706,7 +706,7 @@
 	Installed fonts…	Fuentes instaladas…
 	Keep source fonts	Conservar las fuentes originales
 	Load font…	Cargar fuente…
-	No openly licensed document fonts found. Load a font file.	No se encontraron fuentes de documento con licencia abierta. Cargue un archivo de fuente.
+	No openly licensed document fonts found. Load a font file.	No se encontraron fuentes de documento con licencia abierta. Carga un archivo de fuente.
 	Format text	Dar formato al texto
 	Bold	Negrita
 	Italic	Cursiva
@@ -761,7 +761,7 @@
 	Couldn't copy the image: {e}	No se pudo copiar la imagen: {e}
 	Copy Image in Original Format	Copiar imagen en formato original
 	The image has been copied as a {ext} file	Se ha copiado la imagen como archivo {ext}
-	The page has changed; select the image again	La página ha cambiado; vuelva a seleccionar la imagen
+	The page has changed; select the image again	La página ha cambiado; vuelve a seleccionar la imagen
 	Check for updates	Buscar actualizaciones
 	No check has run yet.	Aún no se ha hecho ninguna comprobación.
 	Checking for a newer version…	Buscando una versión más reciente…
@@ -1619,7 +1619,7 @@
 	Sent to {printer}: {msg}	Enviado a {printer}: {msg}
 	Looking for printers…	Buscando impresoras…
 	Sending sheet {s} of {n} to {printer}…	Enviando la hoja {s} de {n} a {printer}…
-	No printers were found. Check that the printer is installed and the print spooler is running, then open Print again.	No se encontró ninguna impresora. Compruebe que la impresora está instalada y que la cola de impresión está en marcha, y vuelva a abrir Imprimir.
+	No printers were found. Check that the printer is installed and the print spooler is running, then open Print again.	No se encontró ninguna impresora. Comprueba que la impresora está instalada y que la cola de impresión está en marcha, y vuelve a abrir Imprimir.
 	Sending to {printer}…	Enviando a {printer}…
 	Choose a folder for the searchable files	Elige una carpeta para los archivos con búsqueda
 	Files are combined in this order. Leave Pages empty to take every page.	Los archivos se combinan en este orden. Deja Páginas vacío para incluir todas las páginas.
@@ -2510,7 +2510,7 @@ animation effects	Off	Desactivados
 	Allow	Permitir
 	Only allow this if you trust the source document.	Permite esta acción solo si confías en el documento de origen.
 	Open in Full Screen mode?	¿Abrir en modo de pantalla completa?
-	This document asks to open in Full Screen mode: the page fills the screen and nothing else shows. Press Esc at any time to leave it.	Este documento pide abrirse en modo de pantalla completa: la página llena la pantalla y no se muestra nada más. Presione Esc en cualquier momento para salir.
+	This document asks to open in Full Screen mode: the page fills the screen and nothing else shows. Press Esc at any time to leave it.	Este documento pide abrirse en modo de pantalla completa: la página llena la pantalla y no se muestra nada más. Presiona Esc en cualquier momento para salir.
 	Full Screen	Pantalla completa
 	Not now	Ahora no
 	Open this local PDF?	¿Abrir este PDF local?
@@ -2525,7 +2525,7 @@ animation effects	Off	Desactivados
 	Found {n} untagged content problems.	Se encontraron {n} problemas de contenido sin etiquetar.
 	Tag form fields	Etiquetar campos de formulario
 	Mark as artifact	Marcar como artefacto
-	Remove this leaf tag from reading order and mark its direct content as an artifact	Quite esta etiqueta hoja del orden de lectura y marque su contenido directo como artefacto
+	Remove this leaf tag from reading order and mark its direct content as an artifact	Quita esta etiqueta hoja del orden de lectura y marca su contenido directo como artefacto
 	Mark content as artifact	Marcar contenido como artefacto
 	Word count	Recuento de palabras
 	Current page only	Solo la página actual

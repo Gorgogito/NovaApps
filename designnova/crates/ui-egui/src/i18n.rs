@@ -105,7 +105,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die betroffene Seite enthält Objekte. Seite trotzdem löschen?",
             "La page concernée contient des objets. Supprimer quand même la page ?",
-            "La página afectada contiene objetos. ¿Desea eliminarla de todos modos?",
+            "La página afectada contiene objetos. ¿Quieres eliminarla de todos modos?",
             "対象のページにはオブジェクトが含まれています。ページを削除しますか？",
             "受影响的页面包含对象。仍要删除该页面吗？",
         ],
@@ -115,7 +115,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die betroffenen Seiten enthalten Objekte. Seiten trotzdem löschen?",
             "Les pages concernées contiennent des objets. Supprimer quand même les pages ?",
-            "Las páginas afectadas contienen objetos. ¿Desea eliminarlas de todos modos?",
+            "Las páginas afectadas contienen objetos. ¿Quieres eliminarlas de todos modos?",
             "対象のページにはオブジェクトが含まれています。ページを削除しますか？",
             "受影响的页面包含对象。仍要删除这些页面吗？",
         ],
@@ -1060,7 +1060,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Auswählen; ziehen, um die Auswahl auf eine andere Ebene zu verschieben",
             "Sélectionner ; faire glisser pour déplacer la sélection vers un autre calque",
-            "Seleccionar; arrastre para mover la selección a otra capa",
+            "Seleccionar; arrastra para mover la selección a otra capa",
             "選択（ドラッグで選択範囲を別のレイヤーへ移動）",
             "选择；拖动可将所选内容移至其他图层",
         ],
@@ -3531,7 +3531,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Das Objekt ist relativ zum Seitenrand fixiert. Zum Lösen klicken.",
             "L’objet est épinglé par rapport au bord de la page. Cliquez pour le libérer.",
-            "El objeto está fijado respecto al borde de la página. Haga clic para soltarlo.",
+            "El objeto está fijado respecto al borde de la página. Haz clic para soltarlo.",
             "オブジェクトはページの端を基準に固定されています。クリックすると解除します。",
             "对象已相对于页面边缘固定。单击可释放。",
         ],
@@ -3541,7 +3541,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Klicken, um das Objekt relativ zum Seitenrand zu fixieren.",
             "Cliquez pour épingler l’objet par rapport au bord de la page.",
-            "Haga clic para fijar el objeto respecto al borde de la página.",
+            "Haz clic para fijar el objeto respecto al borde de la página.",
             "クリックすると、オブジェクトをページの端を基準に固定します。",
             "单击可将对象相对于页面边缘固定。",
         ],
@@ -3551,7 +3551,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die Objektbreite ändert sich mit der Seitenbreite. Zum Sperren der Breite klicken.",
             "La largeur de l’objet suit celle de la page. Cliquez pour verrouiller la largeur.",
-            "El ancho del objeto cambia con el de la página. Haga clic para bloquear el ancho.",
+            "El ancho del objeto cambia con el de la página. Haz clic para bloquear el ancho.",
             "オブジェクトの幅はページの幅に合わせて変わります。クリックすると幅をロックします。",
             "对象宽度随页面宽度变化。单击可锁定对象宽度。",
         ],
@@ -3561,7 +3561,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die Objektbreite ist gesperrt. Klicken, damit sie sich mit der Seitenbreite ändert.",
             "La largeur de l’objet est verrouillée. Cliquez pour qu’elle suive celle de la page.",
-            "El ancho del objeto está bloqueado. Haga clic para que cambie con el de la página.",
+            "El ancho del objeto está bloqueado. Haz clic para que cambie con el de la página.",
             "オブジェクトの幅はロックされています。クリックすると、ページの幅に合わせて変わります。",
             "对象宽度已锁定。单击可让其随页面宽度变化。",
         ],
@@ -3571,7 +3571,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die Objekthöhe ändert sich mit der Seitenhöhe. Zum Sperren der Höhe klicken.",
             "La hauteur de l’objet suit celle de la page. Cliquez pour verrouiller la hauteur.",
-            "El alto del objeto cambia con el de la página. Haga clic para bloquear el alto.",
+            "El alto del objeto cambia con el de la página. Haz clic para bloquear el alto.",
             "オブジェクトの高さはページの高さに合わせて変わります。クリックすると高さをロックします。",
             "对象高度随页面高度变化。单击可锁定对象高度。",
         ],
@@ -3581,7 +3581,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die Objekthöhe ist gesperrt. Klicken, damit sie sich mit der Seitenhöhe ändert.",
             "La hauteur de l’objet est verrouillée. Cliquez pour qu’elle suive celle de la page.",
-            "El alto del objeto está bloqueado. Haga clic para que cambie con el de la página.",
+            "El alto del objeto está bloqueado. Haz clic para que cambie con el de la página.",
             "オブジェクトの高さはロックされています。クリックすると、ページの高さに合わせて変わります。",
             "对象高度已锁定。单击可让其随页面高度变化。",
         ],
@@ -3937,7 +3937,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "csv, rows oder bytes über den Steuerkanal übergeben.",
             "Transmettez csv, rows ou bytes par le canal de contrôle.",
-            "Pase csv, rows o bytes por el canal de control.",
+            "Pasa csv, rows o bytes por el canal de control.",
             "制御チャネルから csv、rows または bytes を渡します。",
             "请通过控制通道传入 csv、rows 或 bytes。",
         ],
@@ -4230,7 +4230,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Klicken Sie auf eine Linie, um sie ein- oder auszuschließen. Doppelklick wählt alle äußeren oder alle inneren Linien; Dreifachklick wählt alle aus oder hebt die Auswahl auf.",
             "Cliquez sur une ligne pour l'inclure ou l'exclure. Un double-clic sélectionne toutes les lignes extérieures ou intérieures ; un triple-clic sélectionne ou désélectionne tout.",
-            "Haga clic en una línea para incluirla o excluirla. Doble clic selecciona todas las líneas exteriores o interiores; triple clic selecciona o borra todas.",
+            "Haz clic en una línea para incluirla o excluirla. Doble clic selecciona todas las líneas exteriores o interiores; triple clic selecciona o borra todas.",
             "線をクリックすると、含めるか除外するかを切り替えます。ダブルクリックで外側または内側の線をすべて選択し、トリプルクリックですべてを選択または解除します。",
             "单击线条可将其包含或排除。双击选择所有外侧或所有内侧线条；三击选择或清除全部。",
         ],
@@ -4267,7 +4267,7 @@ const TABLE: &[(&str, [&str; 5])] = &[
         [
             "Die Verlaufsregler bearbeiten Sie im Verlaufsbedienfeld.",
             "Modifiez les arrêts du dégradé dans le panneau Dégradé.",
-            "Edite las paradas del degradado en el panel Degradado.",
+            "Edita las paradas del degradado en el panel Degradado.",
             "グラデーションの分岐点はグラデーションパネルで編集します。",
             "在“渐变”面板中编辑渐变的色标。",
         ],

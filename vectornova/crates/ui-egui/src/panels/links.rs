@@ -398,6 +398,9 @@ fn size_label(bytes: u64) -> String {
 /// Milliseconds since the Unix epoch as a UTC date and time.
 pub(crate) fn date_label(ms: u64) -> String {
     let [y, mo, d, h, mi, _] = vectornova_doc::metadata::civil(i64::try_from(ms / 1000).unwrap_or(i64::MAX));
+    if crate::i18n::current().code() == "es" {
+        return format!("{d:02}/{mo:02}/{y:04} {h:02}:{mi:02} UTC");
+    }
     format!("{y:04}-{mo:02}-{d:02} {h:02}:{mi:02} UTC")
 }
 

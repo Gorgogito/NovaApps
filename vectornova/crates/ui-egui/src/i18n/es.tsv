@@ -979,7 +979,7 @@
 	Export Preset:	Ajuste de exportación:
 	Folders:	Carpetas:
 	Insert	Insertar
-	Nothing is selected. Select the art to export, then open this tab again.	No hay nada seleccionado. Seleccione la ilustración que desea exportar y vuelva a abrir esta pestaña.
+	Nothing is selected. Select the art to export, then open this tab again.	No hay nada seleccionado. Selecciona la ilustración que quieres exportar y vuelve a abrir esta pestaña.
 	One File of the Selection	Un archivo de la selección
 	Start at:	Empezar en:
 	{n} objects selected	{n} objetos seleccionados
@@ -1533,7 +1533,7 @@
 	Legacy .ai Options	Opciones de .ai heredado
 	A legacy .ai file holds one artboard: each artboard you check is saved as a separate file.	Un archivo .ai heredado contiene una mesa de trabajo: cada mesa de trabajo marcada se guarda como un archivo independiente.
 	{count} of {total} artboards	{count} de {total} mesas de trabajo
-	Check an artboard to save.	Marque una mesa de trabajo para guardarla.
+	Check an artboard to save.	Marca una mesa de trabajo para guardarla.
 	Hidden Objects:	Objetos ocultos:
 	Hidden Layer	Capa oculta
 	Make Visible	Hacer visibles
@@ -2483,7 +2483,7 @@
 	Revert	Revertir
 	Revert to the saved version of “{name}”?	¿Revertir a la versión guardada de “{name}”?
 	Replace “{name}”, the file this document was opened from?	¿Reemplazar “{name}”, el archivo desde el que se abrió este documento?
-	Opening it left out what VectorNova can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que VectorNova aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
+	Opening it left out what VectorNova can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que VectorNova aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdalo con otro nombre para conservarlo.
 	Revolve…	Revolución…
 	RGB Color	Color RGB
 	Right	Derecha
@@ -3741,8 +3741,8 @@ axis	Both	Ambos
 @msg	cannot split an open path at its end point	no se puede dividir un trazado abierto en su punto final
 @msg	closing needs three anchors	cerrar necesita tres puntos de ancla
 @msg	check an asset to export	marca un recurso para exportar
-@msg	check a layer to export	marque una capa para exportar
-@msg	select the art to export first	seleccione primero la ilustración que desea exportar
+@msg	check a layer to export	marca una capa para exportar
+@msg	select the art to export first	selecciona primero la ilustración que quieres exportar
 @msg	choice must be "merge" or "add", not `{choice}`	choice debe ser "merge" o "add", no `{choice}`
 @msg	choose a direction to divide in	elige una dirección en la que dividir
 @msg	choose a folder to export to	elige una carpeta a la que exportar
@@ -4147,7 +4147,7 @@ axis	Both	Ambos
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	el degradado “{name}” no está definido en el archivo: lo sustituye un color sólido
 @msg	an image VectorNova can't read was left out	se omitió una imagen que VectorNova no puede leer
 @msg	an image whose data is cut short was left out	se omitió una imagen con datos incompletos
-@msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	las imágenes vinculadas muestran la vista previa de baja resolución guardada en el archivo hasta que se encuentren sus archivos: vuelva a vincularlas en el panel Vínculos
+@msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	las imágenes vinculadas muestran la vista previa de baja resolución guardada en el archivo hasta que se encuentren sus archivos: vuelve a vincularlas en el panel Vínculos
 @msg	area type in frames too short for a line of the font it shows in got taller frames ({_1}): their type wouldn't show otherwise	el texto de área en marcos demasiado bajos para una línea de la fuente en que se muestra recibió marcos más altos ({_1}): de otro modo no se vería
 @msg	its editing data doesn't say where its art is	sus datos de edición no dicen dónde está su ilustración
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	este archivo se guardó sin compatibilidad con PDF y sus datos de edición no se pueden leer ({why})
@@ -4184,7 +4184,7 @@ axis	Both	Ambos
 	Off: an editable copy of its art, embedded in this document.	Desactivado: una copia editable de su ilustración, incrustada en este documento.
 	Images: link to the file instead of only embedding it.	Imágenes: vincular al archivo en lugar de solo incrustarlo.
 	VectorNova documents: one locked object, updated when the file changes.	Documentos de VectorNova: un objeto bloqueado que se actualiza cuando cambia el archivo.
-	A file dialog is open: choose there first	Hay un cuadro de diálogo de archivos abierto: elija primero en él
+	A file dialog is open: choose there first	Hay un cuadro de diálogo de archivos abierto: elige primero en él
 	The document was closed while its file dialog was open	Se cerró el documento mientras su cuadro de diálogo de archivos estaba abierto
 	The dialog was closed before its file dialog answered	El cuadro de diálogo se cerró antes de que respondiera su cuadro de diálogo de archivos
 	Shaper	Shaper
@@ -4197,8 +4197,8 @@ axis	Both	Ambos
 @msg	`id` is the step reference {r}, which only `run` and `command_batch` resolve	`id` es la referencia a un paso {r}, que solo `run` y `command_batch` resuelven
 @msg	`ids` must be an array of object ids, not {v}	`ids` debe ser una lista de identificadores de objeto, no {v}
 @msg	`corners` must be an array of anchor indices, not {v}	`corners` debe ser una lista de índices de puntos de ancla, no {v}
-@msg	`{text}`: step {i}'s result has no such value (write $$ for a literal $)	`{text}`: el resultado del paso {i} no tiene ese valor (escriba $$ para un $ literal)
-@msg	`{text}`: there is no step {i} before this one (steps count from 0; write $$ for a literal $)	`{text}`: no hay ningún paso {i} antes de este (los pasos se cuentan desde 0; escriba $$ para un $ literal)
+@msg	`{text}`: step {i}'s result has no such value (write $$ for a literal $)	`{text}`: el resultado del paso {i} no tiene ese valor (escribe $$ para un $ literal)
+@msg	`{text}`: there is no step {i} before this one (steps count from 0; write $$ for a literal $)	`{text}`: no hay ningún paso {i} antes de este (los pasos se cuentan desde 0; escribe $$ para un $ literal)
 @msg	object ids are non-negative integers, not {v}	los identificadores de objeto son enteros no negativos, no {v}
 @msg	automation filesystem access is not granted: read authority is absent: {path}	la automatización no tiene acceso al sistema de archivos: falta el permiso de lectura: {path}
 @msg	automation filesystem access is not granted: write authority is absent: {path}	la automatización no tiene acceso al sistema de archivos: falta el permiso de escritura: {path}
@@ -4302,7 +4302,7 @@ axis	Both	Ambos
 	Rename Variable	Renombrar variable
 	Variable Options	Opciones de variable
 	Edit Data Set	Editar conjunto de datos
-	Define a variable first	Defina primero una variable
+	Define a variable first	Define primero una variable
 	Text	Texto
 	Visibility	Visibilidad
 # Shared panel docking
@@ -4396,7 +4396,7 @@ lighting	Light	Luz
 	Film Grain…	Granulado de película…
 	Highlight Area	Área de iluminaciones
 @msg	the compressed file unpacks to more than VectorNova reads ({_1} MB of document, {_2} MB per image)	el archivo comprimido ocupa al descomprimirse más de lo que VectorNova lee ({_1} MB de documento, {_2} MB por imagen)
-@msg	the document is too large to save compressed ({0}): save it with Use Compression off	el documento es demasiado grande para guardarlo comprimido ({0}): guárdelo con Usar compresión desactivado
+@msg	the document is too large to save compressed ({0}): save it with Use Compression off	el documento es demasiado grande para guardarlo comprimido ({0}): guárdalo con Usar compresión desactivado
 @msg	the file stopped being read (please report this bug)	se dejó de leer el archivo (informe de este error)
 	Concentric Dividers:	Divisiones concéntricas:
 	Radial Dividers:	Divisiones radiales:
@@ -4781,7 +4781,7 @@ mark-style	Japanese	Japonesas
 	X:	X:
 	Y:	Y:
 @id	file.close	Cerrar archivo
-	Select two or more objects, or a group	Seleccione dos o más objetos, o un grupo
+	Select two or more objects, or a group	Selecciona dos o más objetos, o un grupo
 # 3D and Materials › Extrude & Bevel, Inflate and Rotate: options, Position presets and bevel shapes.
 	Back	Posterior
 	Both sides	Ambos lados
@@ -4815,13 +4815,13 @@ mark-style	Japanese	Japonesas
 	Bevel Inside	Bisel hacia dentro
 	Bevel both sides	Bisel en ambos lados
 	Presets	Ajustes preestablecidos
-@msg	An object takes one 3D effect. Edit the existing effect's options, or remove it first.	Un objeto admite un solo efecto 3D. Edite las opciones del efecto existente o quítelo primero.
-@msg	{label} currently requires a path or compound path. Convert type, images and groups to paths first.	{label} requiere por ahora un trazado o un trazado compuesto. Convierta primero el texto, las imágenes y los grupos en trazados.
+@msg	An object takes one 3D effect. Edit the existing effect's options, or remove it first.	Un objeto admite un solo efecto 3D. Edita las opciones del efecto existente o quítelo primero.
+@msg	{label} currently requires a path or compound path. Convert type, images and groups to paths first.	{label} requiere por ahora un trazado o un trazado compuesto. Convierte primero el texto, las imágenes y los grupos en trazados.
 @msg	{label} requires a shape with at least two anchors	{label} requiere una forma con al menos dos puntos de ancla
 @msg	The shape is too complex for a 3D effect	La forma es demasiado compleja para un efecto 3D
-@msg	The 3D surface is too complex; simplify the shape	La superficie 3D es demasiado compleja; simplifique la forma
+@msg	The 3D surface is too complex; simplify the shape	La superficie 3D es demasiado compleja; simplifica la forma
 	Transform Objects	Transformar objetos
-@msg	unknown parameter `{key}`; did you mean `{near}`?	parámetro desconocido `{key}`; ¿quiso decir `{near}`?
+@msg	unknown parameter `{key}`; did you mean `{near}`?	parámetro desconocido `{key}`; ¿quisiste decir `{near}`?
 @msg	unknown parameter `{key}`; the command takes no parameters	parámetro desconocido `{key}`; el comando no tiene parámetros
 @msg	unknown parameter `{key}`; the command takes: {keys}	parámetro desconocido `{key}`; el comando acepta: {keys}
 	Load EPS into Clipboard	Cargar EPS en el portapapeles
@@ -4868,15 +4868,15 @@ mark-style	Japanese	Japonesas
 	Angular	Angular
 	Away from the Line	Lejos de la línea
 	Between Line and Object	Entre la línea y el objeto
-	Drag out from a segment, or click two points, then click to place.	Arrastre hacia fuera desde un segmento, o haga clic en dos puntos y luego haga clic para colocar.
-	Drag out from a corner, or click two straight lines, then click to place.	Arrastre hacia fuera desde una esquina, o haga clic en dos líneas rectas y luego haga clic para colocar.
-	Drag out from a circle or arc for its radius, inwards for its diameter.	Arrastre desde un círculo o arco hacia fuera para el radio, hacia dentro para el diámetro.
-@msg	Choose a circle or a perfect arc	Elija un círculo o un arco perfecto
-@msg	Choose a precision from 0 to 6	Elija una precisión de 0 a 6
+	Drag out from a segment, or click two points, then click to place.	Arrastra hacia fuera desde un segmento, o haz clic en dos puntos y luego haz clic para colocar.
+	Drag out from a corner, or click two straight lines, then click to place.	Arrastra hacia fuera desde una esquina, o haz clic en dos líneas rectas y luego haz clic para colocar.
+	Drag out from a circle or arc for its radius, inwards for its diameter.	Arrastra desde un círculo o arco hacia fuera para el radio, hacia dentro para el diámetro.
+@msg	Choose a circle or a perfect arc	Elige un círculo o un arco perfecto
+@msg	Choose a precision from 0 to 6	Elige una precisión de 0 a 6
 @msg	Angles require two straight segments	Los ángulos requieren dos segmentos rectos
-@msg	Choose two different points	Elija dos puntos distintos
-@msg	Choose two non-parallel straight segments	Elija dos segmentos rectos no paralelos
-@msg	Choose two nonzero angle arms	Elija dos lados del ángulo de longitud distinta de cero
+@msg	Choose two different points	Elige dos puntos distintos
+@msg	Choose two non-parallel straight segments	Elige dos segmentos rectos no paralelos
+@msg	Choose two nonzero angle arms	Elige dos lados del ángulo de longitud distinta de cero
 @msg	Dimension point is outside the canvas	El punto de la cota está fuera del lienzo
 @msg	Dimension size is outside its supported range	El tamaño de la cota está fuera del intervalo admitido
 @msg	First measured segment no longer exists	El primer segmento medido ya no existe
@@ -4899,7 +4899,7 @@ mark-style	Japanese	Japonesas
 	Distance	Distancia
 @msg	span must be "object" or "selection", got {v}	span debe ser "object" o "selection", no {v}
 @msg	span: "selection" places a `gradient`, not a swatch	span: "selection" coloca un `gradient`, no una muestra
-@msg	span: "selection" places a gradient: give `gradient`	span: "selection" coloca un degradado: indique `gradient`
+@msg	span: "selection" places a gradient: give `gradient`	span: "selection" coloca un degradado: indica `gradient`
 @msg	span: "selection" places a linear or radial gradient, not a freeform one	span: "selection" coloca un degradado lineal o radial, no uno de forma libre
 @msg	span: "selection" places the gradient itself: leave out `start` and `end` (they already place it in document coordinates)	span: "selection" coloca el propio degradado: omita `start` y `end` (ya lo colocan en coordenadas del documento)
 	Make Image Dynamic	Hacer imagen dinámica
@@ -4913,9 +4913,9 @@ mark-style	Japanese	Japonesas
 	Uses every data set of the open document.	Usa todos los conjuntos de datos del documento abierto.
 @msg	Batch: {count} processed	Lote: {count} procesados
 @msg	Batch: {count} processed, {failed} failed	Lote: {count} procesados, {failed} con error
-@msg	choose a destination folder	elija una carpeta de destino
-@msg	choose a source folder	elija una carpeta de origen
-@msg	open a document with data sets	abra un documento con conjuntos de datos
+@msg	choose a destination folder	elige una carpeta de destino
+@msg	choose a source folder	elige una carpeta de origen
+@msg	open a document with data sets	abre un documento con conjuntos de datos
 @msg	the action has no steps	la acción no tiene pasos
 
 # User Interface › Accent Color

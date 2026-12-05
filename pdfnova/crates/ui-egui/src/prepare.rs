@@ -1287,7 +1287,7 @@ fn format_tab(ui: &mut egui::Ui, d: &mut FieldDraft, t: &crate::theme::Tokens) {
             Category::None => Format::None,
             Category::Number => Format::Number { decimals: 2, sep: 0, neg: 0, currency: String::new(), prepend: true },
             Category::Percent => Format::Percent { decimals: 2, sep: 0 },
-            Category::Date => Format::Date("mm/dd/yyyy".into()),
+            Category::Date => Format::Date("dd/mm/yyyy".into()),
             Category::Time => Format::Time("HH:MM".into()),
             Category::Special => Format::Special(0),
         };
@@ -1324,7 +1324,7 @@ fn format_tab(ui: &mut egui::Ui, d: &mut FieldDraft, t: &crate::theme::Tokens) {
                         .selected_text(if currency.is_empty() { tl!("None") } else { currency.as_str() })
                         .width(70.0)
                         .show_ui(ui, |ui| {
-                            for c in ["", "$", "€", "£", "¥", "CHF "] {
+                            for c in ["", "S/ ", "$", "€", "£", "¥", "CHF "] {
                                 ui.selectable_value(currency, c.to_string(), if c.is_empty() { tl!("None") } else { c });
                             }
                         });

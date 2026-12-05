@@ -370,6 +370,8 @@ fn app_creator<'a>(
         let mut app = PdfNovaApp::new();
         // First start (or settings from before Units existed): the region's unit.
         app.units = pdfnova_ui_egui::units::Unit::system();
+        // NovaApps is set up for Peru: day/month/year until Preferences says otherwise.
+        let _ = app.session.set_date_format("dd/mm/yyyy");
         #[cfg(target_os = "linux")]
         app.enable_desktop_theme();
         // The system's reopen-windows choice (macOS) starts the preference; a saved choice replaces it.
