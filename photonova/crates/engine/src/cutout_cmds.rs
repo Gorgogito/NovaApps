@@ -46,11 +46,19 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
         "Remove Background",
         move |doc, _, ctx| {
             // Cancel reaches the min cuts inside Select Subject, so Esc doesn't wait for them.
-            let found = ctx
-                .stage(0.1, 0.6, "Finding subject", |ctl| {
-                    with_doc_sampler(doc, Some(id), sample_all, |smp, d| subject::select_subject_with(smp, d.bounds(), ctl))
-                })
-                .map_err(|_| EngineError::Cancelled)?;
+            // The trained model when one is installed: its soft edges need no refinement.
+            let learned = with_doc_sampler(doc, Some(id), sample_all, |smp, d| crate::subject_ai::select(smp, d.bounds()));
+            let (found, refine) = match learned {
+                Some(r) => (r.map_err(EngineError::Other)?, false),
+                None => {
+                    let found = ctx
+                        .stage(0.1, 0.6, "Finding subject", |ctl| {
+                            with_doc_sampler(doc, Some(id), sample_all, |smp, d| subject::select_subject_with(smp, d.bounds(), ctl))
+                        })
+                        .map_err(|_| EngineError::Cancelled)?;
+                    (found, refine)
+                }
+            };
             let mut region = found.ok_or_else(|| EngineError::Other("no subject found".into()))?;
             if ctx.cancelled() {
                 return Err(EngineError::Cancelled);

@@ -41,6 +41,8 @@ nova-print = { workspace = true }
 roxmltree = "0.20"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Select Subject and Remove Background with a local model, when one is installed.
+nova-matte = { workspace = true }
 tempfile = "3"
 
 [dev-dependencies]

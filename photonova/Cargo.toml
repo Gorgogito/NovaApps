@@ -39,6 +39,7 @@ photonova-tablet = { path = "crates/tablet" }
 
 # external
 nova-print = { path = "../nova-libs/crates/print" }
+nova-matte = { path = "../nova-libs/crates/matte" }
 thiserror = "2"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"

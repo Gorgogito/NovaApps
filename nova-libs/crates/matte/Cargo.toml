@@ -1,0 +1,17 @@
+[package]
+name = "nova-matte"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Local subject matting for the Nova apps: an open salient-object model run on the CPU in pure Rust"
+
+[dependencies]
+# Pure-Rust ONNX inference (MIT OR Apache-2.0): no native runtime to ship.
+rten = { version = "0.26.0", default-features = false, features = ["onnx_format", "rten_format"] }
+rten-tensor = "0.26.0"
+thiserror.workspace = true
+
+[lints]
+workspace = true
