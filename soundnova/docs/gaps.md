@@ -1,6 +1,6 @@
 # Where SoundNova falls short of Pro Tools
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-10-12 · **Change:** minor (G-01: audio device settings and opt-in ASIO) · **Target:** Avid Pro Tools Ultimate 2026.4.1
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-12-05 · **Change:** minor (G-18: local transcription of a track) · **Target:** Avid Pro Tools Ultimate 2026.4.1
 
 Every known shortfall, one entry each, ranked by how much it stops a Pro Tools user from doing
 real work in SoundNova. This is the work list: pick from the top. Rows marked **alpha blocker**
@@ -32,7 +32,7 @@ When you close a gap, delete its entry (or shrink it) in the same PR, and bump t
 | G-15 | Elastic Audio depth: one algorithm, no Elastic Pitch | Features | [target-app-parity.md](target-app-parity.md) | 30–45 |
 | G-16 | Session templates, track presets, workspace browser, batch rename | Features | [target-app-parity.md](target-app-parity.md) | 25–40 |
 | G-17 | Video: HEVC/DNx decode, video export, external timecode | Features / Formats | [file-format-parity.md](file-format-parity.md) | 30–50 |
-| G-18 | Speech-to-text transcription | AI | this file | 30–50 |
+| G-18 | Transcript is not kept, searchable or editable | AI | this file | 15–30 |
 | G-19 | UI feel: generic plugin windows, shortcut collisions, pro-grade meters and scaling | UI/UX | [ui-parity.md](ui-parity.md) | 60–100 |
 | G-20 | MIDI/instrument depth: MIDI learn, sampler, notation editing | Features | [target-app-parity.md](target-app-parity.md) | 40–60 |
 | G-21 | Compressed export (MP3, AAC/M4A, Ogg/Opus) | File formats | [file-format-parity.md](file-format-parity.md) | 10–20 |
@@ -173,8 +173,10 @@ field-recorder conform. ≈ 30–50 h.
 
 ### G-18. Speech-to-text
 
-Pro Tools transcribes dialogue to a searchable transcript (upgraded in 2026.4). We have a
-settings command only. Needs an openly licensed local speech model. ≈ 30–50 h.
+Window ▸ Transcript transcribes one audio track or range with a local Whisper model (builds with
+the `whisper` feature): timed lines that select their audio, copy, and text or SRT export. Missing
+against Pro Tools (upgraded in 2026.4): the transcript is not saved with the session or moved with
+edits, no search, no transcription lane on tracks, no speaker names, no editing of the words. ≈ 15–30 h.
 
 ### G-19. UI feel
 
@@ -199,6 +201,7 @@ missing. Out of scope unless the owner decides otherwise.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-05 | minor | G-18 shrunk: local transcription of a track with text and SRT export |
 | 2026-10-12 | minor | G-01 shrunk: audio device, rate and buffer choice; opt-in ASIO |
 | 2026-10-10 | minor | Marked the alpha blockers (G-01, G-02, G-03; parts of G-05 and G-06) from the core-workflow gate |
 | 2026-10-10 | major | Created from the full re-measure against Pro Tools Ultimate 2026.4.1: 22 ranked gaps with evidence and estimates |

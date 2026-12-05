@@ -13,6 +13,8 @@ workspace = true
 [features]
 # ASIO audio devices on Windows (see soundnova-playback's `asio` feature).
 asio = ["soundnova-playback/asio"]
+# Speech to text (Window > Transcript) with Whisper on the CPU, and model downloads.
+whisper = ["soundnova-ui-egui/whisper", "soundnova-ui-egui/speech-download"]
 
 [dependencies]
 soundnova-engine.workspace = true

@@ -27,6 +27,10 @@ soundnova-playback = { path = "crates/playback" }
 soundnova-automation = { path = "crates/automation" }
 soundnova-ui-egui = { path = "crates/ui-egui" }
 
+# speech to text, shared with FilmNova
+filmnova-speech = { path = "../filmnova/crates/speech" }
+filmnova-project = { path = "../filmnova/crates/project" }
+
 # foundation
 thiserror = "2"
 serde = { version = "1", features = ["derive", "rc"] }

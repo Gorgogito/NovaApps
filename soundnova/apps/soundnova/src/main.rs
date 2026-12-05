@@ -177,6 +177,7 @@ fn services() -> Services {
             let path = std::path::Path::new(default);
             let mut d = match purpose {
                 "file.bounce_mix" => rfd::FileDialog::new().add_filter("Audio", &["wav", "aif", "aiff", "flac"]),
+                "transcript.export" => rfd::FileDialog::new().add_filter("Text or subtitles", &["txt", "srt"]),
                 _ => rfd::FileDialog::new().add_filter("SoundNova Session", &["snova"]),
             };
             if let Some(dir) = path.parent().filter(|dir| dir.is_dir()) {

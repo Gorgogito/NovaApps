@@ -18,14 +18,23 @@ soundnova-au-host.workspace = true
 soundnova-model.workspace = true
 soundnova-mix.workspace = true
 soundnova-video.workspace = true
+filmnova-speech.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 log.workspace = true
 zip.workspace = true
 
+[features]
+default = []
+# Speech to text with Whisper on the CPU. Off by default: it adds an inference library.
+whisper = ["filmnova-speech/whisper"]
+# Downloading speech models over HTTPS.
+speech-download = ["filmnova-speech/download"]
+
 [dev-dependencies]
 proptest.workspace = true
+filmnova-project.workspace = true
 
 [lints]
 workspace = true

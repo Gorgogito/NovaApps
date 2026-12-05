@@ -16,6 +16,7 @@ pub mod file_access;
 pub mod inspect;
 pub mod io;
 pub mod score;
+pub mod transcribe;
 
 use serde_json::{Value, json};
 use soundnova_model::{Clip, Session, TrackId, ZoomState};
@@ -24,6 +25,7 @@ use std::cell::Cell;
 use std::sync::Arc;
 
 pub use cmd::{CommandInfo, CommandSpec, command_specs, find_command};
+pub use filmnova_speech as speech;
 pub use soundnova_model as model;
 
 /// Shuts the third-party plugin hosts down, running the module exit of every plugin binary they
@@ -139,6 +141,9 @@ pub struct Engine {
     /// The edit selection (range, tracks) before the last change, for Restore Last Selection.
     /// Kept out of the document so selecting never marks the session modified.
     pub last_selection: Option<(soundnova_time::Range, Vec<TrackId>)>,
+    /// The last transcription of this session. Kept out of the document: it describes the audio
+    /// as it was when it was heard.
+    pub transcript: Option<transcribe::TimelineTranscript>,
 }
 
 impl Default for Engine {
@@ -169,7 +174,13 @@ impl Engine {
             merge_hold: None,
             messages: Vec::new(),
             last_selection: None,
+            transcript: None,
         }
+    }
+
+    /// The language chosen in Transcription Settings, if one was.
+    pub fn transcription_language(&self) -> Option<String> {
+        cmd::more_util::text(&self.doc.edit, "transcription.language")
     }
 
     pub fn session(&self) -> &Session {
@@ -203,6 +214,7 @@ impl Engine {
         self.undo.clear();
         self.redo.clear();
         self.last_selection = None;
+        self.transcript = None;
         self.revision = self.revision.wrapping_add(1);
         self.dirty = false;
     }

@@ -27,6 +27,12 @@ serde_json.workspace = true
 log.workspace = true
 image.workspace = true
 
+[features]
+default = []
+# Window > Transcript can run Whisper, and download its models.
+whisper = ["soundnova-engine/whisper"]
+speech-download = ["soundnova-engine/speech-download"]
+
 [dev-dependencies]
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 
