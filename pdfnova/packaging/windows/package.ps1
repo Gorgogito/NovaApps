@@ -111,12 +111,29 @@ if (-not (Test-Path (Join-Path $Models 'ATTRIBUTION.txt')) -or -not (Get-ChildIt
   throw "no OCR models in $Models after cargo xtask models"
 }
 
+# Tesseract OCR, run by the app from tesseract\ beside pdfnova.exe. PDFNOVA_TESSERACT_DIR: a Windows
+# build of it (tesseract.exe, its DLLs and licences). PDFNOVA_TESSDATA_DIR: spa/eng.traineddata.
+$Tess = Join-Path $Stage 'tesseract'
+Remove-Item -Recurse -Force $Tess -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path (Join-Path $Tess 'tessdata') | Out-Null
+Set-Content (Join-Path $Tess 'NOTICE.txt') 'Tesseract OCR and its tessdata_fast models: Apache License 2.0, https://github.com/tesseract-ocr'
+if ($env:PDFNOVA_TESSERACT_DIR) {
+  if (-not $env:PDFNOVA_TESSDATA_DIR) { throw 'PDFNOVA_TESSERACT_DIR is set but PDFNOVA_TESSDATA_DIR is not' }
+  Copy-Item (Join-Path $env:PDFNOVA_TESSERACT_DIR 'tesseract.exe') $Tess
+  Get-ChildItem $env:PDFNOVA_TESSERACT_DIR -Filter *.dll | Copy-Item -Destination $Tess
+  Get-ChildItem $env:PDFNOVA_TESSERACT_DIR -Recurse -File -Include 'LICENSE*', 'COPYING*', 'AUTHORS*' | Copy-Item -Destination $Tess
+  foreach ($l in 'spa', 'eng') { Copy-Item (Join-Path $env:PDFNOVA_TESSDATA_DIR "$l.traineddata") (Join-Path $Tess 'tessdata') }
+  Invoke-Native 'tesseract --list-langs' { & (Join-Path $Tess 'tesseract.exe') --tessdata-dir (Join-Path $Tess 'tessdata') --list-langs }
+} else {
+  Write-Warning 'PDFNOVA_TESSERACT_DIR is not set: this package has no Tesseract, so OCR cannot read accents'
+}
+
 # ---- MSI ---------------------------------------------------------------------------------------
 $Msi = Join-Path $Dist "pdfnova-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
   wix build (Join-Path $PSScriptRoot 'pdfnova.wxs') -arch $Arch `
     (Join-Path $PSScriptRoot 'installer-ui.wxs') `
-    -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "ModelsDir=$Models" -d "IconPath=$(Join-Path $Root 'assets\app-icon\pdfnova.ico')" `
+    -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "ModelsDir=$Models" -d "TesseractDir=$Tess" -d "IconPath=$(Join-Path $Root 'assets\app-icon\pdfnova.ico')" `
     -o $Msi
 }
 # Inspect the built MSI, not just the XML, before signing/publishing it. In a child process, so
@@ -135,6 +152,7 @@ foreach ($f in 'NOTICE', 'LICENSE-document.txt') {
   Copy-Item (Join-Path $Stage $f) $Portable
 }
 Copy-Item -Recurse $Models (Join-Path $Portable 'models')
+Copy-Item -Recurse $Tess (Join-Path $Portable 'tesseract')
 foreach ($f in 'README.md', 'LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE') {
   $p = Join-Path $Root $f
   if (Test-Path $p) { Copy-Item $p $Portable }

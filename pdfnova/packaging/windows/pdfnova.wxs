@@ -82,6 +82,7 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="PdfNova">
         <Directory Id="ModelsFolder" Name="models" />
+        <Directory Id="TesseractFolder" Name="tesseract" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
@@ -90,6 +91,7 @@
     <Feature Id="Main" Title="PdfNova" Level="1">
       <ComponentGroupRef Id="PdfnovaFiles" />
       <ComponentGroupRef Id="PdfnovaModels" />
+      <ComponentGroupRef Id="PdfnovaTesseract" />
     </Feature>
   </Package>
 
@@ -218,6 +220,11 @@
          component each, so new models ship without naming them here. -->
     <ComponentGroup Id="PdfnovaModels" Directory="ModelsFolder">
       <Files Include="$(var.ModelsDir)\*" />
+    </ComponentGroup>
+
+    <!-- Tesseract OCR and its language data (package.ps1), in tesseract\ beside pdfnova.exe. -->
+    <ComponentGroup Id="PdfnovaTesseract" Directory="TesseractFolder">
+      <Files Include="$(var.TesseractDir)\**" />
     </ComponentGroup>
   </Fragment>
 </Wix>

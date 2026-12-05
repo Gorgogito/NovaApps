@@ -69,7 +69,7 @@ pdfnova-cli check  <files or dirs…> [--timeout 20] [--dpi 36] [--json out.json
 pdfnova-cli audit  <file.pdf> [--password PW]            find faux redactions (fails when found)
 pdfnova-cli batch <files or dirs...> --steps convert,ocr,optimize --out-dir DIR
                       [--recursive] [--root DIR] [--stop-on-error]
-                      [--ppi 150] [--quality 60] [--dpi 300] [--language en] [--ocr-all-pages]
+                      [--ppi 150] [--quality 60] [--dpi 300] [--language es] [--ocr-all-pages]
 pdfnova-cli tools                                       automation tools and their JSON Schemas
 pdfnova-cli run    <tool> [key=value …] [--root DIR] [--out image.png]
 pdfnova-cli run    --script steps.json [--root DIR] [--report]

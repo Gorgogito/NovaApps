@@ -1,18 +1,21 @@
 //! pdfnova-ocr — Scan & OCR ▸ Recognize text (L4).
 //!
-//! Recognition runs the ocrs engine (MIT/Apache-2.0) with its pre-trained models (CC-BY-SA-4.0,
-//! fetched by `cargo xtask models`; see ATTRIBUTION.toml). The caller renders a page to pixels;
-//! [`Ocr::recognize`] finds the words in them, and [`text_layer`] turns words placed in user space
-//! into page content: invisible text (rendering mode 3) over each word, so the page becomes a
-//! searchable image (Acrobat's "Searchable Image (Exact)": the image is left untouched).
-//!
-//! The models read the Latin alphabet (English and other languages written without accents).
+//! Two engines. Tesseract, when it is installed beside the app (see [`tesseract`]), reads Spanish
+//! and English; otherwise the ocrs engine (MIT/Apache-2.0) with its pre-trained models
+//! (CC-BY-SA-4.0, fetched by `cargo xtask models`; see ATTRIBUTION.toml), which reads the Latin
+//! alphabet without accents. The caller renders a page to pixels; [`Ocr::recognize_in`] finds the
+//! words in them, and [`text_layer`] turns words placed in user space into page content:
+//! invisible text (rendering mode 3) over each word, so the page becomes a searchable image
+//! (Acrobat's "Searchable Image (Exact)": the image is left untouched).
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 use std::path::{Path, PathBuf};
 
+pub mod tesseract;
+
 pub use pdfnova_fonts::helvetica_width;
+pub use tesseract::Tesseract;
 
 /// The model files, as named in ATTRIBUTION.toml.
 pub const DETECTION_MODEL: &str = "text-detection.rten";
@@ -23,8 +26,14 @@ pub const RECOGNITION_MODEL: &str = "text-recognition.rten";
 /// `€`, which made a scanned "€250" read as "E250".
 pub const ALPHABET: &str = " 0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~€ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
-/// The languages the models read (ISO 639-1); all use the Latin alphabet without accents.
-pub const LANGUAGES: &[(&str, &str)] = &[("en", "English")];
+/// The document languages offered (ISO 639-1), the default first. Only Tesseract reads accents;
+/// the ocrs models read the same letters without them whichever is chosen.
+pub const LANGUAGES: &[(&str, &str)] = &[("es", "Spanish"), ("en", "English")];
+
+/// Whether either engine is installed.
+pub fn available() -> bool {
+    Tesseract::find().is_some() || Models::find().is_some()
+}
 
 #[derive(Debug, thiserror::Error)]
 pub enum OcrError {
@@ -107,10 +116,16 @@ impl Line {
 
 /// A loaded recogniser. Loading takes a moment; keep one and reuse it.
 pub struct Ocr {
-    engine: ocrs::OcrEngine,
+    engine: Engine,
+}
+
+enum Engine {
+    Ocrs(Box<ocrs::OcrEngine>),
+    Tesseract(Tesseract),
 }
 
 impl Ocr {
+    /// The ocrs engine with the models at `models`.
     pub fn load(models: &Models) -> Result<Ocr, OcrError> {
         let load = |p: &Path| rten::Model::load_file(p).map_err(|e| OcrError::Load(p.display().to_string(), e.to_string()));
         let params = ocrs::OcrEngineParams {
@@ -120,19 +135,32 @@ impl Ocr {
             ..Default::default()
         };
         let engine = ocrs::OcrEngine::new(params).map_err(|e| OcrError::Load("ocr engine".into(), e.to_string()))?;
-        Ok(Ocr { engine })
+        Ok(Ocr { engine: Engine::Ocrs(Box::new(engine)) })
     }
 
-    /// Load the models found by [`Models::find`].
+    /// Tesseract when it is installed, otherwise ocrs with the models found by [`Models::find`].
     pub fn find() -> Result<Ocr, OcrError> {
+        if let Some(t) = Tesseract::find() {
+            return Ok(Ocr { engine: Engine::Tesseract(t) });
+        }
         Self::load(&Models::find().ok_or(OcrError::NoModels)?)
     }
 
-    /// Recognise the text in an RGBA (or RGB, or grey) image, `width` × `height` pixels.
+    /// [`Ocr::recognize_in`] in the default language.
     pub fn recognize(&self, pixels: &[u8], width: u32, height: u32) -> Result<Vec<Line>, OcrError> {
+        let language = LANGUAGES.first().map_or("es", |l| l.0);
+        self.recognize_in(pixels, width, height, language)
+    }
+
+    /// Recognise the text in an RGBA (or RGB, or grey) image, `width` × `height` pixels.
+    pub fn recognize_in(&self, pixels: &[u8], width: u32, height: u32, language: &str) -> Result<Vec<Line>, OcrError> {
         if width == 0 || height == 0 || pixels.is_empty() {
             return Err(OcrError::EmptyImage);
         }
+        let engine = match &self.engine {
+            Engine::Tesseract(t) => return t.recognize(&grey(pixels, width, height)?, width, height, language),
+            Engine::Ocrs(engine) => engine,
+        };
         // ocrs wants 1 or 3 channels.
         let rgb: std::borrow::Cow<[u8]> = if pixels.len() == (width * height * 4) as usize {
             pixels.as_chunks::<4>().0.iter().flat_map(|p| [p[0], p[1], p[2]]).collect::<Vec<u8>>().into()
@@ -141,10 +169,10 @@ impl Ocr {
         };
         let err = |e: &dyn std::fmt::Display| OcrError::Recognize(e.to_string());
         let source = ocrs::ImageSource::from_bytes(&rgb, (width, height)).map_err(|e| err(&e))?;
-        let input = self.engine.prepare_input(source).map_err(|e| err(&e))?;
-        let found = self.engine.detect_words(&input).map_err(|e| err(&e))?;
-        let lines = self.engine.find_text_lines(&input, &found);
-        let read = self.engine.recognize_text(&input, &lines).map_err(|e| err(&e))?;
+        let input = engine.prepare_input(source).map_err(|e| err(&e))?;
+        let found = engine.detect_words(&input).map_err(|e| err(&e))?;
+        let lines = engine.find_text_lines(&input, &found);
+        let read = engine.recognize_text(&input, &lines).map_err(|e| err(&e))?;
         use ocrs::TextItem;
         Ok(read
             .into_iter()
@@ -162,6 +190,21 @@ impl Ocr {
             .filter(|l| !l.words.is_empty())
             .collect())
     }
+}
+
+/// An RGBA, RGB or grey image as one byte of grey per pixel.
+fn grey(pixels: &[u8], width: u32, height: u32) -> Result<Vec<u8>, OcrError> {
+    let count = (width as usize).checked_mul(height as usize).ok_or(OcrError::EmptyImage)?;
+    let luma = |p: &[u8]| match p {
+        [r, g, b, ..] => ((u32::from(*r) * 299 + u32::from(*g) * 587 + u32::from(*b) * 114) / 1000) as u8,
+        [v, ..] => *v,
+        [] => 255,
+    };
+    let channels = pixels.len() / count.max(1);
+    if !matches!(channels, 1 | 3 | 4) || pixels.len() != count.saturating_mul(channels) {
+        return Err(OcrError::Recognize("unexpected image size".into()));
+    }
+    Ok(pixels.chunks_exact(channels).map(luma).collect())
 }
 
 /// A word placed on a page, in PDF user space: the bottom-left corner of its box, and the
@@ -261,6 +304,15 @@ mod tests {
     #[test]
     fn the_model_alphabet_fits_the_text_layer_font() {
         assert_eq!(pdfnova_fonts::first_undrawable(ALPHABET), None);
+        // Tesseract's Spanish too.
+        assert_eq!(pdfnova_fonts::first_undrawable("áéíóúüñÁÉÍÓÚÜÑ¿¡°ª º«»"), None);
+    }
+
+    #[test]
+    fn colour_images_become_one_grey_byte_a_pixel() {
+        assert_eq!(grey(&[255, 255, 255, 0, 0, 0, 0, 255], 2, 1).ok(), Some(vec![255, 0]));
+        assert_eq!(grey(&[7, 9], 2, 1).ok(), Some(vec![7, 9]));
+        assert!(grey(&[1, 2, 3], 2, 1).is_err());
     }
 
     #[test]
