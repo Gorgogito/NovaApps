@@ -92,3 +92,21 @@ traducción. SoundNova solo tiene inglés.
 5. **IA generativa** al final: es lo más costoso y depende de la tarjeta gráfica del equipo.
 
 Antes del punto 3 hace falta conocer el equipo donde se usará (tarjeta gráfica, memoria, disco).
+
+## 6. Avance (2026-12-06)
+
+Hecho desde la fecha de este inventario (la tabla de la sección 1 describe la situación anterior):
+
+- **Español para Perú:** vocabulario, «tú» y formatos corregidos; SoundNova traducido.
+- **FilmNova:** transcripción de voz activada.
+- **PdfNova:** OCR con Tesseract (tildes y `ñ`), incluido en el instalador; asistente con Ollama
+  (resumir, preguntar) y sugerencia de texto alternativo con un modelo de visión local.
+- **PhotoNova, LightNova, FigNova:** quitar fondo y sujeto con IS-Net local.
+- **LightNova:** descarga de SAM 3 con el token de Hugging Face del propio usuario (requiere aceptar
+  la licencia de Meta; solo CPU en Windows; sin probar la descarga real).
+- **SoundNova:** transcripción de voz local (falta probarla con una grabación real).
+- **Instalador general** (`installer/windows`): un solo `Instalar NovaApps.exe` (~1,2 GB) con los 10 MSI,
+  casillas para instalar o desinstalar varias apps, y accesos directos en Inicio ▸ NovaApps.
+
+Pendiente: base común de IA local, máscaras «Cielo»/«Personas» de LightNova (heurísticas), quitar fondo
+de FigNova bloquea la interfaz, revisión humana de las traducciones a otros idiomas, firma del instalador.
