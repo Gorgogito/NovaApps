@@ -85,7 +85,9 @@
         <Directory Id="TesseractFolder" Name="tesseract" />
       </Directory>
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
     <StandardDirectory Id="DesktopFolder" />
 
     <Feature Id="Main" Title="PdfNova" Level="1">
@@ -130,10 +132,11 @@
            use as a file handler (#107), and 0.2.1's advertised one went missing from the Start menu
            (#143). Each has its own component with an HKLM key path, so Windows Installer removes it
            on uninstall; in this per-machine package both folders are the all-users ones. -->
-      <Component Id="PdfnovaStartMenuShortcut" Directory="ProgramMenuFolder" Guid="DC028192-C233-4F99-9A77-ED458C60DF26">
+      <Component Id="PdfnovaStartMenuShortcut" Directory="NovaAppsMenuFolder" Guid="DC028192-C233-4F99-9A77-ED458C60DF26">
         <Shortcut Id="StartMenuShortcut" Name="PdfNova" Description="PdfNova PDF workbench"
             Target="[#PdfnovaExe]" WorkingDirectory="INSTALLFOLDER" Icon="PdfnovaIcon.ico" IconIndex="0" />
         <RegistryValue Root="HKLM" Key="Software\PdfNova\Shortcuts" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="PdfnovaDesktopShortcut" Directory="DesktopFolder" Guid="F6948627-32AB-4D78-8865-0FDF417CE442"

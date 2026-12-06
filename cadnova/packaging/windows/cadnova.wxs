@@ -38,7 +38,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="CADNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
     <!-- Per-machine (ALLUSERS=1), so this is the all-users (Public) desktop, like the Start Menu above. -->
     <StandardDirectory Id="DesktopFolder" />
 
@@ -67,7 +69,7 @@
     <ComponentGroup Id="CadnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="CadnovaApp" Guid="2AC18056-48DE-4079-AB79-4FDEF4FBB075">
         <File Id="CadnovaExe" Source="$(var.BinDir)\cadnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="CADNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="CADNova"
               Description="CADNova computer-aided design" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="CadnovaIcon.ico" IconIndex="0" />
         </File>
@@ -77,6 +79,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\.dxf\OpenWithProgids" Name="CADNova.Drawing" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\.dwg\OpenWithProgids" Name="CADNova.Drawing" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\CADNova.Drawing\shell\open\command" Value="&quot;[#CadnovaExe]&quot; &quot;%1&quot;" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="CadnovaCli">

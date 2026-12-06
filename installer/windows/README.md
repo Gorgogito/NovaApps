@@ -1,13 +1,19 @@
 # Instalador general de NovaApps (Windows)
 
-Muestra las diez aplicaciones, todas marcadas, e instala las que elijas con los MSI que estén en su misma carpeta.
-Cada una queda registrada por separado en Windows y se desinstala desde Configuración ▸ Aplicaciones.
+Un solo programa para instalar y desinstalar las diez aplicaciones, eligiendo una o varias.
+
+- **Instalar:** todas aparecen marcadas; desmarca las que no quieras.
+- **Desinstalar:** no hay nada marcado; marca las que quieras quitar. No borra tus archivos ni ajustes.
+
+Los accesos directos quedan en el menú Inicio, carpeta **NovaApps** (los crea y quita cada MSI).
+Cada aplicación también aparece por separado en Configuración ▸ Aplicaciones.
 
 ```
-pwsh installer/windows/build.ps1 -Dist <carpeta con los MSI>
+pwsh installer/windows/build.ps1 -Dist <salida> [-Msi <carpeta con los MSI>]
 ```
 
-- No incluye los MSI dentro: para llevarlo a otro lugar, copia `Instalar NovaApps.exe` junto con los `.msi`.
+- Por defecto lleva los MSI dentro (un único archivo). Con `-SinPaquetes` usa los `.msi` de su carpeta.
+- Hay que volver a compilarlo cada vez que se regeneren los MSI.
 - Pide permiso de administrador una vez. No está firmado.
 - Usa las opciones por defecto de cada MSI.
 - Registros: `%TEMP%\NovaApps-instalacion`.

@@ -31,7 +31,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="FilmNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <Feature Id="Main" Title="FilmNova" Level="1">
       <ComponentGroupRef Id="FilmnovaFiles" />
@@ -42,12 +44,13 @@
     <ComponentGroup Id="FilmnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="FilmnovaApp" Guid="15933017-925B-4963-8992-52000EB26AAA">
         <File Id="FilmnovaExe" Source="$(var.BinDir)\filmnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="FilmNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="FilmNova"
               Description="FilmNova video editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="FilmnovaIcon.ico" IconIndex="0" />
         </File>
 
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\filmnova.exe" Value="[#FilmnovaExe]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="FilmnovaCli">

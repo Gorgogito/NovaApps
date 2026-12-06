@@ -66,7 +66,9 @@
     <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderFromAppPaths" Value="[LEGACYINSTALLFOLDER]"
         After="SetINSTALLFOLDER" Sequence="both"
         Condition="LEGACYINSTALLFOLDER AND LEGACYINSTALLEXE AND NOT PREVIOUSINSTALLFOLDER AND NOT INSTALLFOLDER" />
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <Feature Id="Main" Title="LightNova" Level="1">
       <ComponentGroupRef Id="LightnovaFiles" />
@@ -202,13 +204,14 @@
     <ComponentGroup Id="LightnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="LightnovaApp" Guid="8A1D3A39-F7C1-47B1-97AE-40C80BF82F4A">
         <File Id="LightnovaExe" Source="$(var.BinDir)\lightnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="LightNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="LightNova"
               Description="LightNova photo library and raw developer" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="LightnovaIcon.ico" IconIndex="0" />
         </File>
 
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\lightnova.exe" Value="[#LightnovaExe]" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\LightNova" Name="InstallFolder" Value="[INSTALLFOLDER]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="LightnovaCli">

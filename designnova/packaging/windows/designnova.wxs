@@ -35,7 +35,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="DesignNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <Feature Id="Main" Title="DesignNova" Level="1">
       <ComponentGroupRef Id="DesignnovaFiles" />
@@ -49,7 +51,7 @@
     <ComponentGroup Id="DesignnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="DesignnovaApp" Guid="DE018EF3-EE87-4E36-9F76-0B7B060A195E">
         <File Id="DesignnovaExe" Source="$(var.BinDir)\designnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="DesignNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="DesignNova"
               Description="DesignNova page layout and publishing" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="DesignnovaIcon.ico" IconIndex="0" />
         </File>
@@ -71,6 +73,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe\SupportedTypes" Name=".designnova" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\designnova.exe\SupportedTypes" Name=".idml" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\designnova.exe" Value="[#DesignnovaExe]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="DesignnovaCli">

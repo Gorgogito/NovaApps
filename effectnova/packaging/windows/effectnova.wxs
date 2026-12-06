@@ -63,7 +63,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="EffectNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
     <StandardDirectory Id="DesktopFolder" />
 
     <Feature Id="Main" Title="EffectNova" Level="1">
@@ -75,7 +77,7 @@
     <ComponentGroup Id="EffectnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="EffectnovaApp" Guid="BA719860-95FE-4154-B265-47006B8E9083">
         <File Id="EffectnovaExe" Source="$(var.BinDir)\effectnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="EffectNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="EffectNova"
               Description="EffectNova motion graphics and visual effects" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="EffectnovaIcon.ico" IconIndex="0" />
         </File>
@@ -84,6 +86,7 @@
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\effectnova.exe" Name="Path" Value="[INSTALLFOLDER]" Type="string" />
         <!-- The desktop shortcut choice, for the next upgrade (empty: none). -->
         <RegistryValue Root="HKLM" Key="Software\EffectNova" Name="DesktopShortcut" Value="[DESKTOPSHORTCUT]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="EffectnovaCli">

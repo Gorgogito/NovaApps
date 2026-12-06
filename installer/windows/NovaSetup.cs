@@ -1,9 +1,10 @@
-// Instalador general de NovaApps: muestra la lista de productos, todos marcados, e instala con
-// msiexec los MSI elegidos que están en su misma carpeta. Cada aplicación queda registrada por
-// separado en Windows y se desinstala desde Configuración.
+// Instalador general de NovaApps: muestra la lista de productos e instala o desinstala con msiexec
+// los elegidos. Los MSI van dentro del propio .exe (ver build.ps1) o, si no, en su misma carpeta.
+// Cada aplicación queda registrada por separado en Windows.
 //
 // Se compila con el csc.exe de .NET Framework (C# 5), presente en Windows; ver build.ps1.
-// Opciones para pruebas: --simular (no ejecuta msiexec), --captura archivo.png, --lista archivo.txt, --desmarcar id,id.
+// Opciones para pruebas: --simular (no ejecuta msiexec), --captura archivo.png, --lista archivo.txt,
+// --desmarcar id,id, --marcar id,id, --desinstalar, --como-instaladas id,id, --ejecutar.
 
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -25,10 +28,85 @@ using System.Windows.Forms;
 
 namespace NovaSetup
 {
+    /// An MSI: a file next to the installer, or a stretch of the installer itself.
+    sealed class Package
+    {
+        const string Magic = "NOVAAPPS-PAQUETE";
+
+        public string Name, Source;
+        public long Offset, Length;
+        public bool Embedded;
+
+        /// The packages inside the .exe (build.ps1 appends them, then their index, the index's
+        /// length and the mark), or those in its folder when it carries none.
+        public static List<Package> Find(string exe)
+        {
+            var embedded = Inside(exe);
+            if (embedded.Count > 0) return embedded;
+            return Directory.GetFiles(Path.GetDirectoryName(exe), "*.msi")
+                .Select(path => new Package { Name = Path.GetFileName(path), Source = path, Length = new FileInfo(path).Length })
+                .ToList();
+        }
+
+        static List<Package> Inside(string exe)
+        {
+            var found = new List<Package>();
+            using (var file = new FileStream(exe, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                int tail = 8 + Magic.Length;
+                if (file.Length < tail) return found;
+                file.Seek(-tail, SeekOrigin.End);
+                var reader = new BinaryReader(file);
+                long indexLength = reader.ReadInt64();
+                if (Encoding.ASCII.GetString(reader.ReadBytes(Magic.Length)) != Magic) return found;
+                if (indexLength <= 0 || indexLength > 65536 || indexLength > file.Length - tail) return found;
+                file.Seek(-tail - indexLength, SeekOrigin.End);
+                string index = Encoding.UTF8.GetString(reader.ReadBytes((int)indexLength));
+                foreach (var line in index.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var part = line.Split('|');
+                    found.Add(new Package
+                    {
+                        Name = Path.GetFileName(part[0]),
+                        Source = exe,
+                        Offset = long.Parse(part[1]),
+                        Length = long.Parse(part[2]),
+                        Embedded = true,
+                    });
+                }
+            }
+            return found;
+        }
+
+        /// The path msiexec can open: the file itself, or a copy taken out into `folder`.
+        public string Extract(string folder)
+        {
+            if (!Embedded) return Source;
+            string path = Path.Combine(folder, Name);
+            using (var from = new FileStream(Source, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var to = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                from.Seek(Offset, SeekOrigin.Begin);
+                var buffer = new byte[1 << 20];
+                long left = Length;
+                while (left > 0)
+                {
+                    int read = from.Read(buffer, 0, (int)Math.Min(buffer.Length, left));
+                    if (read == 0) throw new IOException("El instalador está incompleto o dañado.");
+                    to.Write(buffer, 0, read);
+                    left -= read;
+                }
+            }
+            return path;
+        }
+    }
+
     sealed class Product
     {
         public readonly string Id, Name, About, UpgradeCode;
-        public string Msi, Version, Installed;
+        public Package Msi;
+        public string Version, Installed;
+        public readonly List<string> Codes = new List<string>();
 
         public Product(string id, string name, string about, string upgradeCode)
         {
@@ -38,16 +116,16 @@ namespace NovaSetup
             UpgradeCode = upgradeCode;
         }
 
-        /// The newest <id>-<version>-windows-x64.msi in the folder, if any.
-        public void FindPackage(string folder)
+        /// The newest <id>-<version>-windows-x64.msi there is, if any.
+        public void FindPackage(List<Package> packages)
         {
             var pattern = new Regex("^" + Id + @"-(\d+(\.\d+){1,3})[^\\]*-windows-x64\.msi$", RegexOptions.IgnoreCase);
-            var best = Directory.GetFiles(folder, Id + "-*.msi")
-                .Select(path => new { path, match = pattern.Match(Path.GetFileName(path)) })
+            var best = packages
+                .Select(package => new { package, match = pattern.Match(package.Name) })
                 .Where(f => f.match.Success)
                 .OrderByDescending(f => new Version(f.match.Groups[1].Value))
                 .FirstOrDefault();
-            Msi = best == null ? null : best.path;
+            Msi = best == null ? null : best.package;
             Version = best == null ? null : best.match.Groups[1].Value;
         }
 
@@ -60,11 +138,15 @@ namespace NovaSetup
         public void FindInstalled()
         {
             Installed = null;
+            Codes.Clear();
             var code = new StringBuilder(39);
-            if (MsiEnumRelatedProducts("{" + UpgradeCode + "}", 0, 0, code) != 0) return;
-            var value = new StringBuilder(64);
-            int length = value.Capacity;
-            Installed = MsiGetProductInfo(code.ToString(), "VersionString", value, ref length) == 0 ? value.ToString() : "?";
+            for (int index = 0; MsiEnumRelatedProducts("{" + UpgradeCode + "}", 0, index, code) == 0; index++)
+            {
+                Codes.Add(code.ToString());
+                var value = new StringBuilder(64);
+                int length = value.Capacity;
+                Installed = MsiGetProductInfo(code.ToString(), "VersionString", value, ref length) == 0 ? value.ToString() : "?";
+            }
         }
     }
 
@@ -88,11 +170,15 @@ namespace NovaSetup
         readonly ListView list = new ListView();
         readonly Label status = new Label();
         readonly ProgressBar progress = new ProgressBar();
-        readonly Button all = new Button(), none = new Button(), install = new Button(), close = new Button();
+        readonly Button all = new Button(), none = new Button(), action = new Button(), close = new Button();
+        readonly RadioButton installing = new RadioButton(), removing = new RadioButton();
+        readonly Label hint = new Label();
         readonly BackgroundWorker worker = new BackgroundWorker();
-        bool finished;
+        bool finished, filling, unattended;
 
-        Setup(string folder, bool simulate)
+        bool Removing { get { return removing.Checked; } }
+
+        Setup(string exe, bool simulate, string[] pretend)
         {
             this.simulate = simulate;
             SuspendLayout();
@@ -111,9 +197,16 @@ namespace NovaSetup
             var image = Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png");
             if (image != null) logo.Image = Image.FromStream(image);
             var title = new Label { Text = "NovaApps", Font = new Font("Segoe UI", 16, FontStyle.Bold), Bounds = new Rectangle(90, 14, 640, 32) };
-            var hint = new Label { Text = "Marca las aplicaciones que quieres instalar en este equipo.", Bounds = new Rectangle(92, 48, 640, 22) };
+            hint.Bounds = new Rectangle(92, 48, 640, 22);
 
-            list.Bounds = new Rectangle(20, 84, 720, 280);
+            installing.Text = "Instalar";
+            installing.Bounds = new Rectangle(22, 80, 110, 24);
+            installing.Checked = true;
+            removing.Text = "Desinstalar";
+            removing.Bounds = new Rectangle(140, 80, 130, 24);
+            removing.CheckedChanged += (s, e) => Fill();
+
+            list.Bounds = new Rectangle(20, 110, 720, 254);
             list.View = View.Details;
             list.CheckBoxes = true;
             list.FullRowSelect = true;
@@ -122,24 +215,29 @@ namespace NovaSetup
             list.Columns.Add("Para qué sirve", 335);
             list.Columns.Add("Tamaño", 80, HorizontalAlignment.Right);
             list.Columns.Add("En este equipo", 155);
+            var packages = Package.Find(exe);
             foreach (var product in Products)
             {
-                product.FindPackage(folder);
+                product.FindPackage(packages);
                 product.FindInstalled();
+                // Tests only: pretend some are installed, to see the uninstall list.
+                if (simulate && pretend.Contains(product.Id))
+                {
+                    product.Installed = product.Version ?? "1.0";
+                    product.Codes.Add("{00000000-0000-0000-0000-000000000000}");
+                }
                 var item = new ListViewItem(product.Name) { Tag = product, UseItemStyleForSubItems = true };
                 item.SubItems.Add(product.About);
-                item.SubItems.Add(product.Msi == null ? "—" : Megabytes(new FileInfo(product.Msi).Length));
-                item.SubItems.Add(State(product));
-                if (product.Msi == null) item.ForeColor = Color.Gray;
+                item.SubItems.Add(product.Msi == null ? "—" : Megabytes(product.Msi.Length));
+                item.SubItems.Add("");
                 list.Items.Add(item);
-                item.Checked = product.Msi != null;
             }
             list.ItemCheck += (s, e) =>
             {
-                // Nothing to install without the package, and the choice is fixed while installing.
+                // Only what can be acted on; the choice is fixed while working.
                 var product = (Product)list.Items[e.Index].Tag;
-                if (product.Msi == null) e.NewValue = CheckState.Unchecked;
-                else if (worker.IsBusy) e.NewValue = e.CurrentValue;
+                if (worker.IsBusy && !filling) e.NewValue = e.CurrentValue;
+                else if (!Possible(product)) e.NewValue = CheckState.Unchecked;
             };
             list.ItemChecked += (s, e) => Summarize();
 
@@ -152,30 +250,30 @@ namespace NovaSetup
             progress.Bounds = new Rectangle(20, 440, 480, 10);
             progress.Visible = false;
 
-            Place(install, "Instalar", 510, 450, 110);
+            Place(action, "Instalar", 500, 450, 120);
             Place(close, "Cerrar", 630, 450, 110);
-            install.Click += (s, e) => Start();
+            action.Click += (s, e) => Start();
             close.Click += (s, e) => Close();
-            AcceptButton = install;
 
             worker.WorkerReportsProgress = true;
-            worker.DoWork += Install;
+            worker.DoWork += Work;
             worker.ProgressChanged += Progressed;
             worker.RunWorkerCompleted += Completed;
             FormClosing += (s, e) =>
             {
                 if (!worker.IsBusy) return;
                 e.Cancel = true;
-                status.Text = "Espera a que termine la instalación en curso.";
+                status.Text = "Espera a que termine la operación en curso.";
             };
 
-            Controls.AddRange(new Control[] { logo, title, hint, list, all, none, status, progress, install, close });
+            Controls.AddRange(new Control[] { logo, title, hint, installing, removing, list, all, none, status, progress, action, close });
             // Windows scales the controls to the screen's DPI; the list's columns are ours to scale.
             using (var screen = CreateGraphics())
                 foreach (ColumnHeader column in list.Columns) column.Width = (int)(column.Width * screen.DpiX / 96);
             ResumeLayout(false);
             PerformLayout();
-            Summarize();
+            // The list only keeps check marks once its window exists.
+            Load += (s, e) => Fill();
         }
 
         void Place(Button button, string text, int x, int y, int width)
@@ -190,10 +288,34 @@ namespace NovaSetup
             return (bytes / 1048576).ToString() + " MB";
         }
 
-        static string State(Product product)
+        bool Possible(Product product)
         {
-            if (product.Msi == null) return "Falta el instalador";
-            return product.Installed == null ? "No instalada" : "Instalada (" + product.Installed + ")";
+            return Removing ? product.Installed != null : product.Msi != null;
+        }
+
+        string State(Product product)
+        {
+            if (product.Installed != null) return "Instalada (" + product.Installed + ")";
+            return !Removing && product.Msi == null ? "Falta el instalador" : "No instalada";
+        }
+
+        /// Show the list for the chosen mode: installing starts with all checked, removing with none.
+        void Fill()
+        {
+            filling = true;
+            hint.Text = Removing ? "Marca las aplicaciones que quieres quitar de este equipo."
+                : "Marca las aplicaciones que quieres instalar en este equipo.";
+            action.Text = Removing ? "Desinstalar" : "Instalar";
+            foreach (ListViewItem item in list.Items)
+            {
+                var product = (Product)item.Tag;
+                item.SubItems[3].Text = State(product);
+                item.ForeColor = Possible(product) ? SystemColors.WindowText : Color.Gray;
+                item.Checked = false;
+                item.Checked = !Removing && Possible(product);
+            }
+            filling = false;
+            Summarize();
         }
 
         List<ListViewItem> Chosen()
@@ -209,27 +331,44 @@ namespace NovaSetup
 
         void Summarize()
         {
-            if (worker.IsBusy) return;
+            if (worker.IsBusy || filling) return;
             var chosen = Chosen();
-            install.Enabled = chosen.Count > 0;
-            long bytes = chosen.Sum(i => new FileInfo(((Product)i.Tag).Msi).Length);
-            status.Text = list.Items.Cast<ListViewItem>().All(i => ((Product)i.Tag).Msi == null)
-                ? "No encontré los archivos .msi. Deja este instalador en la misma carpeta que ellos."
-                : chosen.Count == 0 ? "No has marcado ninguna aplicación."
-                : "Marcadas: " + chosen.Count + " (" + Megabytes(bytes) + " de instaladores).";
+            action.Enabled = chosen.Count > 0;
+            var products = list.Items.Cast<ListViewItem>().Select(i => (Product)i.Tag).ToList();
+            if (!products.Any(Possible))
+                status.Text = Removing ? "No hay aplicaciones de NovaApps instaladas."
+                    : "No encontré los instaladores. Deja los archivos .msi en la misma carpeta que este programa.";
+            else if (chosen.Count == 0)
+                status.Text = "No has marcado ninguna aplicación.";
+            else
+                status.Text = "Marcadas: " + chosen.Count +
+                    (Removing ? "." : " (" + Megabytes(chosen.Sum(i => ((Product)i.Tag).Msi.Length)) + " de instaladores).");
+        }
+
+        sealed class Job
+        {
+            public bool Remove;
+            public List<Tuple<int, Product>> Rows;
         }
 
         void Start()
         {
             var chosen = Chosen();
             if (chosen.Count == 0 || worker.IsBusy) return;
-            all.Enabled = none.Enabled = install.Enabled = close.Enabled = false;
+            if (Removing && !unattended)
+            {
+                var answer = MessageBox.Show(this,
+                    "Se desinstalará: " + string.Join(", ", chosen.Select(i => i.Text)) + ".\n\nTus archivos y ajustes no se borran. ¿Continuar?",
+                    "Desinstalar", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                if (answer != DialogResult.Yes) return;
+            }
+            all.Enabled = none.Enabled = action.Enabled = close.Enabled = installing.Enabled = removing.Enabled = false;
             progress.Maximum = chosen.Count;
             progress.Value = 0;
             progress.Visible = true;
             finished = false;
             foreach (var item in chosen) item.SubItems[3].Text = "En espera";
-            worker.RunWorkerAsync(chosen.Select(i => Tuple.Create(i.Index, (Product)i.Tag)).ToList());
+            worker.RunWorkerAsync(new Job { Remove = Removing, Rows = chosen.Select(i => Tuple.Create(i.Index, (Product)i.Tag)).ToList() });
         }
 
         sealed class Step
@@ -238,52 +377,123 @@ namespace NovaSetup
             public string Text;
         }
 
-        /// Install one package after another; Windows Installer runs only one at a time.
-        void Install(object sender, DoWorkEventArgs e)
+        /// One product after another; Windows Installer runs only one at a time.
+        void Work(object sender, DoWorkEventArgs e)
         {
-            var chosen = (List<Tuple<int, Product>>)e.Argument;
+            var job = (Job)e.Argument;
             var failed = new List<string>();
             bool restart = false;
             string logs = Path.Combine(Path.GetTempPath(), "NovaApps-instalacion");
             Directory.CreateDirectory(logs);
-            for (int n = 0; n < chosen.Count; n++)
+            string staging = null;
+            try
             {
-                int row = chosen[n].Item1;
-                var product = chosen[n].Item2;
-                worker.ReportProgress(0, new Step { Row = row, Done = n, Text = "Instalando…" });
-                int code;
-                try
+                for (int n = 0; n < job.Rows.Count; n++)
                 {
-                    code = Run(product, Path.Combine(logs, product.Id + ".log"));
+                    int row = job.Rows[n].Item1;
+                    var product = job.Rows[n].Item2;
+                    worker.ReportProgress(0, new Step { Row = row, Done = n, Text = job.Remove ? "Desinstalando…" : "Instalando…" });
+                    string log = Path.Combine(logs, product.Id + (job.Remove ? "-desinstalar" : "") + ".log");
+                    int code;
+                    try
+                    {
+                        if (job.Remove)
+                        {
+                            code = Remove(product, log);
+                        }
+                        else
+                        {
+                            if (product.Msi.Embedded && staging == null) staging = Staging();
+                            code = Install(product, staging, log);
+                        }
+                    }
+                    catch (Exception error)
+                    {
+                        code = -1;
+                        File.WriteAllText(log, error.ToString());
+                    }
+                    string text;
+                    if (code == 0 || code == 3010)
+                    {
+                        restart |= code == 3010;
+                        text = simulate ? "Simulada" : job.Remove ? "Desinstalada" : "Instalada (" + product.Version + ")";
+                    }
+                    else
+                    {
+                        text = code == 1602 ? "Cancelada" : "Error " + code;
+                        failed.Add(product.Name);
+                    }
+                    worker.ReportProgress(0, new Step { Row = row, Done = n + 1, Text = text });
                 }
-                catch (Exception error)
-                {
-                    code = -1;
-                    File.WriteAllText(Path.Combine(logs, product.Id + ".log"), error.ToString());
-                }
-                string text;
-                if (code == 0 || code == 3010)
-                {
-                    restart |= code == 3010;
-                    text = simulate ? "Simulada" : "Instalada (" + product.Version + ")";
-                }
-                else
-                {
-                    text = code == 1602 ? "Cancelada" : "Error " + code;
-                    failed.Add(product.Name);
-                }
-                worker.ReportProgress(0, new Step { Row = row, Done = n + 1, Text = text });
             }
-            string result = failed.Count == 0
-                ? "Listo. Las aplicaciones están en el menú Inicio."
-                : "No se instaló: " + string.Join(", ", failed) + ". Registros en " + logs;
+            finally
+            {
+                if (staging != null)
+                {
+                    try { Directory.Delete(staging, true); }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
+            }
+            string result = failed.Count > 0
+                ? (job.Remove ? "No se desinstaló: " : "No se instaló: ") + string.Join(", ", failed) + ". Registros en " + logs
+                : job.Remove ? "Listo. Se desinstalaron las aplicaciones marcadas."
+                : "Listo. Las aplicaciones están en el menú Inicio, carpeta NovaApps.";
             if (restart) result += " Reinicia el equipo para completar.";
             e.Result = result;
         }
 
-        int Run(Product product, string log)
+        /// Where packages are taken out to. msiexec runs with administrator rights, so nobody without
+        /// them may swap a package in between: only administrators and the system can write there.
+        string Staging()
         {
-            string arguments = "/i \"" + product.Msi + "\" /passive /norestart /l*v \"" + log + "\"";
+            string name = "NovaApps-instalacion-" + Guid.NewGuid().ToString("N");
+            if (simulate) return Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), name)).FullName;
+            var security = new DirectorySecurity();
+            security.SetAccessRuleProtection(true, false);
+            foreach (var who in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+                security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(who, null), FileSystemRights.FullControl,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+            string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), name);
+            return Directory.CreateDirectory(path, security).FullName;
+        }
+
+        int Install(Product product, string staging, string log)
+        {
+            string msi = product.Msi.Extract(staging);
+            try
+            {
+                int code = Msiexec("/i \"" + msi + "\"", log);
+                // Tests only: show that what came out is what went in.
+                if (simulate)
+                    using (var hash = System.Security.Cryptography.SHA256.Create())
+                    using (var file = File.OpenRead(msi))
+                        File.AppendAllText(log, "\r\nsha256 " + BitConverter.ToString(hash.ComputeHash(file)).Replace("-", ""));
+                return code;
+            }
+            finally
+            {
+                // Windows keeps its own copy of what it installs.
+                if (product.Msi.Embedded) File.Delete(msi);
+            }
+        }
+
+        int Remove(Product product, string log)
+        {
+            int result = 0;
+            foreach (var code in product.Codes)
+            {
+                int one = Msiexec("/x " + code, log);
+                if (one == 1605) one = 0; // already gone
+                if (one != 0) result = one;
+                if (one != 0 && one != 3010) break;
+            }
+            return result;
+        }
+
+        int Msiexec(string what, string log)
+        {
+            string arguments = what + " /passive /norestart /l*v \"" + log + "\"";
             if (simulate)
             {
                 File.WriteAllText(log, "msiexec " + arguments);
@@ -305,15 +515,30 @@ namespace NovaSetup
             item.SubItems[3].Text = step.Text;
             item.EnsureVisible();
             progress.Value = step.Done;
-            status.Text = "Instalando " + Math.Min(step.Done + 1, progress.Maximum) + " de " + progress.Maximum + ": " + item.Text;
+            status.Text = (Removing ? "Desinstalando " : "Instalando ") + Math.Min(step.Done + 1, progress.Maximum) + " de " + progress.Maximum + ": " + item.Text;
         }
 
         void Completed(object sender, RunWorkerCompletedEventArgs e)
         {
-            all.Enabled = none.Enabled = install.Enabled = close.Enabled = true;
+            all.Enabled = none.Enabled = action.Enabled = close.Enabled = installing.Enabled = removing.Enabled = true;
             progress.Visible = false;
-            status.Text = e.Error == null ? (string)e.Result : "La instalación se detuvo: " + e.Error.Message;
+            // What is installed now decides what the other mode offers.
+            if (!simulate)
+                foreach (ListViewItem item in list.Items) ((Product)item.Tag).FindInstalled();
+            status.Text = e.Error == null ? (string)e.Result : "La operación se detuvo: " + e.Error.Message;
             finished = true;
+        }
+
+        static string[] Ids(string[] args, string option)
+        {
+            int at = Array.IndexOf(args, option);
+            return at >= 0 && at + 1 < args.Length ? args[at + 1].Split(',') : new string[0];
+        }
+
+        void CheckFor(string[] ids, bool value)
+        {
+            foreach (ListViewItem item in list.Items)
+                if (ids.Contains(((Product)item.Tag).Id)) item.Checked = value;
         }
 
         [STAThread]
@@ -321,8 +546,7 @@ namespace NovaSetup
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            string folder = Path.GetDirectoryName(Application.ExecutablePath);
-            var form = new Setup(folder, args.Contains("--simular"));
+            var form = new Setup(Application.ExecutablePath, args.Contains("--simular"), Ids(args, "--como-instaladas"));
 
             int capture = Array.IndexOf(args, "--captura");
             int dump = Array.IndexOf(args, "--lista");
@@ -332,7 +556,8 @@ namespace NovaSetup
                 Application.Run(form);
                 return 0;
             }
-            // Test run: install (simulated) what is checked, then write what the window shows.
+            // Test run: choose, run (simulated) if asked, then write what the window shows.
+            form.unattended = true;
             var timer = new Timer { Interval = 100 };
             bool started = false;
             timer.Tick += (s, e) =>
@@ -340,14 +565,10 @@ namespace NovaSetup
                 if (!started)
                 {
                     started = true;
-                    int skip = Array.IndexOf(args, "--desmarcar");
-                    if (skip >= 0)
-                    {
-                        var ids = args[skip + 1].Split(',');
-                        foreach (ListViewItem item in form.list.Items)
-                            if (ids.Contains(((Product)item.Tag).Id)) item.Checked = false;
-                    }
-                    if (args.Contains("--instalar")) form.Start();
+                    if (args.Contains("--desinstalar")) form.removing.Checked = true;
+                    form.CheckFor(Ids(args, "--marcar"), true);
+                    form.CheckFor(Ids(args, "--desmarcar"), false);
+                    if (args.Contains("--ejecutar")) form.Start();
                     else form.finished = true;
                     return;
                 }

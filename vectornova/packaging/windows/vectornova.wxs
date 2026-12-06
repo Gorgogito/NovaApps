@@ -40,7 +40,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="VectorNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
     <StandardDirectory Id="DesktopFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by VectornovaApp). -->
@@ -115,13 +117,14 @@
     <ComponentGroup Id="VectornovaFiles" Directory="INSTALLFOLDER">
       <Component Id="VectornovaApp" Guid="0E8C6C5E-DE4A-4E1D-9DB0-44E8E38C2103">
         <File Id="VectornovaExe" Source="$(var.BinDir)\vectornova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="VectorNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="VectorNova"
               Description="VectorNova vector illustration app" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="VectornovaIcon.ico" IconIndex="0" />
         </File>
 
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\vectornova.exe" Value="[#VectornovaExe]" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\VectorNova" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="VectornovaCli">

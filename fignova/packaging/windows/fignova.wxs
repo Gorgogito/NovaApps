@@ -46,7 +46,9 @@
         <Directory Id="ModelsFolder" Name="models" />
       </Directory>
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <!-- An upgrade installs where the user put the previous version (written by FignovaApp). -->
     <Property Id="INSTALLFOLDER">
@@ -93,7 +95,7 @@
     <ComponentGroup Id="FignovaFiles" Directory="INSTALLFOLDER">
       <Component Id="FignovaApp" Guid="238228C3-4C1D-4B33-8C5D-C31B65BC2DA4">
         <File Id="FignovaExe" Source="$(var.BinDir)\fignova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="FigNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="FigNova"
               Description="FigNova interface design and prototyping" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="FignovaIcon.exe" IconIndex="0" />
         </File>
@@ -122,6 +124,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\fignova.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\fignova.exe" Value="[#FignovaExe]" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\FigNova" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
 <?if $(var.HasCli) = 1 ?>

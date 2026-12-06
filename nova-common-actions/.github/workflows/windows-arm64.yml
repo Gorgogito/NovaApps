@@ -86,7 +86,7 @@ jobs:
           $msi = (Get-ChildItem dist/*.msi | Select-Object -First 1).FullName
 
           if ("${{ inputs.is-per-user }}" -eq "true") {
-            $startLnk = Join-Path ([Environment]::GetFolderPath('Programs')) '${{ inputs.app-dir }}.lnk'
+            $startLnk = Join-Path ([Environment]::GetFolderPath('Programs')) 'NovaApps\${{ inputs.app-dir }}.lnk'
             $deskLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) '${{ inputs.app-dir }}.lnk'
             $key = 'HKCU:\Software\Learning Machines LLC\${{ inputs.app-dir }}'
             function Install([string[]] $props) {

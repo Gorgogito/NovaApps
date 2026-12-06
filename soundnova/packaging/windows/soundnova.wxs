@@ -33,7 +33,9 @@
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="SoundNova" />
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <Feature Id="Main" Title="SoundNova" Level="1">
       <ComponentGroupRef Id="SoundnovaFiles" />
@@ -44,7 +46,7 @@
     <ComponentGroup Id="SoundnovaFiles" Directory="INSTALLFOLDER">
       <Component Id="SoundnovaApp" Guid="091136D7-205E-41A8-9D27-5E231F7CBBD4">
         <File Id="SoundnovaExe" Source="$(var.BinDir)\soundnova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="SoundNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="SoundNova"
               Description="SoundNova digital audio workstation" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="SoundnovaIcon.ico" IconIndex="0" />
         </File>
@@ -81,6 +83,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundnova.exe\SupportedTypes" Name=".mid" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\soundnova.exe\SupportedTypes" Name=".midi" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\soundnova.exe" Value="[#SoundnovaExe]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="SoundnovaCli" Guid="4552049A-C2F0-4AB0-BAE6-A62C3348F4B4">

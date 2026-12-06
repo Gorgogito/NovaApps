@@ -76,7 +76,7 @@ Assert-NoRow 'SELECT `Event` FROM `EventMapping` WHERE `Dialog_` = ''InstallProg
 # Plain (non-advertised) shortcuts to pdfnova.exe, each in its own component; the desktop one is
 # gated by INSTALLDESKTOPSHORTCUT, which is secure so the UI choice reaches the
 # elevated install.
-foreach ($entry in @(@('StartMenuShortcut', 'ProgramMenuFolder', 'PdfnovaStartMenuShortcut', ''),
+foreach ($entry in @(@('StartMenuShortcut', 'NovaAppsMenuFolder', 'PdfnovaStartMenuShortcut', ''),
                      @('DesktopShortcut', 'DesktopFolder', 'PdfnovaDesktopShortcut', 'INSTALLDESKTOPSHORTCUT = 1'))) {
   $row = Read-Row ('SELECT `Directory_`, `Target`, `Icon_`, `WkDir`, `Component_` FROM `Shortcut` WHERE `Shortcut` = ''' + $entry[0] + '''') 5
   Assert-Equal $row[0] $entry[1] "$($entry[0]) directory"

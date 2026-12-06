@@ -44,7 +44,9 @@
         <Directory Id="ModelsFolder" Name="models" />
       </Directory>
     </StandardDirectory>
-    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NovaAppsMenuFolder" Name="NovaApps" />
+    </StandardDirectory>
 
     <!-- An upgrade installs where the user put the previous version (written by PhotonovaApp). -->
     <Property Id="INSTALLFOLDER">
@@ -91,7 +93,7 @@
     <ComponentGroup Id="PhotonovaFiles" Directory="INSTALLFOLDER">
       <Component Id="PhotonovaApp" Guid="A6DE41B7-A80F-4C59-A17E-BB68065BF67E">
         <File Id="PhotonovaExe" Source="$(var.BinDir)\photonova.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="PhotoNova"
+          <Shortcut Id="StartMenuShortcut" Directory="NovaAppsMenuFolder" Name="PhotoNova"
               Description="PhotoNova image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="PhotonovaIcon.exe" IconIndex="0" />
         </File>
@@ -154,6 +156,7 @@
         <RegistryValue Root="HKLM" Key="Software\Classes\Applications\photonova.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\photonova.exe" Value="[#PhotonovaExe]" Type="string" />
         <RegistryValue Root="HKLM" Key="Software\PhotoNova" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <RemoveFolder Id="RemoveNovaAppsMenuFolder" Directory="NovaAppsMenuFolder" On="uninstall" />
       </Component>
 
       <Component Id="PhotonovaCli">

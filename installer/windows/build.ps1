@@ -1,8 +1,12 @@
-# Compila el instalador general. Deja "Instalar NovaApps.exe" en -Dist, junto a los MSI.
-#   pwsh installer/windows/build.ps1 -Dist <carpeta de los MSI> [-SinAdministrador]
+# Compila el instalador general: "Instalar NovaApps.exe" en -Dist, con los MSI más recientes de
+# -Msi (por defecto, la misma carpeta) metidos dentro.
+#   pwsh installer/windows/build.ps1 -Dist <salida> [-Msi <carpeta>] [-SinPaquetes] [-SinAdministrador]
+# -SinPaquetes deja el .exe pequeño, que usa los MSI de su carpeta.
 # -SinAdministrador genera una copia para pruebas que no pide permisos (solo útil con --simular).
 param(
     [Parameter(Mandatory)][string]$Dist,
+    [string]$Msi,
+    [switch]$SinPaquetes,
     [switch]$SinAdministrador
 )
 $ErrorActionPreference = 'Stop'
@@ -48,6 +52,33 @@ try {
         /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll `
         (Join-Path $here 'NovaSetup.cs')
     if ($LASTEXITCODE -ne 0) { throw "csc terminó con $LASTEXITCODE" }
+
+    if (-not $SinPaquetes) {
+        # [programa][msi 1]…[msi n][índice: nombre|posición|tamaño][tamaño del índice][marca]
+        if (-not $Msi) { $Msi = $Dist }
+        $packages = Get-ChildItem (Resolve-Path $Msi).Path -Filter '*-windows-x64.msi' |
+            Where-Object Name -match '^(?<id>[a-z]+)-(?<v>\d+(\.\d+){1,3})-windows-x64\.msi$' |
+            Group-Object { $_.Name.Split('-')[0] } |
+            ForEach-Object { $_.Group | Sort-Object { [version]$_.Name.Split('-')[1] } | Select-Object -Last 1 }
+        if (-not $packages) { throw "no hay archivos .msi en $Msi" }
+        $stream = [IO.File]::Open($exe, 'Append', 'Write')
+        try {
+            $index = [Text.StringBuilder]::new()
+            foreach ($package in $packages) {
+                $offset = $stream.Position
+                $source = [IO.File]::OpenRead($package.FullName)
+                try { $source.CopyTo($stream, 1MB) } finally { $source.Dispose() }
+                $null = $index.Append("$($package.Name)|$offset|$($package.Length)`n")
+                Write-Output "  incluido $($package.Name)"
+            }
+            $bytes = [Text.Encoding]::UTF8.GetBytes($index.ToString())
+            $stream.Write($bytes, 0, $bytes.Length)
+            $stream.Write([BitConverter]::GetBytes([long]$bytes.Length), 0, 8)
+            $mark = [Text.Encoding]::ASCII.GetBytes('NOVAAPPS-PAQUETE')
+            $stream.Write($mark, 0, $mark.Length)
+        }
+        finally { $stream.Dispose() }
+    }
     Write-Output "Listo: $exe"
 }
 finally { Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue }
