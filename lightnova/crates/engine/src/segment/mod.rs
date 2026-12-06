@@ -279,6 +279,13 @@ impl Segmenter {
     /// Start downloading the model (on a background thread; see `segment.model.download`).
     /// `Ok(false)` when it is installed or downloading already.
     pub fn start_download(&self, activity: &crate::activity::Activity) -> Result<bool, String> {
+        self.start_download_with(None, activity)
+    }
+
+    /// [`Segmenter::start_download`], with a Hugging Face token the user typed: the download then
+    /// comes from Meta's repository. The token is kept only for as long as the download runs. It
+    /// deliberately has no command, so it never reaches a journal, a macro or an agent.
+    pub fn start_download_with(&self, token: Option<&str>, activity: &crate::activity::Activity) -> Result<bool, String> {
         if !Self::AVAILABLE {
             return Err("AI masks are not available in this build".into());
         }
@@ -288,15 +295,18 @@ impl Segmenter {
         }
         #[cfg(feature = "sam")]
         {
-            let mirrors = self.mirrors();
+            let (mirrors, options) = match token.map(str::trim).filter(|t| !t.is_empty()) {
+                Some(t) => lightnova_segment::fetch::hugging_face(t),
+                None => (self.mirrors(), lightnova_segment::fetch::options()),
+            };
             if mirrors.is_empty() {
                 return Err(lightnova_segment::fetch::no_mirrors_message());
             }
-            self.download.start(lightnova_segment::fetch::SAM3_FILES, mirrors, dir, lightnova_segment::fetch::options(), activity, "SAM 3")
+            self.download.start(lightnova_segment::fetch::SAM3_FILES, mirrors, dir, options, activity, "SAM 3")
         }
         #[cfg(not(feature = "sam"))]
         {
-            let _ = (dir, activity);
+            let _ = (dir, activity, token);
             Ok(false)
         }
     }

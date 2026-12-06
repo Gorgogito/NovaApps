@@ -2657,6 +2657,10 @@ certificate	SHA-256 digest	Impronta SHA-256
 	The document is long: only pages {pages} were consulted.	Il documento è lungo: sono state consultate solo le pagine {pages}.
 	The model could not answer: {m}	Il modello non è riuscito a rispondere: {m}
 	The model is thinking… the first answer takes longer.	Il modello sta pensando… la prima risposta richiede più tempo.
+	Suggest a description (local AI)	Suggerisci una descrizione (IA locale)
+	Use this description	Usa questa descrizione
+	Check it against the figure: the model can be wrong.	Confrontala con la figura: il modello può sbagliare.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama non ha modelli che vedono le immagini. Installane uno, per esempio: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Queste pagine non hanno testo. Le pagine scansionate richiedono prima il riconoscimento del testo (OCR).
 	Translate text	Traduci il testo
 	Try again	Riprova

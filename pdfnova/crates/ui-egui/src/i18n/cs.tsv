@@ -2514,6 +2514,10 @@ animation effects	Off	Vypnuto
 	Reading page {i} of {n}…	Čtení stránky {i} z {n}…
 	Working on part {i} of {n}…	Zpracování části {i} z {n}…
 	The model is thinking… the first answer takes longer.	Model přemýšlí… první odpověď trvá déle.
+	Suggest a description (local AI)	Navrhnout popis (místní AI)
+	Use this description	Použít tento popis
+	Check it against the figure: the model can be wrong.	Porovnejte ho s obrázkem: model se může mýlit.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama nemá žádný model, který vidí obrázky. Nainstalujte ho, například: ollama pull qwen3-vl:8b
 	Summarize document	Shrnout dokument
 	Send question	Odeslat otázku
 	Translate text	Přeložit text

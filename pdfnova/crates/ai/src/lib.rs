@@ -5,6 +5,8 @@
 //! redirects are refused, and Ollama's cloud models (which forward the text to a server) are
 //! never offered. Nothing here runs until the user asks for it.
 //!
+//! Pictures can be described too, for alternate text ([`describe`]).
+//!
 //! The input is the text of each page, already extracted by the caller. It is untrusted: the model
 //! is told to treat it as data, and has no tools it could be talked into using.
 
@@ -13,5 +15,5 @@
 mod ollama;
 mod tasks;
 
-pub use ollama::{Model, Ollama, default_model};
-pub use tasks::{Language, Outcome, Task, TaskError, cited_pages, run};
+pub use ollama::{Model, Ollama, default_model, vision_model};
+pub use tasks::{Language, Outcome, Task, TaskError, cited_pages, describe, run};

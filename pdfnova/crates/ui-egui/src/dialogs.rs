@@ -29,6 +29,10 @@ fn dialogs(app: &mut PdfNovaApp, ctx: &egui::Context) {
     if app.dialog != Some(Dialog::Assistant) {
         app.assistant.cancel();
     }
+    #[cfg(not(target_arch = "wasm32"))]
+    if app.dialog != Some(Dialog::AltText) {
+        app.alt_ai.forget();
+    }
     let Some(dialog) = app.dialog else {
         app.props_draft = None;
         app.view_draft = None;

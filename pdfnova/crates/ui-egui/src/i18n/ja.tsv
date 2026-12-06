@@ -2446,6 +2446,10 @@ animation effects	Off	オフ
 	The document is long: only pages {pages} were consulted.	文書が長いため、{pages} ページのみを参照しました。
 	The model could not answer: {m}	モデルが回答できませんでした: {m}
 	The model is thinking… the first answer takes longer.	モデルが考えています… 最初の回答には時間がかかります。
+	Suggest a description (local AI)	説明を提案（ローカル AI）
+	Use this description	この説明を使う
+	Check it against the figure: the model can be wrong.	図と照らし合わせてください。モデルは間違えることがあります。
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama に画像を認識できるモデルがありません。インストールしてください。例: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	これらのページにはテキストがありません。スキャンしたページは先に文字認識 (OCR) が必要です。
 	Translate text	テキストを翻訳
 	Try again	再試行

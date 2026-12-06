@@ -102,6 +102,16 @@ Agents and scripts use the same commands (control channel, `lightnova-cli mcp --
 explicit `acknowledged`: pass it only after the user agreed to the download and the licence),
 `segment.model.cancel`.
 
+### With your Hugging Face token
+
+Meta restricts the model on Hugging Face. In the same dialog you can download it from there with
+your own account: accept the SAM License at <https://huggingface.co/facebook/sam3> (Meta approves
+each request), create a **read** token at <https://huggingface.co/settings/tokens>, paste it in
+**Hugging Face token** and press **Download**. The token is held in memory only: it is never saved,
+has no command (so it reaches no journal, macro or agent), and is sent over https to huggingface.co
+alone, not to your other mirrors or to the storage host it redirects to. To resume after quitting,
+paste it again.
+
 ### Download locations
 
 The model is fetched from an ordered list of mirrors: base URLs where `<base>/model.safetensors`,

@@ -2451,6 +2451,10 @@ animation effects	Off	Izklopljeni
 	The document is long: only pages {pages} were consulted.	Dokument je dolg: pregledane so bile le strani {pages}.
 	The model could not answer: {m}	Model ni mogel odgovoriti: {m}
 	The model is thinking… the first answer takes longer.	Model razmišlja… prvi odgovor traja dlje.
+	Suggest a description (local AI)	Predlagaj opis (lokalna UI)
+	Use this description	Uporabi ta opis
+	Check it against the figure: the model can be wrong.	Primerjajte s sliko: model se lahko zmoti.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama nima modela, ki vidi slike. Namestite ga, na primer: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Te strani nimajo besedila. Optično prebrane strani najprej potrebujejo prepoznavanje besedila (OCR).
 	Translate text	Prevedi besedilo
 	Try again	Poskusi znova

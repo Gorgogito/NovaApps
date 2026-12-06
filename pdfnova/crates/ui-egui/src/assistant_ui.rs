@@ -423,7 +423,7 @@ mod tests {
 
     #[test]
     fn translation_prefers_the_careful_model() {
-        let models: Vec<Model> = ["llama3.1:latest", "qwen3-vl:8b"].iter().map(|n| Model { name: (*n).into() }).collect();
+        let models: Vec<Model> = ["llama3.1:latest", "qwen3-vl:8b"].iter().map(|n| Model { name: (*n).into(), vision: false }).collect();
         assert_eq!(default_for(Tab::Summary, &models).map(|m| m.name.as_str()), Some("llama3.1:latest"));
         assert_eq!(default_for(Tab::Translate, &models).map(|m| m.name.as_str()), Some("qwen3-vl:8b"));
         assert!(default_for(Tab::Translate, &[]).is_none());

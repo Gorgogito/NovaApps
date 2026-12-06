@@ -2410,6 +2410,10 @@ animation effects	Off	关
 	The document is long: only pages {pages} were consulted.	文档较长：仅查阅了第 {pages} 页。
 	The model could not answer: {m}	模型无法回答：{m}
 	The model is thinking… the first answer takes longer.	模型正在思考…第一次回答耗时较长。
+	Suggest a description (local AI)	建议描述（本地 AI）
+	Use this description	使用此描述
+	Check it against the figure: the model can be wrong.	请对照图片检查：模型可能出错。
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama 中没有能识别图片的模型。请安装一个，例如：ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	这些页面没有文字。扫描页面需要先进行文字识别（OCR）。
 	Translate text	翻译文本
 	Try again	重试

@@ -19,6 +19,8 @@ const MAX_LINE: u64 = 1 << 20;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Model {
     pub name: String,
+    /// It can look at pictures.
+    pub vision: bool,
 }
 
 /// The connection to Ollama.
@@ -67,9 +69,25 @@ impl Ollama {
     /// Send one system and one user message; `token` receives the answer as it is written and
     /// returns `false` to stop. Returns the whole answer.
     pub(crate) fn chat(&self, model: &str, system: &str, user: &str, token: &mut dyn FnMut(&str) -> bool) -> Result<String, TaskError> {
+        self.send(model, system, json!({"role": "user", "content": user}), token)
+    }
+
+    /// [`Ollama::chat`] with a picture (base64 of an image file) beside the user's message.
+    pub(crate) fn chat_about_picture(
+        &self,
+        model: &str,
+        system: &str,
+        user: &str,
+        picture: &str,
+        token: &mut dyn FnMut(&str) -> bool,
+    ) -> Result<String, TaskError> {
+        self.send(model, system, json!({"role": "user", "content": user, "images": [picture]}), token)
+    }
+
+    fn send(&self, model: &str, system: &str, message: Value, token: &mut dyn FnMut(&str) -> bool) -> Result<String, TaskError> {
         let request = json!({
             "model": model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": [{"role": "system", "content": system}, message],
             "stream": true,
             "options": {"num_ctx": CONTEXT_TOKENS, "temperature": 0.2},
         });
@@ -131,12 +149,20 @@ fn local_models(value: &Value) -> Vec<Model> {
             let chats = m.get("capabilities").and_then(Value::as_array).is_none_or(|c| c.iter().any(|v| v == "completion"));
             !remote && chats
         })
-        .filter_map(|m| m.get("name").and_then(Value::as_str))
-        .filter(|name| !name.ends_with("-cloud") && !name.ends_with(":cloud"))
-        .map(|name| Model { name: name.to_string() })
+        .filter_map(|m| {
+            let name = m.get("name").and_then(Value::as_str)?;
+            let vision = m.get("capabilities").and_then(Value::as_array).is_some_and(|c| c.iter().any(|v| v == "vision"));
+            Some(Model { name: name.to_string(), vision })
+        })
+        .filter(|m| !m.name.ends_with("-cloud") && !m.name.ends_with(":cloud"))
         .collect();
     models.sort_by(|a, b| a.name.cmp(&b.name));
     models
+}
+
+/// The model to describe pictures with: a Qwen vision model if there is one, else any that sees.
+pub fn vision_model(models: &[Model]) -> Option<&Model> {
+    models.iter().find(|m| m.vision && m.name.starts_with("qwen3")).or_else(|| models.iter().find(|m| m.vision))
 }
 
 /// The model to start with: the first family in order of preference that is installed.
@@ -161,6 +187,13 @@ mod tests {
             {"name": "nomic-embed-text:latest", "capabilities": ["embedding"]},
             {"name": "llama3.1:latest"},
         ]});
+        assert!(vision_model(&local_models(&tags)).is_none());
+        let seeing = json!({"models": [
+            {"name": "llava:7b", "capabilities": ["completion", "vision"]},
+            {"name": "qwen3-vl:8b", "capabilities": ["completion", "vision"]},
+            {"name": "qwen3-vl:cloud", "capabilities": ["completion", "vision"]},
+        ]});
+        assert_eq!(vision_model(&local_models(&seeing)).map(|m| m.name.as_str()), Some("qwen3-vl:8b"));
         let names: Vec<String> = local_models(&tags).into_iter().map(|m| m.name).collect();
         assert_eq!(names, ["llama3.1:latest", "qwen2.5:3b"]);
         assert_eq!(default_model(&local_models(&tags)).map(|m| m.name.as_str()), Some("llama3.1:latest"));

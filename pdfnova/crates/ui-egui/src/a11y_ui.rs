@@ -529,34 +529,37 @@ impl std::fmt::Debug for AltDraft {
 
 /// Render a figure's area for the dialog, at the preview pane's device resolution.
 fn figure_picture(ctx: &egui::Context, doc: &pdfnova_engine::Document, f: &pdfnova_engine::a11y::Figure) -> Option<egui::TextureHandle> {
+    let ppp = ctx.pixels_per_point().max(1.0);
+    let request = figure_request(doc, f, |w, h| ((380.0 * ppp) / w).min((220.0 * ppp) / h).clamp(0.05, 32.0))?;
+    let config = pdfnova_render::RenderConfig { password: doc.password.as_deref().map(std::sync::Arc::from), ..Default::default() };
+    let mut r = pdfnova_render::PageRenderer::new(doc.bytes.clone(), config);
+    let out = r.render(request);
+    if out.error.is_some() || out.width == 0 {
+        return None;
+    }
+    let img = egui::ColorImage::from_rgba_premultiplied([out.width as usize, out.height as usize], &out.rgba);
+    Some(ctx.load_texture("alt-figure", img, egui::TextureOptions::LINEAR))
+}
+
+/// The part of the page a figure is drawn on, at the scale `scale` picks for its size.
+fn figure_request(
+    doc: &pdfnova_engine::Document,
+    f: &pdfnova_engine::a11y::Figure,
+    scale: impl FnOnce(f32, f32) -> f32,
+) -> Option<pdfnova_render::RenderRequest> {
     let (page, b) = (f.page?, f.bbox?);
     let info = doc.info.pages.get(page)?;
     let (u, v) = (info.user_to_view(b[0] as f32, b[1] as f32), info.user_to_view(b[2] as f32, b[3] as f32));
     let (x0, y0, x1, y1) = (u[0].min(v[0]), u[1].min(v[1]), u[0].max(v[0]), u[1].max(v[1]));
     let (w, h) = ((x1 - x0).max(1.0), (y1 - y0).max(1.0));
-    let ppp = ctx.pixels_per_point().max(1.0);
-    let scale = ((380.0 * ppp) / w).min((220.0 * ppp) / h).clamp(0.05, 32.0);
+    let scale = scale(w, h);
     let tile = pdfnova_render::Tile {
         x: (x0 * scale).floor().max(0.0) as u32,
         y: (y0 * scale).floor().max(0.0) as u32,
         w: (w * scale).ceil().max(1.0) as u32,
         h: (h * scale).ceil().max(1.0) as u32,
     };
-    let config = pdfnova_render::RenderConfig { password: doc.password.as_deref().map(std::sync::Arc::from), ..Default::default() };
-    let mut r = pdfnova_render::PageRenderer::new(doc.bytes.clone(), config);
-    let out = r.render(pdfnova_render::RenderRequest {
-        page,
-        kind: pdfnova_render::RequestKind::Pixels,
-        tile: Some(tile),
-        scale,
-        tag: 0,
-        preview: false,
-    });
-    if out.error.is_some() || out.width == 0 {
-        return None;
-    }
-    let img = egui::ColorImage::from_rgba_premultiplied([out.width as usize, out.height as usize], &out.rgba);
-    Some(ctx.load_texture("alt-figure", img, egui::TextureOptions::LINEAR))
+    Some(pdfnova_render::RenderRequest { page, kind: pdfnova_render::RequestKind::Pixels, tile: Some(tile), scale, tag: 0, preview: false })
 }
 
 pub(crate) fn alt_body(ui: &mut egui::Ui, app: &mut PdfNovaApp, t: &Tokens) -> (bool, bool) {
@@ -607,6 +610,18 @@ pub(crate) fn alt_body(ui: &mut egui::Ui, app: &mut PdfNovaApp, t: &Tokens) -> (
         ui.add(crate::widgets::block(&mut d.texts[i]).desired_rows(3).desired_width(380.0).hint_text(tl!("Describe the figure"))).labelled_by(l.id);
     });
     ui.add(widgets::checkbox(&mut d.decorative[i], tl!("Decorative figure")));
+    #[cfg(not(target_arch = "wasm32"))]
+    if let (Some(id), Some(doc)) = (d.doc, doc) {
+        let figure = &d.figures[i];
+        let enabled = !d.decorative[i] && figure.bbox.is_some() && figure.page.is_some();
+        let taken = app.alt_ai.show(ui, (id, figure.obj.num), enabled, || {
+            let request = figure_request(doc, figure, crate::alt_ai::picture_scale)?;
+            Some(crate::alt_ai::Picture { source: doc.export_source(), request })
+        });
+        if let Some(text) = taken {
+            d.texts[i] = text;
+        }
+    }
     ui.add_space(10.0);
     let (mut save, mut cancel) = (false, false);
     ui.horizontal(|ui| {

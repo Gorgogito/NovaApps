@@ -2444,6 +2444,10 @@ animation effects	Off	Өшірулі
 	The document is long: only pages {pages} were consulted.	Құжат ұзын: тек {pages} беттері қаралды.
 	The model could not answer: {m}	Модель жауап бере алмады: {m}
 	The model is thinking… the first answer takes longer.	Модель ойлануда… алғашқы жауап ұзағырақ күттіреді.
+	Suggest a description (local AI)	Сипаттама ұсыну (жергілікті ЖИ)
+	Use this description	Осы сипаттаманы қолдану
+	Check it against the figure: the model can be wrong.	Суретпен салыстырыңыз: модель қателесуі мүмкін.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama-да суреттерді көретін модель жоқ. Біреуін орнатыңыз, мысалы: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Бұл беттерде мәтін жоқ. Сканерленген беттерге алдымен мәтінді тану (OCR) қажет.
 	Translate text	Мәтінді аудару
 	Try again	Қайталау

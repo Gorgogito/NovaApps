@@ -182,7 +182,85 @@ fn union(a: Option<[f64; 4]>, b: [f64; 4]) -> [f64; 4] {
     }
 }
 
-/// Where the marked content `ids` is drawn on a page (images, forms and paths).
+/// The text position, for the approximate place of the text a figure draws (labels, captions).
+#[derive(Clone, Copy)]
+struct TextState {
+    matrix: Matrix,
+    line: Matrix,
+    size: f64,
+    leading: f64,
+}
+
+impl Default for TextState {
+    fn default() -> Self {
+        Self { matrix: Matrix::IDENTITY, line: Matrix::IDENTITY, size: 0.0, leading: 0.0 }
+    }
+}
+
+impl TextState {
+    fn next_line(&mut self, x: f64, y: f64) {
+        self.line = Matrix::translate(x, y).then(&self.line);
+        self.matrix = self.line;
+    }
+
+    /// Apply a text operator. Returns the box, in text space under `matrix`, of what it shows.
+    /// Widths are taken as half an em a byte: no font is read.
+    fn apply(&mut self, op: &pdfnova_content::Op) -> Option<[f64; 4]> {
+        let number = |k: usize| op.operands.get(k).and_then(Object::as_f64).unwrap_or(0.0);
+        let glyphs = |o: &Object| o.as_string().map_or(0.0, |s| s.bytes.len() as f64 * 0.5);
+        let ems = match op.op.as_slice() {
+            b"BT" => {
+                (self.matrix, self.line) = (Matrix::IDENTITY, Matrix::IDENTITY);
+                return None;
+            }
+            b"Tf" => {
+                self.size = number(1);
+                return None;
+            }
+            b"TL" => {
+                self.leading = number(0);
+                return None;
+            }
+            b"Tm" => {
+                if let Some(m) = Matrix::from_operands(&op.operands) {
+                    (self.matrix, self.line) = (m, m);
+                }
+                return None;
+            }
+            b"Td" => {
+                self.next_line(number(0), number(1));
+                return None;
+            }
+            b"TD" => {
+                self.leading = -number(1);
+                self.next_line(number(0), number(1));
+                return None;
+            }
+            b"T*" => {
+                self.next_line(0.0, -self.leading);
+                return None;
+            }
+            b"Tj" => op.operands.first().map_or(0.0, glyphs),
+            b"'" | b"\"" => {
+                self.next_line(0.0, -self.leading);
+                op.operands.last().map_or(0.0, glyphs)
+            }
+            b"TJ" => op.operands.first().and_then(Object::as_array).map_or(0.0, |items| {
+                items.iter().map(|o| o.as_f64().map_or_else(|| glyphs(o), |kern| -kern / 1000.0)).sum()
+            }),
+            _ => return None,
+        };
+        let width = ems * self.size;
+        if !width.is_finite() || width <= 0.0 {
+            return None;
+        }
+        let shown = self.matrix.bbox([0.0, -0.25 * self.size, width, 0.8 * self.size]);
+        self.matrix = Matrix::translate(width, 0.0).then(&self.matrix);
+        Some(shown)
+    }
+}
+
+/// Where the marked content `ids` is drawn on a page (images, forms, paths and, roughly, text).
 fn content_bbox(doc: &Document, page: &Dict, ids: &HashSet<i64>) -> Option<[f64; 4]> {
     let res = page.get(b"Resources").map(|r| doc.resolve(r)).and_then(|r| r.as_dict().cloned()).unwrap_or_default();
     let xobjects = res.get(b"XObject").map(|x| doc.resolve(x)).and_then(|x| x.as_dict().cloned()).unwrap_or_default();
@@ -191,6 +269,7 @@ fn content_bbox(doc: &Document, page: &Dict, ids: &HashSet<i64>) -> Option<[f64;
     let mut marks: Vec<bool> = Vec::new();
     let mut bbox = None;
     let mut path: Vec<(f64, f64)> = Vec::new();
+    let mut text = TextState::default();
     for op in pdfnova_content::parse(&page_content(doc, page)).ops {
         let inside = marks.iter().any(|m| *m);
         let top = ctm.last().copied().unwrap_or(Matrix([1.0, 0.0, 0.0, 1.0, 0.0, 0.0]));
@@ -254,7 +333,13 @@ fn content_bbox(doc: &Document, page: &Dict, ids: &HashSet<i64>) -> Option<[f64;
                 bbox = Some(union(bbox, unit));
             }
             b"BI" if inside => bbox = Some(union(bbox, top.bbox([0.0, 0.0, 1.0, 1.0]))),
-            _ => {}
+            _ => {
+                if let Some(shown) = text.apply(&op)
+                    && inside
+                {
+                    bbox = Some(union(bbox, top.bbox(shown)));
+                }
+            }
         }
     }
     bbox

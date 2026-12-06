@@ -338,6 +338,8 @@ impl QuitPrompt {
 
 pub struct LightnovaApp {
     pub(crate) model_setup: model_setup::Pending,
+    /// The Hugging Face token typed in the SAM 3 dialog. Held in memory only, never saved.
+    pub(crate) sam_token: String,
     /// Per-catalog-revision caches of library-wide results the panels show every frame
     /// (expensive on big libraries).
     pub caches: Caches,
@@ -557,6 +559,7 @@ impl LightnovaApp {
             library_problem: None,
             activity_expanded: false,
             model_setup: Default::default(),
+            sam_token: String::new(),
         }
     }
 

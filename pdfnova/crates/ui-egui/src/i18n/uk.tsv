@@ -2468,6 +2468,10 @@ animation effects	Off	Вимкнено
 	The document is long: only pages {pages} were consulted.	Документ довгий: переглянуто лише сторінки {pages}.
 	The model could not answer: {m}	Модель не змогла відповісти: {m}
 	The model is thinking… the first answer takes longer.	Модель думає… перша відповідь триває довше.
+	Suggest a description (local AI)	Запропонувати опис (локальний ШІ)
+	Use this description	Використати цей опис
+	Check it against the figure: the model can be wrong.	Порівняйте з рисунком: модель може помилятися.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	В Ollama немає моделі, яка бачить зображення. Установіть її, наприклад: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	На цих сторінках немає тексту. Сканованим сторінкам спершу потрібне розпізнавання тексту (OCR).
 	Translate text	Перекласти текст
 	Try again	Спробувати знову

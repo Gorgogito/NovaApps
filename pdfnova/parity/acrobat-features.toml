@@ -9017,11 +9017,11 @@ title = "Suggest alternate text via an AI provider"
 area = "M"
 tier = "P2"
 milestone = "M13"
-status = "planned"
+status = "partial"
 commands = []
 tools = []
-evidence = []
-notes = "optional provider; off by default"
+evidence = ["crates/ui-egui/src/alt_ai.rs::a_suggested_description_is_shown_and_taken_only_on_request"]
+notes = "Set Alternate Text suggests a description with a local Ollama vision model, taken only on request; no automation tool yet"
 
 [[feature]]
 id = "a11y.set-language"

@@ -599,6 +599,26 @@ fn figures_are_listed_with_their_alt_text_and_place() {
 }
 
 #[test]
+fn a_figures_place_includes_its_labels() {
+    let doc = pdf(
+        &[
+            "<< /Type /Catalog /Pages 2 0 R /MarkInfo << /Marked true >> /StructTreeRoot 5 0 R >>".into(),
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>".into(),
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /StructParents 0 >>".into(),
+            // A bar with a title above it and a label below; text outside the figure doesn't count.
+            stream(
+                "BT /F1 10 Tf 1 0 0 1 0 5 Tm (outside) Tj ET /Figure << /MCID 0 >> BDC 50 50 20 30 re f \
+                 BT /F1 10 Tf 40 100 Td (Sales) Tj 0 -65 Td [(Ja) -500 (n)] TJ ET EMC",
+            ),
+            "<< /Type /StructTreeRoot /K 6 0 R >>".into(),
+            "<< /Type /StructElem /S /Figure /P 5 0 R /Pg 3 0 R /K 0 >>".into(),
+        ],
+        "",
+    );
+    assert_eq!(figures(&doc)[0].bbox, Some([40.0, 32.5, 70.0, 108.0]));
+}
+
+#[test]
 fn tag_content_lists_direct_marked_content() {
     let doc = figures_doc();
     let tags = tags(&doc);

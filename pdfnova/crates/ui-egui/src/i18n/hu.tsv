@@ -2445,6 +2445,10 @@ animation effects	Off	Ki
 	The document is long: only pages {pages} were consulted.	A dokumentum hosszú: csak a(z) {pages}. oldalakat vettük figyelembe.
 	The model could not answer: {m}	A modell nem tudott válaszolni: {m}
 	The model is thinking… the first answer takes longer.	A modell gondolkodik… az első válasz tovább tart.
+	Suggest a description (local AI)	Leírás javaslata (helyi MI)
+	Use this description	Leírás használata
+	Check it against the figure: the model can be wrong.	Vesse össze az ábrával: a modell tévedhet.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Az Ollamában nincs képeket látó modell. Telepítsen egyet, például: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Ezeken az oldalakon nincs szöveg. A beolvasott oldalakhoz előbb szövegfelismerés (OCR) kell.
 	Translate text	Szöveg lefordítása
 	Try again	Újra

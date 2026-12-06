@@ -41,6 +41,15 @@ pub const SAM3_WEIGHTS_SIZE: u64 = 3_439_938_512;
 // "https://<cdn-host>/models/sam3/<revision>" — the files there must match `SAM3_FILES`.
 pub const DEFAULT_MIRRORS: &[&str] = &[];
 
+/// Meta's own repository. It is gated, so it is used only with a token the user provides.
+pub const HUGGING_FACE: &str = "https://huggingface.co/facebook/sam3/resolve/main";
+
+/// The mirrors and settings for downloading with the user's Hugging Face token. The token goes to
+/// Hugging Face alone: the user's other mirrors are left out, so none of them can see it.
+pub fn hugging_face(token: &str) -> (Vec<String>, Options) {
+    (vec![HUGGING_FACE.to_string()], Options { token: Some(Secret::new(token.trim())), ..Options::default() })
+}
+
 /// Environment variable with extra mirrors (base URLs separated by commas, spaces or newlines),
 /// tried before the defaults.
 pub const MIRRORS_ENV: &str = "LIGHTNOVA_SAM3_MIRRORS";
@@ -75,5 +84,13 @@ mod tests {
         let m = mirrors(Some("https://a.example/x/"), Some(Path::new("/nonexistent/mirrors.txt")));
         assert_eq!(m.len(), 1 + DEFAULT_MIRRORS.len());
         assert!(no_mirrors_message().contains(MIRRORS_ENV));
+    }
+
+    #[test]
+    fn a_typed_token_goes_to_hugging_face_alone_and_is_not_printed() {
+        let (mirrors, options) = hugging_face("  hf_secreto  ");
+        assert_eq!(mirrors, [HUGGING_FACE]);
+        assert!(options.token.is_some() && options.token_env.is_none());
+        assert!(!format!("{options:?}").contains("secreto"));
     }
 }

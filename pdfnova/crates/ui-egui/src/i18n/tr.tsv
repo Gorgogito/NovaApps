@@ -2442,6 +2442,10 @@ animation effects	Off	Kapalı
 	The document is long: only pages {pages} were consulted.	Belge uzun: yalnızca {pages} numaralı sayfalara bakıldı.
 	The model could not answer: {m}	Model yanıt veremedi: {m}
 	The model is thinking… the first answer takes longer.	Model düşünüyor… ilk yanıt daha uzun sürer.
+	Suggest a description (local AI)	Açıklama öner (yerel yapay zekâ)
+	Use this description	Bu açıklamayı kullan
+	Check it against the figure: the model can be wrong.	Şekille karşılaştırın: model yanılabilir.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama'da görüntüleri görebilen bir model yok. Bir tane kurun, örneğin: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Bu sayfalarda metin yok. Taranmış sayfalara önce metin tanıma (OCR) gerekir.
 	Translate text	Metni çevir
 	Try again	Yeniden dene

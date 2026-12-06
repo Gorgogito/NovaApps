@@ -1321,7 +1321,7 @@ pub fn show(app: &mut LightnovaApp, ctx: &egui::Context) {
                 let sam = &app.session.segmenter;
                 let (sam_installed, sam_running, sam_failed) = (sam.installed(), sam.download_status().running, sam.download_status().error.is_some());
                 // no download location in this build: nothing to offer but the manual install
-                let sam_nowhere = sam_by_hand(sam);
+                let sam_nowhere = sam_by_hand(sam) && app.sam_token.trim().is_empty();
                 let cancel = match &dlg {
                     Dialog::SamModel { .. } if sam_running || sam_installed || sam_nowhere => "Close",
                     Dialog::SamModel { .. } => "Not Now",
@@ -1625,6 +1625,7 @@ fn sam_model_body(app: &mut LightnovaApp, ui: &mut egui::Ui, error: Option<&str>
     let seg = &app.session.segmenter;
     let d = seg.download_status();
     if seg.installed() {
+        app.sam_token.clear();
         ui.label(crate::i18n::tr("The SAM 3 model is installed: Object and Describe masks are ready."));
         return;
     }
@@ -1663,12 +1664,14 @@ fn sam_model_body(app: &mut LightnovaApp, ui: &mut egui::Ui, error: Option<&str>
         ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
         return;
     }
-    if seg.mirrors().is_empty() {
-        // nothing to download from: say how to install it by hand, with the folder and the guide a click away
-        let dir = seg.dir.clone();
+    let nowhere = seg.mirrors().is_empty();
+    let dir = seg.dir.clone();
+    sam_token_fields(app, ui);
+    if nowhere {
+        // no download location of its own: say how to install it by hand, with the folder and the guide a click away
         ui.label(
             egui::RichText::new(crate::i18n::tr(
-                "This build can't download the model yet. To install it by hand, put model.safetensors, vocab.json and merges.txt from Meta's facebook/sam3 in the folder above: Object and Describe work as soon as they are there.",
+                "By hand: put model.safetensors, vocab.json and merges.txt from Meta's facebook/sam3 in the folder above.",
             ))
             .color(t.text_dim),
         );
@@ -1692,8 +1695,44 @@ fn sam_model_body(app: &mut LightnovaApp, ui: &mut egui::Ui, error: Option<&str>
         });
     }
     if let Some(e) = error.map(str::to_string).or(d.error) {
-        ui.label(egui::RichText::new(format!("{} {e}", crate::i18n::tr("The download didn't work:"))).color(egui::Color32::from_rgb(230, 90, 80)));
+        let red = egui::Color32::from_rgb(230, 90, 80);
+        ui.label(egui::RichText::new(format!("{} {e}", crate::i18n::tr("The download didn't work:"))).color(red));
+        if e.contains("access denied") {
+            ui.label(crate::i18n::tr("Check that Meta approved your request and that the token can read the model."));
+        }
     }
+}
+
+/// Where Meta's licence is accepted and where a Hugging Face token is made.
+const SAM_PAGE: &str = "https://huggingface.co/facebook/sam3";
+const TOKEN_PAGE: &str = "https://huggingface.co/settings/tokens";
+
+/// Downloading from Meta's gated repository with the user's own token.
+fn sam_token_fields(app: &mut LightnovaApp, ui: &mut egui::Ui) {
+    ui.add_space(4.0);
+    ui.label(crate::i18n::tr(
+        "Meta restricts this download: accept its licence on Hugging Face, create a read token and paste it here. The token is not saved.",
+    ));
+    let mut open = None;
+    ui.horizontal_wrapped(|ui| {
+        for (label, url, id) in [("Open the model page", SAM_PAGE, "link:samPage"), ("Create a token", TOKEN_PAGE, "link:samTokenPage")] {
+            let r = ui.link(crate::i18n::tr(label)).on_hover_text(url);
+            crate::widgets::register(ui.ctx(), id, r.rect);
+            if r.clicked() {
+                open = Some(url);
+            }
+        }
+    });
+    if let Some(url) = open
+        && let Err(e) = crate::links::open(app, url)
+    {
+        app.toast(ui.ctx(), e);
+    }
+    ui.horizontal(|ui| {
+        ui.label(crate::i18n::tr("Hugging Face token"));
+        let r = ui.add(egui::TextEdit::singleline(&mut app.sam_token).password(true).desired_width(260.0).hint_text("hf_…"));
+        crate::widgets::register(ui.ctx(), "field:samToken", r.rect);
+    });
 }
 
 /// Runs a command that creates an album and asks the Albums tree to open the folders down to it.
@@ -1738,7 +1777,13 @@ pub fn confirm_dialog(app: &mut LightnovaApp, dlg: &Dialog) -> Result<serde_json
                 }
                 return Ok(serde_json::Value::Null);
             }
-            let r = app.run("segment.model.download", json!({"acknowledged": true}));
+            // A typed token skips the command layer, so it is not journalled.
+            let token = app.sam_token.trim().to_string();
+            let r = if token.is_empty() {
+                app.run("segment.model.download", json!({"acknowledged": true}))
+            } else {
+                app.session.segmenter.start_download_with(Some(&token), &app.session.activity).map(|started| json!({"started": started}))
+            };
             if r.is_ok() {
                 app.ui.sam_downloading = true;
             }

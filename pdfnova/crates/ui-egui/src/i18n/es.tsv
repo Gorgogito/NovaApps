@@ -2581,6 +2581,10 @@ animation effects	Off	Desactivados
 	Reading page {i} of {n}…	Leyendo la página {i} de {n}…
 	Working on part {i} of {n}…	Procesando la parte {i} de {n}…
 	The model is thinking… the first answer takes longer.	El modelo está pensando… la primera respuesta tarda más.
+	Suggest a description (local AI)	Sugerir una descripción (IA local)
+	Use this description	Usar esta descripción
+	Check it against the figure: the model can be wrong.	Compárala con la figura: el modelo puede equivocarse.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama no tiene ningún modelo que vea imágenes. Instala uno, por ejemplo: ollama pull qwen3-vl:8b
 	Summarize document	Resumir el documento
 	Send question	Enviar pregunta
 	Translate text	Traducir el texto

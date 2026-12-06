@@ -2460,6 +2460,10 @@ animation effects	Off	Desativados
 	The document is long: only pages {pages} were consulted.	O documento é longo: só as páginas {pages} foram consultadas.
 	The model could not answer: {m}	O modelo não conseguiu responder: {m}
 	The model is thinking… the first answer takes longer.	O modelo está pensando… a primeira resposta demora mais.
+	Suggest a description (local AI)	Sugerir uma descrição (IA local)
+	Use this description	Usar esta descrição
+	Check it against the figure: the model can be wrong.	Compare com a figura: o modelo pode errar.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	O Ollama não tem nenhum modelo que veja imagens. Instale um, por exemplo: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Estas páginas não têm texto. Páginas digitalizadas precisam antes do reconhecimento de texto (OCR).
 	Translate text	Traduzir o texto
 	Try again	Tentar novamente

@@ -2691,6 +2691,10 @@ theme	Appearance	Išvaizda
 	Reading page {i} of {n}…	Skaitomas puslapis {i} iš {n}…
 	Working on part {i} of {n}…	Apdorojama dalis {i} iš {n}…
 	The model is thinking… the first answer takes longer.	Modelis galvoja… pirmas atsakymas užtrunka ilgiau.
+	Suggest a description (local AI)	Pasiūlyti aprašą (vietinis DI)
+	Use this description	Naudoti šį aprašą
+	Check it against the figure: the model can be wrong.	Palyginkite su paveikslu: modelis gali klysti.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama neturi modelio, kuris matytų paveikslus. Įdiekite, pavyzdžiui: ollama pull qwen3-vl:8b
 	Summarize document	Apibendrinti dokumentą
 	Send question	Siųsti klausimą
 	Translate text	Išversti tekstą

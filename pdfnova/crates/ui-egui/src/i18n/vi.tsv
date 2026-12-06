@@ -2698,6 +2698,10 @@ key	Space	Space
 	The document is long: only pages {pages} were consulted.	Tài liệu dài: chỉ tham khảo các trang {pages}.
 	The model could not answer: {m}	Mô hình không thể trả lời: {m}
 	The model is thinking… the first answer takes longer.	Mô hình đang suy nghĩ… câu trả lời đầu tiên mất nhiều thời gian hơn.
+	Suggest a description (local AI)	Gợi ý mô tả (AI cục bộ)
+	Use this description	Dùng mô tả này
+	Check it against the figure: the model can be wrong.	Hãy đối chiếu với hình: mô hình có thể sai.
+	Ollama has no model that can see pictures. Install one, for example: ollama pull qwen3-vl:8b	Ollama không có mô hình nào xem được ảnh. Hãy cài một mô hình, ví dụ: ollama pull qwen3-vl:8b
 	These pages have no text. Scanned pages need text recognition (OCR) first.	Các trang này không có văn bản. Trang quét cần nhận dạng văn bản (OCR) trước.
 	Translate text	Dịch văn bản
 	Try again	Thử lại
