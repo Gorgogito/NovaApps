@@ -64,6 +64,72 @@ impl TimelineTranscript {
     }
 }
 
+/// The file a session's transcript is kept in: `Song.snova` has `Song.transcript.json` beside it.
+/// The transcript stays out of the session file (it describes the audio as it was heard), so it
+/// travels in a file of its own.
+pub fn sidecar_path(session_path: &str) -> std::path::PathBuf {
+    crate::io::session_file(session_path).with_extension("transcript.json")
+}
+
+impl TimelineTranscript {
+    pub fn to_json(&self) -> serde_json::Value {
+        let lines: Vec<_> = self.lines.iter().map(|l| serde_json::json!({"start": l.start, "end": l.end, "text": l.text})).collect();
+        serde_json::json!({
+            "version": 1, "track": self.track.0, "track_name": self.track_name, "language": self.language,
+            "model": self.model, "rate": self.rate, "lines": lines,
+        })
+    }
+
+    /// The transcript [`to_json`](Self::to_json) wrote; `None` for anything else.
+    pub fn from_json(v: &serde_json::Value) -> Option<TimelineTranscript> {
+        let text = |k: &str| v.get(k).and_then(serde_json::Value::as_str).map(str::to_string);
+        let lines = v
+            .get("lines")?
+            .as_array()?
+            .iter()
+            .map(|l| {
+                Some(Line {
+                    start: l.get("start")?.as_i64()?,
+                    end: l.get("end")?.as_i64()?,
+                    text: l.get("text")?.as_str()?.to_string(),
+                })
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let rate = v.get("rate")?.as_f64().filter(|r| r.is_finite() && *r > 0.0)?;
+        Some(TimelineTranscript {
+            track: TrackId(v.get("track")?.as_u64()?),
+            track_name: text("track_name")?,
+            language: text("language")?,
+            model: text("model")?,
+            rate,
+            lines,
+        })
+    }
+}
+
+impl Engine {
+    /// Keep the transcript beside the saved session (nothing when there is none or the session
+    /// has no file yet: saving writes it then). Failing to write it never fails the caller.
+    pub fn save_transcript(&mut self) {
+        let (Some(t), Some(path)) = (&self.transcript, &self.path) else { return };
+        let body = serde_json::to_vec_pretty(&t.to_json()).unwrap_or_default();
+        if let Err(e) = crate::io::write_file(&sidecar_path(path).to_string_lossy(), &body) {
+            self.message(format!("the transcript was not saved: {e}"));
+        }
+    }
+
+    /// Bring back the transcript saved beside the open session, if it still fits (its track exists).
+    pub fn load_transcript(&mut self) {
+        let Some(path) = &self.path else { return };
+        if cfg!(target_arch = "wasm32") {
+            return;
+        }
+        let Ok(bytes) = crate::io::read_file(sidecar_path(path)) else { return };
+        let t = serde_json::from_slice(&bytes).ok().and_then(|v| TimelineTranscript::from_json(&v));
+        self.transcript = t.filter(|t| self.session().track(t.track).is_some());
+    }
+}
+
 fn srt_time(seconds: f64) -> String {
     let ms = if seconds.is_finite() { (seconds.max(0.0) * 1000.0).round() as u64 } else { 0 };
     format!("{:02}:{:02}:{:02},{:03}", ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60, ms % 1000)
@@ -265,5 +331,39 @@ mod tests {
         assert_eq!(srt_time(3723.0045), "01:02:03,005");
         assert_eq!(srt_time(-1.0), "00:00:00,000");
         assert_eq!(srt_time(f64::NAN), "00:00:00,000");
+    }
+
+    #[test]
+    fn a_transcript_is_kept_beside_the_session_and_comes_back_with_it() {
+        let dir = std::env::temp_dir().join(format!("soundnova-transcript-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("Canción.snova").to_string_lossy().into_owned();
+        let mut e = crate::demo::demo_engine();
+        let track = e.session().tracks.iter().find(|t| t.kind == TrackKind::Audio).map(|t| t.id).unwrap();
+        let t = TimelineTranscript {
+            track,
+            track_name: "Voz".into(),
+            language: "es".into(),
+            model: "whisper-base".into(),
+            rate: 48_000.0,
+            lines: vec![Line { start: 48_000, end: 96_000, text: "Buenos días, ñandú.".into() }],
+        };
+        assert_eq!(TimelineTranscript::from_json(&t.to_json()).as_ref(), Some(&t));
+        assert!(TimelineTranscript::from_json(&serde_json::json!({"lines": 3})).is_none());
+        e.transcript = Some(t.clone());
+        crate::io::save_session(&mut e, &path).unwrap();
+        assert!(sidecar_path(&path).is_file(), "{:?}", sidecar_path(&path));
+        let mut other = Engine::default();
+        crate::io::open_session(&mut other, &path).unwrap();
+        // The demo's tracks keep their ids through a save, so the transcript still fits.
+        assert_eq!(other.transcript.as_ref(), Some(&t));
+        // A transcript of a track that is gone is not brought back.
+        let mut gone = t.clone();
+        gone.track = TrackId(u64::MAX);
+        std::fs::write(sidecar_path(&path), serde_json::to_vec(&gone.to_json()).unwrap()).unwrap();
+        crate::io::open_session(&mut other, &path).unwrap();
+        assert!(other.transcript.is_none());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

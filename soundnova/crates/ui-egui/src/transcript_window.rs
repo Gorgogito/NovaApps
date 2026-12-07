@@ -115,7 +115,10 @@ fn poll(app: &mut SoundApp) {
     let same_session = running.session == app.engine.path;
     app.transcript.running = None;
     match done {
-        Ok(Some(t)) if same_session && app.engine.session().track(t.track).is_some() => app.engine.transcript = Some(t),
+        Ok(Some(t)) if same_session && app.engine.session().track(t.track).is_some() => {
+            app.engine.transcript = Some(t);
+            app.engine.save_transcript();
+        }
         Ok(_) => {}
         Err(e) => app.transcript.error = Some(e),
     }

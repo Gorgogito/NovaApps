@@ -33,6 +33,7 @@ fn run(e: &mut Engine, p: &Value) -> Result<Value> {
     let done = job.run(transcriber.as_ref(), &mut |_, _| true).map_err(|m| EngineError::Io(m.to_string()))?;
     let value = report(&done);
     e.transcript = Some(done);
+    e.save_transcript();
     Ok(value)
 }
 

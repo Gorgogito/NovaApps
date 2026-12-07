@@ -877,6 +877,7 @@ pub fn save_session(e: &mut Engine, path: &str) -> Result<usize> {
     *e.session_mut() = fresh;
     e.path = Some(p.to_string_lossy().into_owned());
     e.mark_clean();
+    e.save_transcript();
     Ok(written)
 }
 
@@ -1112,6 +1113,7 @@ pub fn open_session(e: &mut Engine, path: &str) -> Result<Vec<String>> {
     s.folder = Some(dir);
     e.replace_session(s);
     e.path = Some(path.to_string());
+    e.load_transcript();
     for m in &missing {
         e.message(format!("missing media: {m}"));
     }
