@@ -1,4 +1,4 @@
-//! Select Subject with a trained model (`nova-matte`), when one is installed beside the app.
+//! Select Subject and Select Sky with trained models (`nova-matte`), when one is installed beside the app.
 //! Without one, the callers keep using the classical selector in `photonova-algo`.
 
 use photonova_geom::Rect;
@@ -12,7 +12,18 @@ const FLOOR: u8 = 8;
 /// found nothing it is sure of), or why the model could not run.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn select(sampler: &dyn Sampler, canvas: Rect) -> Option<Result<Option<Region>, String>> {
-    let model = match nova_matte::Matte::shared()? {
+    select_with(nova_matte::Matte::shared(), sampler, canvas)
+}
+
+/// The sky over `canvas` with the sky model; `None` when it is not installed.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn select_sky(sampler: &dyn Sampler, canvas: Rect) -> Option<Result<Option<Region>, String>> {
+    select_with(nova_matte::Matte::shared_of(nova_matte::Kind::Sky), sampler, canvas)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn select_with(model: Option<Result<std::sync::Arc<nova_matte::Matte>, nova_matte::MatteError>>, sampler: &dyn Sampler, canvas: Rect) -> Option<Result<Option<Region>, String>> {
+    let model = match model? {
         Ok(m) => m,
         Err(e) => return Some(Err(e.to_string())),
     };
@@ -27,6 +38,11 @@ pub(crate) fn select(sampler: &dyn Sampler, canvas: Rect) -> Option<Result<Optio
 
 #[cfg(target_arch = "wasm32")]
 pub(crate) fn select(_: &dyn Sampler, _: Rect) -> Option<Result<Option<Region>, String>> {
+    None
+}
+
+#[cfg(target_arch = "wasm32")]
+pub(crate) fn select_sky(_: &dyn Sampler, _: Rect) -> Option<Result<Option<Region>, String>> {
     None
 }
 

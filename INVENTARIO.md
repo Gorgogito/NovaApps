@@ -107,9 +107,9 @@ Hecho desde la fecha de este inventario (la tabla de la sección 1 describe la s
 - **LightNova:** máscara «Personas» (nueva en el panel) con partes reales: piel del rostro y del cuerpo, cejas,
   ojos, labios, dientes, cabello, ropa y lentes, con BiSeNet ResNet-18 (MIT, 53 MB; datos de CelebAMask-HQ solo
   para investigación no comercial). No distingue vello facial ni el iris del resto del ojo.
+- **PhotoNova:** «Seleccionar ▸ Cielo» usa el modelo de cielo (el mismo de LightNova) si está instalado; si no, el método clásico.
 - **SoundNova:** transcripción de voz local (falta probarla con una grabación real).
 - **Instalador general** (`installer/windows`): un solo `Instalar NovaApps.exe` (~710 MB) con los 10 MSI,
   casillas para instalar o desinstalar varias apps, y accesos directos en Inicio ▸ NovaApps. Los modelos de IA (sujeto 170 MB; cielo, personas y partes del rostro 388 MB) van aparte: el instalador los descarga una vez, con SHA-256, a `%ProgramData%\NovaApps\models` y las apps los comparten.
 
-Pendiente: base común de IA local, máscaras «Cielo»/«Personas» de LightNova (heurísticas), quitar fondo
-de FigNova bloquea la interfaz, revisión humana de las traducciones a otros idiomas, firma del instalador.
+Pendiente: base común de IA local, revisión humana de las traducciones a otros idiomas, firma del instalador.

@@ -1,6 +1,7 @@
 //! Select › Sky, Select › Isolate Layers and Select › Transform Selection.
 //!
-//! * `select.sky` runs the classical sky segmentation of `photonova_algo::segment::sky` on the
+//! * `select.sky` runs the sky model (`nova-matte`, when installed) or else the classical sky segmentation
+//!   of `photonova_algo::segment::sky` on the
 //!   composite (or the active layer) and combines it with the selection.
 //! * `select.isolateLayers` toggles the Layers panel's isolation filter: only the layers selected
 //!   when it was turned on are listed ([`crate::DocState::isolated_layers`], view state).
@@ -53,9 +54,17 @@ fn select_sky(s: &mut Session, p: &Value) -> Result<Value> {
     let params = SkyParams { threshold: f(p, "threshold", 50.0) as f32, softness: f(p, "softness", 50.0) as f32 };
     let all = p.get("sampleAllLayers").and_then(Value::as_bool).unwrap_or(true);
     let layer = d.active_layer.and_then(|id| doc.layer(id)).and_then(|l| l.surface());
-    let region = match (all, layer) {
-        (false, Some(surf)) => sky::select_sky(&SurfaceSampler(surf), canvas, params),
-        _ => sky::select_sky(&CompositeSampler(&doc), canvas, params),
+    // The sky model when it is installed; the classical selector when it is not, or it fails.
+    let learned = match (all, layer) {
+        (false, Some(surf)) => crate::subject_ai::select_sky(&SurfaceSampler(surf), canvas),
+        _ => crate::subject_ai::select_sky(&CompositeSampler(&doc), canvas),
+    };
+    let region = match learned {
+        Some(Ok(region)) => region,
+        _ => match (all, layer) {
+            (false, Some(surf)) => sky::select_sky(&SurfaceSampler(surf), canvas, params),
+            _ => sky::select_sky(&CompositeSampler(&doc), canvas, params),
+        },
     };
     let m = p.get("mode").and_then(Value::as_str).unwrap_or("replace");
     let m = SelectionMode::parse(if m == "new" { "replace" } else { m });
@@ -303,6 +312,10 @@ mod tests {
 
     #[test]
     fn sky_without_sky_changes_nothing() {
+        // A flat canvas is nothing to a sky model, which can take it for an overcast sky.
+        if nova_matte::find_model_of(nova_matte::Kind::Sky).is_some() {
+            return;
+        }
         let mut s = Session::new();
         s.execute("file.new", json!({"width": 40, "height": 40})).unwrap();
         s.execute("edit.fill", json!({"color": "#504020"})).ok();

@@ -357,7 +357,7 @@ namespace NovaSetup
             // The AI models are not inside the packages (they are most of the weight): they are downloaded.
             subjectModel.Text = "Descargar el modelo de IA para recortar sujetos (PhotoNova, LightNova y FigNova, " +
                 Megabytes(SubjectModels.Sum(m => m.Size)) + ")";
-            sceneModels.Text = "Descargar los modelos de IA de cielo, personas y partes del rostro (LightNova, " +
+            sceneModels.Text = "Descargar los modelos de IA de cielo, personas y partes del rostro (LightNova y PhotoNova, " +
                 Megabytes(SceneModels.Sum(m => m.Size)) + ")";
             subjectModel.Bounds = new Rectangle(22, 352, 716, 24);
             sceneModels.Bounds = new Rectangle(22, 378, 716, 24);
