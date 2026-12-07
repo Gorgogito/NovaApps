@@ -122,9 +122,9 @@ Write-FontLicences (Join-Path $Stage 'FONT-LICENCES.txt') (Join-Path $Root 'asse
 
 & (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'lightnova.exe') (Join-Path $Stage 'lightnova-cli.exe')
 
-# The subject model, in models\ beside the app (nova-libs/scripts/package-matte-model.ps1).
+# The subject, sky and people models, in models\ beside the app (nova-libs/scripts/package-matte-model.ps1).
 $Models = Join-Path $Stage 'models'
-& (Join-Path $Root '..\nova-libs\scripts\package-matte-model.ps1') -Destination $Models
+& (Join-Path $Root '..\nova-libs\scripts\package-matte-model.ps1') -Destination $Models -SceneModels
 
 # ---- MSI ---------------------------------------------------------------------------------------
 # Extensions must match the WiX tool version (5.0.2, see release.yml). Re-adding is harmless.

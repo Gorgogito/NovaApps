@@ -25,6 +25,9 @@ pub enum MatteKind {
     Glasses,
     /// The main subject, whatever it is (computed here, not stored in files).
     Subject,
+    /// The people, from a model run here. Unlike [`Person`](Self::Person) it only serves the
+    /// People mask: on a landscape or an object it would pick whatever stands out.
+    PersonModel,
 }
 
 /// Segmentation mattes that came with the source: 0..255 alpha planes, each covering the whole
@@ -63,6 +66,11 @@ impl Mattes {
         !self.of(&[MatteKind::Person, MatteKind::Skin, MatteKind::Hair, MatteKind::Teeth, MatteKind::Glasses]).is_empty()
     }
 
+    /// Whether a matte of `kind` is there.
+    pub(crate) fn has(&self, kind: MatteKind) -> bool {
+        self.mattes.iter().any(|(k, _)| *k == kind)
+    }
+
     fn of(&self, kinds: &[MatteKind]) -> Vec<&Image<u8>> {
         self.mattes.iter().filter(|(k, _)| kinds.contains(k)).map(|(_, m)| m).collect()
     }
@@ -95,7 +103,12 @@ impl Mattes {
                 let whole =
                     parts.is_empty() || parts.iter().any(|p| matches!(p.to_ascii_lowercase().as_str(), "person" | "entire person" | "entireperson"));
                 // parts without a matte (lips, clothes, …) keep the heuristic
-                if whole { person() } else { self.of(&wanted) }
+                if whole {
+                    let p = person();
+                    if p.is_empty() { self.of(&[PersonModel]) } else { p }
+                } else {
+                    self.of(&wanted)
+                }
             }
             _ => Vec::new(),
         }

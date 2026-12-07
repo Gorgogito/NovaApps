@@ -6,6 +6,11 @@
 //!
 //! - `birefnet-lite.onnx`: BiRefNet general, Swin-tiny (MIT). Crispest edges; slow on a CPU.
 //! - `isnet-general-use.onnx`: IS-Net general use, from DIS (Apache-2.0). About a second.
+//!
+//! Two more kinds of matte come from their own models, for the apps that mask by scene:
+//!
+//! - [`Kind::Sky`]: `skyseg.onnx` (MIT), the sky of a landscape.
+//! - [`Kind::Person`]: `u2net_human_seg.onnx` (U²-Net, Apache-2.0), the people in a portrait.
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 
@@ -25,15 +30,56 @@ pub struct Spec {
     side: usize,
     mean: [f32; 3],
     deviation: [f32; 3],
-    /// The output is a logit that needs a sigmoid; otherwise it is stretched to `0..=1`.
-    logits: bool,
+    output: Output,
+}
+
+/// What a model's raw output is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Output {
+    /// A logit that needs a sigmoid.
+    Logits,
+    /// Any range, stretched to `0..=1` (the subject is always somewhere in the picture).
+    Stretch,
+    /// Already `0..=1`; an empty picture stays empty (no sky in a portrait).
+    Probability,
+}
+
+/// What a model selects.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    /// The picture's main subject, whatever it is.
+    Subject,
+    /// The sky.
+    Sky,
+    /// The people.
+    Person,
 }
 
 /// The known models, the preferred one first.
 pub const MODELS: &[Spec] = &[
-    Spec { file: "birefnet-lite.onnx", side: 1024, mean: [0.485, 0.456, 0.406], deviation: [0.229, 0.224, 0.225], logits: true },
-    Spec { file: "isnet-general-use.onnx", side: 1024, mean: [0.5, 0.5, 0.5], deviation: [1.0, 1.0, 1.0], logits: false },
+    Spec { file: "birefnet-lite.onnx", side: 1024, mean: [0.485, 0.456, 0.406], deviation: [0.229, 0.224, 0.225], output: Output::Logits },
+    Spec { file: "isnet-general-use.onnx", side: 1024, mean: [0.5, 0.5, 0.5], deviation: [1.0, 1.0, 1.0], output: Output::Stretch },
 ];
+
+/// The sky models.
+const SKY_MODELS: &[Spec] =
+    &[Spec { file: "skyseg.onnx", side: 320, mean: [0.485, 0.456, 0.406], deviation: [0.229, 0.224, 0.225], output: Output::Probability }];
+
+/// The people models. They read a portrait, so on a picture without people they still pick what
+/// stands out.
+const PERSON_MODELS: &[Spec] =
+    &[Spec { file: "u2net_human_seg.onnx", side: 320, mean: [0.485, 0.456, 0.406], deviation: [0.229, 0.224, 0.225], output: Output::Stretch }];
+
+impl Kind {
+    /// The known models of this kind, the preferred one first.
+    pub fn models(self) -> &'static [Spec] {
+        match self {
+            Kind::Subject => MODELS,
+            Kind::Sky => SKY_MODELS,
+            Kind::Person => PERSON_MODELS,
+        }
+    }
+}
 
 #[derive(Debug, thiserror::Error)]
 pub enum MatteError {
@@ -43,18 +89,28 @@ pub enum MatteError {
     Run(String),
 }
 
-/// The first known model in `dir`.
+/// The first known subject model in `dir`.
 pub fn model_in(dir: &Path) -> Option<(PathBuf, Spec)> {
-    MODELS.iter().map(|s| (dir.join(s.file), *s)).find(|(p, _)| p.is_file())
+    model_of_in(Kind::Subject, dir)
 }
 
-/// The installed model: `$NOVA_MODELS`, then `models/` beside the executable.
+/// The first known model of `kind` in `dir`.
+pub fn model_of_in(kind: Kind, dir: &Path) -> Option<(PathBuf, Spec)> {
+    kind.models().iter().map(|s| (dir.join(s.file), *s)).find(|(p, _)| p.is_file())
+}
+
+/// The installed subject model: `$NOVA_MODELS`, then `models/` beside the executable.
 pub fn find_model() -> Option<(PathBuf, Spec)> {
+    find_model_of(Kind::Subject)
+}
+
+/// The installed model of `kind`, looked for where [`find_model`] looks.
+pub fn find_model_of(kind: Kind) -> Option<(PathBuf, Spec)> {
     if let Some(dir) = std::env::var_os("NOVA_MODELS") {
-        return model_in(Path::new(&dir));
+        return model_of_in(kind, Path::new(&dir));
     }
     let exe = std::env::current_exe().ok()?;
-    model_in(&exe.parent()?.join("models"))
+    model_of_in(kind, &exe.parent()?.join("models"))
 }
 
 /// A loaded model.
@@ -71,12 +127,23 @@ impl Matte {
 
     /// The installed model, loaded on first use and kept; `None` when none is installed.
     pub fn shared() -> Option<Result<Arc<Matte>, MatteError>> {
-        static LOADED: Mutex<Option<Arc<Matte>>> = Mutex::new(None);
-        let mut slot = LOADED.lock().unwrap_or_else(|e| e.into_inner());
+        Matte::shared_of(Kind::Subject)
+    }
+
+    /// The installed model of `kind`, loaded on first use and kept; `None` when none is installed.
+    pub fn shared_of(kind: Kind) -> Option<Result<Arc<Matte>, MatteError>> {
+        static LOADED: Mutex<[Option<Arc<Matte>>; 3]> = Mutex::new([None, None, None]);
+        let index = match kind {
+            Kind::Subject => 0,
+            Kind::Sky => 1,
+            Kind::Person => 2,
+        };
+        let mut slots = LOADED.lock().unwrap_or_else(|e| e.into_inner());
+        let slot = slots.get_mut(index)?;
         if let Some(m) = slot.as_ref() {
             return Some(Ok(m.clone()));
         }
-        let (path, spec) = find_model()?;
+        let (path, spec) = find_model_of(kind)?;
         Some(Matte::load(&path, spec).map(|m| {
             let m = Arc::new(m);
             *slot = Some(m.clone());
@@ -100,7 +167,7 @@ impl Matte {
             return Err(MatteError::Run(format!("unexpected output shape {:?}", output.shape())));
         }
         let mut mask: Vec<f32> = output.iter().copied().collect();
-        finish(&mut mask, self.spec.logits);
+        finish(&mut mask, self.spec.output);
         Ok(resize(&mask, side, side, width, height))
     }
 }
@@ -125,12 +192,21 @@ fn prepare(rgb: &[[f32; 3]], width: usize, height: usize, spec: &Spec) -> Vec<f3
 }
 
 /// Turn the model's raw output into coverage in `0..=1`.
-fn finish(mask: &mut [f32], logits: bool) {
-    if logits {
-        for v in mask {
-            *v = 1.0 / (1.0 + (-*v).exp());
+fn finish(mask: &mut [f32], output: Output) {
+    match output {
+        Output::Logits => {
+            for v in mask {
+                *v = 1.0 / (1.0 + (-*v).exp());
+            }
+            return;
         }
-        return;
+        Output::Probability => {
+            for v in mask {
+                *v = v.clamp(0.0, 1.0);
+            }
+            return;
+        }
+        Output::Stretch => {}
     }
     let (low, high) = mask.iter().fold((f32::MAX, f32::MIN), |(l, h), &v| (l.min(v), h.max(v)));
     // A flat answer has no subject to stretch out.
@@ -177,19 +253,26 @@ mod tests {
     #[test]
     fn outputs_become_coverage() {
         let mut stretched = vec![2.0, 4.0, 3.0];
-        finish(&mut stretched, false);
+        finish(&mut stretched, Output::Stretch);
         assert_eq!(stretched, vec![0.0, 1.0, 0.5]);
         let mut flat = vec![0.7; 3];
-        finish(&mut flat, false);
+        finish(&mut flat, Output::Stretch);
         assert_eq!(flat, vec![0.0; 3]);
         let mut logits = vec![0.0, 40.0, -40.0];
-        finish(&mut logits, true);
+        finish(&mut logits, Output::Logits);
         assert_eq!(logits.iter().map(|v| (v * 100.0).round()).collect::<Vec<_>>(), vec![50.0, 100.0, 0.0]);
+        // Probabilities are kept, so a picture without sky stays empty.
+        let mut sky = vec![0.0, 0.001, 0.5, 1.2];
+        finish(&mut sky, Output::Probability);
+        assert_eq!(sky, vec![0.0, 0.001, 0.5, 1.0]);
     }
 
     #[test]
     fn only_known_model_files_are_found() {
         assert!(model_in(Path::new("no-such-folder")).is_none());
         assert_eq!(MODELS.iter().map(|m| m.file).collect::<Vec<_>>(), ["birefnet-lite.onnx", "isnet-general-use.onnx"]);
+        assert_eq!(Kind::Sky.models().iter().map(|m| m.file).collect::<Vec<_>>(), ["skyseg.onnx"]);
+        assert_eq!(Kind::Person.models().iter().map(|m| m.file).collect::<Vec<_>>(), ["u2net_human_seg.onnx"]);
+        assert!(model_of_in(Kind::Sky, Path::new("no-such-folder")).is_none());
     }
 }
