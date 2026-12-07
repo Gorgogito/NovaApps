@@ -32,4 +32,5 @@ serde_json = { workspace = true }
 toml = "1"
 
 [dev-dependencies]
+nova-matte = { workspace = true }
 wat = { workspace = true }

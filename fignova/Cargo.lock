@@ -1706,6 +1706,7 @@ dependencies = [
  "fignova-text",
  "image",
  "log",
+ "nova-matte",
  "serde",
  "serde_json",
  "toml",

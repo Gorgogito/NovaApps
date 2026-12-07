@@ -175,8 +175,22 @@ fn save_preset(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// Replace each image fill's picture with a copy whose background is transparent, using the
 /// local subject model (`nova-matte`). The original picture stays in the file for undo.
-fn remove_background(s: &mut Session, p: &Value) -> Result<Value> {
+/// The pictures `image.removeBackground` would cut out for `p`: each hash with its encoded bytes.
+/// The UI cuts them out off its main thread ([`cut_out`]) and then runs the command with `cutouts`.
+pub fn background_sources(s: &Session, p: &Value) -> Result<Vec<(String, Vec<u8>)>> {
     let cmd = "image.removeBackground";
+    let (_, hashes) = background_targets(cmd, s, p)?;
+    let doc = s.doc()?;
+    hashes
+        .into_iter()
+        .map(|hash| {
+            let data = doc.images.get(&hash).ok_or_else(|| bad(cmd, "the picture is missing from the file"))?;
+            Ok((hash, data.bytes.to_vec()))
+        })
+        .collect()
+}
+
+fn background_targets(cmd: &str, s: &Session, p: &Value) -> Result<(Vec<fignova_doc::NodeId>, std::collections::BTreeSet<String>)> {
     let ids = req_targets(cmd, s, p)?;
     let mut hashes = std::collections::BTreeSet::new();
     let doc = s.doc()?;
@@ -190,9 +204,24 @@ fn remove_background(s: &mut Session, p: &Value) -> Result<Value> {
     if hashes.is_empty() {
         return Err(bad(cmd, "the layers have no image fills"));
     }
+    Ok((ids, hashes))
+}
+
+fn remove_background(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "image.removeBackground";
+    let (ids, hashes) = background_targets(cmd, s, p)?;
+    let doc = s.doc()?;
     // Every picture is cut out before anything changes, so a failure leaves the file as it was.
+    // The UI cuts them out on another thread and hands the results in `cutouts` (hash -> base64 PNG).
+    let ready = p.get("cutouts").and_then(Value::as_object);
     let mut cut = Vec::new();
     for hash in hashes {
+        if let Some(png) = ready.and_then(|r| r.get(hash.as_str())).and_then(Value::as_str) {
+            use base64::Engine as _;
+            let png = base64::engine::general_purpose::STANDARD.decode(png).map_err(|e| bad(cmd, e.to_string()))?;
+            cut.push((hash, png));
+            continue;
+        }
         let data = doc.images.get(&hash).ok_or_else(|| bad(cmd, "the picture is missing from the file"))?;
         cut.push((hash, cut_out(&data.bytes)?));
     }
@@ -223,13 +252,13 @@ fn remove_background(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 #[cfg(target_arch = "wasm32")]
-fn cut_out(_: &[u8]) -> Result<Vec<u8>> {
+pub fn cut_out(_: &[u8]) -> Result<Vec<u8>> {
     Err(EngineError::Other("removing backgrounds is not available in the browser".into()))
 }
 
 /// The picture `bytes` as a PNG with its background transparent, in its own colour profile.
 #[cfg(not(target_arch = "wasm32"))]
-fn cut_out(bytes: &[u8]) -> Result<Vec<u8>> {
+pub fn cut_out(bytes: &[u8]) -> Result<Vec<u8>> {
     use image::{ImageDecoder, ImageEncoder};
     let fail = |e: &dyn std::fmt::Display| EngineError::Other(e.to_string());
     let model = nova_matte::Matte::shared()

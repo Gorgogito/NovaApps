@@ -72,6 +72,8 @@ mod a11y_tests;
 #[cfg(test)]
 mod async_dialog_tests;
 #[cfg(test)]
+mod cutout_tests;
+#[cfg(test)]
 mod branch_ui_tests;
 #[cfg(test)]
 mod canvas_double_click_tests;
@@ -633,11 +635,19 @@ pub struct FigApp {
     window_requests: Vec<fignova_engine::UiRequest>,
     /// Commands waiting for a server ([`FigApp::run_background`]) and what to do with their results.
     waiting: Vec<(String, Done)>,
+    /// A background removal cutting pictures out on its own thread: the command's parameters and
+    /// the channel its results (hash, PNG) arrive on.
+    #[cfg(not(target_arch = "wasm32"))]
+    cutout: Option<(Value, std::sync::mpsc::Receiver<CutoutResult>)>,
     /// Native dialogs complete asynchronously so their modal event loop never re-enters winit.
     pending_dialog: Option<PendingDialog>,
     /// The latest UI context schedules the first poll and wakes the app when a dialog completes.
     ui_context: Option<egui::Context>,
 }
+
+/// What a background removal sends back: each picture's hash with its cut-out PNG, or the error.
+#[cfg(not(target_arch = "wasm32"))]
+type CutoutResult = Result<Vec<(String, Vec<u8>)>, String>;
 
 /// What to do with the result of a command run in the background.
 pub type Done = Box<dyn FnOnce(&mut FigApp, &egui::Context, Value)>;
@@ -664,6 +674,8 @@ impl FigApp {
             windows: windows::Windows::default(),
             window_requests: Vec::new(),
             waiting: Vec::new(),
+            #[cfg(not(target_arch = "wasm32"))]
+            cutout: None,
             pending_dialog: None,
             ui_context: None,
         }
@@ -671,9 +683,74 @@ impl FigApp {
 
     /// Run a command, surfacing errors as a toast. Returns the result.
     pub fn run(&mut self, id: &str, params: Value) -> Option<Value> {
+        #[cfg(not(target_arch = "wasm32"))]
+        if id == "image.removeBackground" && params.get("cutouts").is_none() {
+            self.start_cutout(params);
+            return None;
+        }
         let r = self.session.execute(id, &params);
         self.handle_ui_requests();
         r.map_err(|e| self.failed(id, &e)).ok()
+    }
+
+    /// Cut the pictures of `image.removeBackground` out on another thread, so the window keeps
+    /// answering; [`finish_cutout`](Self::finish_cutout) applies the result.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn start_cutout(&mut self, params: Value) {
+        const ID: &str = "image.removeBackground";
+        if self.cutout.is_some() {
+            return;
+        }
+        let sources = match fignova_engine::cmd::image::background_sources(&self.session, &params) {
+            Ok(s) => s,
+            Err(e) => return self.failed(ID, &e),
+        };
+        let (tx, rx) = std::sync::mpsc::channel();
+        let ctx = self.ui_context.clone();
+        std::thread::spawn(move || {
+            let cut = sources
+                .into_iter()
+                .map(|(hash, bytes)| fignova_engine::cmd::image::cut_out(&bytes).map(|png| (hash, png)))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| e.to_string());
+            let _ = tx.send(cut);
+            if let Some(ctx) = ctx {
+                ctx.request_repaint();
+            }
+        });
+        self.toast(format!("{}…", i18n::tr("Remove background")));
+        self.cutout = Some((params, rx));
+    }
+
+    /// Apply the cut-outs of [`start_cutout`](Self::start_cutout) once its thread is done.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn finish_cutout(&mut self, ctx: &egui::Context) {
+        use base64::Engine as _;
+        let Some((_, rx)) = &self.cutout else { return };
+        let done = match rx.try_recv() {
+            Ok(r) => r,
+            Err(std::sync::mpsc::TryRecvError::Empty) => {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100));
+                return;
+            }
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => Err("the cut-out stopped unexpectedly".to_string()),
+        };
+        let Some((mut params, _)) = self.cutout.take() else { return };
+        match done {
+            Ok(cut) => {
+                let map: serde_json::Map<String, Value> =
+                    cut.into_iter().map(|(h, png)| (h, Value::String(base64::engine::general_purpose::STANDARD.encode(png)))).collect();
+                if let Some(o) = params.as_object_mut() {
+                    o.insert("cutouts".into(), Value::Object(map));
+                }
+                self.run("image.removeBackground", params);
+            }
+            Err(e) => {
+                log::warn!("image.removeBackground: {e}");
+                self.toast(e.clone());
+                self.ui.last_error = Some(e);
+            }
+        }
     }
 
     /// Show command `id`'s error.
@@ -1256,6 +1333,8 @@ impl FigApp {
             }
             self.background_done(&ctx);
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        self.finish_cutout(&ctx);
         windows::begin(self, &ctx);
         let (files, prefs) = (self.session.docs.len(), self.session.prefs.clone());
         self.frame(ui);
