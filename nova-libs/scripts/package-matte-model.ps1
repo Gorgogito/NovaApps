@@ -4,8 +4,8 @@
 # (the apps look there, see nova-libs/crates/matte). -Bundle puts the model files inside the package
 # too (a self-contained package, for a computer that is never online).
 #   NOVA_MATTE_DIR: a folder with the subject model (*.onnx) and its licence (*.LICENSE.txt).
-#   -SceneModels: also the sky and people models (for the apps that mask by scene), from
-#   NOVA_SCENE_DIR (skyseg.onnx, u2net_human_seg.onnx and their *.LICENSE.txt).
+#   -SceneModels: also the sky, people and face-parts models (for the apps that mask by scene), from
+#   NOVA_SCENE_DIR (skyseg.onnx, u2net_human_seg.onnx, face-parsing-resnet18.onnx and their *.LICENSE.txt).
 param([Parameter(Mandatory)] [string] $Destination, [switch] $SceneModels, [switch] $Bundle)
 $ErrorActionPreference = 'Stop'
 
@@ -13,6 +13,7 @@ New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 $notice = 'Subject model: IS-Net general use (DIS, https://github.com/xuebinqin/DIS), Apache License 2.0.'
 if ($SceneModels) {
   $notice += "`r`nSky model: skyseg (MIT License). People model: U2-Net human segmentation (Apache License 2.0)."
+  $notice += "`r`nFace parts model: BiSeNet ResNet-18 face parsing, yakhyo/face-parsing (MIT License), trained on CelebAMask-HQ, whose data is for non-commercial research."
 }
 if (-not $Bundle) {
   $notice += "`r`nThe model files are not in this package: the general installer downloads them into %ProgramData%\NovaApps\models, or copy them into this folder. Without them the app uses its classical method."
@@ -33,6 +34,7 @@ $expected = @{
   'isnet-general-use.onnx' = '60920E99C45464F2BA57BEE2AD08C919A52BBF852739E96947FBB4358C0D964A'
   'skyseg.onnx'            = 'AB9C34C64C3D821220A2886A4A06DA4642FFA14D5B30E8D5339056A089AA1D39'
   'u2net_human_seg.onnx'   = '01EB6A29A5C4D8EDB30B56ADAD9BB3A2A0535338E480724A213E0ACFD2D1C73C'
+  'face-parsing-resnet18.onnx' = 'E2BE78C67F667D59D2AB4A21071B00954824C4C3B329DD92593AFD319DD70A16'
 }
 foreach ($dir in $sources) {
   Copy-Item (Join-Path $dir '*.LICENSE.txt') $Destination

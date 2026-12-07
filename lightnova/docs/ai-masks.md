@@ -44,6 +44,26 @@ renders them. Editing the photo's look later does not recompute a mask (click ag
 
 ## Remote Metal inference
 
+## People (Hair, Lips, Eyes…)
+
+The **People** tile of the Masking panel selects the people of the photo, or only some of their parts:
+tick *Face Skin, Body Skin, Eyebrows, Eyes, Lips, Teeth, Hair, Clothes* or *Glasses* (none ticked is the whole
+person). Masks imported from Lightroom with those parts work the same way. It needs no SAM 3.
+
+- **Models** (both open, run on the CPU in pure Rust by `nova-matte`, installed by the general installer or put in
+  `%ProgramData%\NovaApps\models`): `u2net_human_seg.onnx` finds the people (Apache-2.0), and
+  `face-parsing-resnet18.onnx` (BiSeNet ResNet-18, [yakhyo/face-parsing](https://github.com/yakhyo/face-parsing),
+  MIT) tells the parts of each face apart, about 0.1 s per face. Its training data, CelebAMask-HQ, is for
+  non-commercial research; the MIT licence of the weights does not settle that, so it is flagged for the
+  maintainer. LightNova is for personal use.
+- **How:** each person is cropped around the face (a first pass finds it, a second pass parses it closer) so a
+  face in a group photo gets the detail too. Up to 6 people per photo. Without the people model the whole
+  photo is taken as one portrait, which suits a headshot but not a small face in a landscape.
+- **Limits:** *Facial hair* is not offered (the model sees a beard as skin); *Eyes* covers the white of the
+  eye, the iris and the pupil together; *Body Skin* is the neck, as far as the model sees; a face too small to
+  parse is skipped. A part the model is not installed for selects nothing. A matte the file itself carries
+  (an iPhone ProRAW's skin, hair, teeth, glasses) wins over the model's.
+
 Native builds with `sam` can keep the editor, RAW files, library, and exports local while
 a Mac runs SAM 3. Build both ends from the same revision. On the Mac, install the model
 as described below, then run:

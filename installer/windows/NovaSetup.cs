@@ -250,13 +250,16 @@ namespace NovaSetup
                 "60920E99C45464F2BA57BEE2AD08C919A52BBF852739E96947FBB4358C0D964A"),
         };
 
-        /// The sky and people models: LightNova's Sky and People masks.
+        /// The sky, people and face-parts models: LightNova's Sky and People masks.
         static readonly Model[] SceneModels =
         {
             new Model("skyseg.onnx", "https://huggingface.co/JianyuanWang/skyseg/resolve/main/skyseg.onnx", 175997079L,
                 "AB9C34C64C3D821220A2886A4A06DA4642FFA14D5B30E8D5339056A089AA1D39"),
             new Model("u2net_human_seg.onnx", RembgUrl + "u2net_human_seg.onnx", 175997641L,
                 "01EB6A29A5C4D8EDB30B56ADAD9BB3A2A0535338E480724A213E0ACFD2D1C73C"),
+            // BiSeNet ResNet-18 (MIT), kept under the name nova-matte looks for.
+            new Model("face-parsing-resnet18.onnx", "https://github.com/yakhyo/face-parsing/releases/download/weights/resnet18_v2.onnx", 53374205L,
+                "E2BE78C67F667D59D2AB4A21071B00954824C4C3B329DD92593AFD319DD70A16"),
         };
 
         static readonly Product[] Products =
@@ -354,7 +357,7 @@ namespace NovaSetup
             // The AI models are not inside the packages (they are most of the weight): they are downloaded.
             subjectModel.Text = "Descargar el modelo de IA para recortar sujetos (PhotoNova, LightNova y FigNova, " +
                 Megabytes(SubjectModels.Sum(m => m.Size)) + ")";
-            sceneModels.Text = "Descargar los modelos de IA de cielo y personas (LightNova, " +
+            sceneModels.Text = "Descargar los modelos de IA de cielo, personas y partes del rostro (LightNova, " +
                 Megabytes(SceneModels.Sum(m => m.Size)) + ")";
             subjectModel.Bounds = new Rectangle(22, 352, 716, 24);
             sceneModels.Bounds = new Rectangle(22, 378, 716, 24);

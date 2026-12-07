@@ -25,6 +25,11 @@ fn shape_from(kind: &str, p: &Value, c: &str) -> Result<MaskShape> {
         "sky" => MaskShape::Sky,
         "subject" => MaskShape::Subject,
         "background" => MaskShape::Background,
+        // the people of the photo; `parts` (Hair, Lips, …) narrow it, none means the whole person
+        "people" => MaskShape::People {
+            person: 0,
+            parts: p.get("parts").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect()).unwrap_or_default(),
+        },
         "luminanceRange" => MaskShape::LuminanceRange {
             lo: f64_or(p, "lo", 0.6),
             hi: f64_or(p, "hi", 1.0),
@@ -46,7 +51,7 @@ fn shape_from(kind: &str, p: &Value, c: &str) -> Result<MaskShape> {
         other => {
             return Err(bad(
                 c,
-                format!("unknown mask kind `{other}` (brush|linear|radial|sky|subject|background|luminanceRange|colorRange|object|prompt)"),
+                format!("unknown mask kind `{other}` (brush|linear|radial|sky|subject|background|people|luminanceRange|colorRange|object|prompt)"),
             ));
         }
     })

@@ -28,6 +28,53 @@ pub enum MatteKind {
     /// The people, from a model run here. Unlike [`Person`](Self::Person) it only serves the
     /// People mask: on a landscape or an object it would pick whatever stands out.
     PersonModel,
+    /// A part of a person, from the face-parsing model run here (see [`wanted_part`]).
+    Parsed(nova_matte::Part),
+}
+
+/// What a People part name asks for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Wanted {
+    /// The whole person.
+    Whole,
+    /// A part: what the model parses, and the matte a file may carry for it instead.
+    Part(nova_matte::Part, Option<MatteKind>),
+    /// A part no model here tells apart (facial hair): nothing is selected.
+    Unavailable,
+}
+
+/// What the People part `name` ("Hair", "Face Skin", "Eye Sclera"…, any case) asks for.
+pub(crate) fn wanted_part(name: &str) -> Wanted {
+    use nova_matte::Part as P;
+    let n = name.to_ascii_lowercase();
+    let has = |needles: &[&str]| needles.iter().any(|k| n.contains(k));
+    if n.is_empty() || has(&["person", "entire"]) {
+        Wanted::Whole
+    } else if has(&["facial hair", "beard", "mustache", "moustache"]) {
+        Wanted::Unavailable
+    } else if has(&["face skin", "facial skin"]) {
+        Wanted::Part(P::FaceSkin, Some(MatteKind::Skin))
+    } else if has(&["body skin"]) {
+        Wanted::Part(P::BodySkin, Some(MatteKind::Skin))
+    } else if has(&["skin"]) {
+        Wanted::Part(P::Skin, Some(MatteKind::Skin))
+    } else if has(&["brow"]) {
+        Wanted::Part(P::Eyebrows, None)
+    } else if has(&["eye", "iris", "sclera", "pupil"]) {
+        Wanted::Part(P::Eyes, None)
+    } else if has(&["lip"]) {
+        Wanted::Part(P::Lips, None)
+    } else if has(&["teeth", "tooth", "mouth"]) {
+        Wanted::Part(P::Teeth, Some(MatteKind::Teeth))
+    } else if has(&["hair"]) {
+        Wanted::Part(P::Hair, Some(MatteKind::Hair))
+    } else if has(&["cloth"]) {
+        Wanted::Part(P::Clothes, None)
+    } else if has(&["glass"]) {
+        Wanted::Part(P::Glasses, Some(MatteKind::Glasses))
+    } else {
+        Wanted::Unavailable
+    }
 }
 
 /// Segmentation mattes that came with the source: 0..255 alpha planes, each covering the whole
@@ -90,24 +137,20 @@ impl Mattes {
                 if p.is_empty() { self.of(&[Subject]) } else { p }
             }
             MaskShape::People { parts, .. } => {
-                let wanted: Vec<MatteKind> = parts
-                    .iter()
-                    .filter_map(|p| {
-                        let p = p.to_ascii_lowercase();
-                        [("skin", Skin), ("hair", Hair), ("teeth", Teeth), ("glasses", Glasses)]
-                            .into_iter()
-                            .find(|(n, _)| p.contains(n))
-                            .map(|(_, k)| k)
-                    })
-                    .collect();
-                let whole =
-                    parts.is_empty() || parts.iter().any(|p| matches!(p.to_ascii_lowercase().as_str(), "person" | "entire person" | "entireperson"));
-                // parts without a matte (lips, clothes, …) keep the heuristic
-                if whole {
+                let wanted: Vec<Wanted> = parts.iter().map(|p| wanted_part(p)).collect();
+                if wanted.is_empty() || wanted.contains(&Wanted::Whole) {
                     let p = person();
                     if p.is_empty() { self.of(&[PersonModel]) } else { p }
                 } else {
-                    self.of(&wanted)
+                    // a part comes from the file's own matte if it has one, else from the model
+                    let kinds: Vec<MatteKind> = wanted
+                        .iter()
+                        .filter_map(|w| match w {
+                            Wanted::Part(part, file) => Some(file.filter(|k| self.has(*k)).unwrap_or(Parsed(*part))),
+                            _ => None,
+                        })
+                        .collect();
+                    self.of(&kinds)
                 }
             }
             _ => Vec::new(),
@@ -203,6 +246,14 @@ pub fn shape_alpha(shape: &MaskShape, frame: &Frame, w: usize, h: usize, img: &R
         return matte_alpha(&fitting, frame, w, h);
     }
     let mut out = Plane::new(w, h);
+    if let MaskShape::People { parts, .. } = shape {
+        // A part without a matte (no model, or one the models do not tell apart) selects nothing:
+        // the saliency heuristic below knows nothing about hair or lips.
+        let whole = parts.is_empty() || parts.iter().any(|p| wanted_part(p) == Wanted::Whole);
+        if !whole {
+            return out;
+        }
+    }
     let to_long = |p: Point| frame.norm_to_long(p);
     // `img`/`log_l` are before exposure: range masks select on the exposed values.
     let gain = ev.exp2();
@@ -1104,7 +1155,7 @@ mod tests {
     }
 
     /// Subject, Background and People use person mattes: the whole person is the union of the
-    /// parts; a People part without a matte keeps the heuristic.
+    /// parts; a People part without a matte selects nothing.
     #[test]
     fn people_and_subject_use_person_mattes() {
         let (w, h) = (200, 100);
@@ -1123,6 +1174,40 @@ mod tests {
         let hair = eval(&MaskShape::People { person: 0, parts: vec!["Hair".into()] });
         assert!(hair.get(190, 50) > 0.99 && hair.get(10, 50) < 0.01);
         let lips = MaskShape::People { person: 0, parts: vec!["Lips".into()] };
-        assert_eq!(eval(&lips), shape_alpha(&lips, &f, w, h, &img, &l, 0.0, None));
+        assert!(eval(&lips).data.iter().all(|v| *v == 0.0));
+        // the model's parts serve the names that have no matte in the file
+        let mut parsed = mattes.clone();
+        parsed.push(MatteKind::Parsed(nova_matte::Part::Lips), Image::from_fn(w / 2, h / 2, |_, y| if y < 20 { 255 } else { 0 }));
+        let eval = |shape: &MaskShape| shape_alpha(shape, &f, w, h, &img, &l, 0.0, Some(&parsed));
+        let lips = eval(&lips);
+        assert!(lips.get(100, 10) > 0.99 && lips.get(100, 80) < 0.01);
+        // the file's own hair wins over a parsed one
+        parsed.push(MatteKind::Parsed(nova_matte::Part::Hair), Image::from_fn(w / 2, h / 2, |_, _| 255));
+        let eval = |shape: &MaskShape| shape_alpha(shape, &f, w, h, &img, &l, 0.0, Some(&parsed));
+        assert!(eval(&MaskShape::People { person: 0, parts: vec!["Hair".into()] }).get(10, 50) < 0.01);
+        // facial hair is not told apart: nothing, and not the scalp's hair
+        assert!(eval(&MaskShape::People { person: 0, parts: vec!["Facial Hair".into()] }).data.iter().all(|v| *v == 0.0));
+    }
+
+    #[test]
+    fn part_names_are_understood() {
+        use nova_matte::Part as P;
+        let part = |n: &str| match wanted_part(n) {
+            Wanted::Part(p, _) => Some(p),
+            _ => None,
+        };
+        assert_eq!(part("Face Skin"), Some(P::FaceSkin));
+        assert_eq!(part("Body Skin"), Some(P::BodySkin));
+        assert_eq!(part("skin"), Some(P::Skin));
+        assert_eq!(part("Eyebrows"), Some(P::Eyebrows));
+        assert_eq!(part("Eye Sclera"), Some(P::Eyes));
+        assert_eq!(part("Iris & Pupil"), Some(P::Eyes));
+        assert_eq!(part("Lips"), Some(P::Lips));
+        assert_eq!(part("Teeth"), Some(P::Teeth));
+        assert_eq!(part("Hair"), Some(P::Hair));
+        assert_eq!(part("Clothes"), Some(P::Clothes));
+        assert_eq!(wanted_part("Facial Hair"), Wanted::Unavailable);
+        assert_eq!(wanted_part("Entire Person"), Wanted::Whole);
+        assert_eq!(wanted_part(""), Wanted::Whole);
     }
 }

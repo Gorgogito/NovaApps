@@ -8,6 +8,8 @@
 //! - `birefnet-lite.onnx`: BiRefNet general, Swin-tiny (MIT). Crispest edges; slow on a CPU.
 //! - `isnet-general-use.onnx`: IS-Net general use, from DIS (Apache-2.0). About a second.
 //!
+//! A third model, [`FaceParser`], tells the parts of a portrait (skin, hair, lips, eyes…) apart.
+//!
 //! Two more kinds of matte come from their own models, for the apps that mask by scene:
 //!
 //! - [`Kind::Sky`]: `skyseg.onnx` (MIT), the sky of a landscape.
@@ -20,6 +22,11 @@ use std::sync::{Arc, Mutex};
 
 use rten_tensor::prelude::*;
 use rten_tensor::{NdTensor, Tensor};
+
+mod parsing;
+pub use parsing::{FaceParser, Parsed, Part, People, Portrait, portraits};
+/// The file name of the face-parsing model, and the side of the square it reads.
+pub use parsing::{FILE as PARSING_FILE, SIDE as PARSING_SIDE, find_model as find_parsing_model};
 
 /// The largest side of an image worth passing in: the models read 1024 × 1024.
 pub const MAX_SIDE: usize = 2048;
@@ -107,15 +114,21 @@ pub fn find_model() -> Option<(PathBuf, Spec)> {
 
 /// The installed model of `kind`, looked for where [`find_model`] looks.
 pub fn find_model_of(kind: Kind) -> Option<(PathBuf, Spec)> {
+    model_of_in_any(kind, &search_dirs())
+}
+
+/// Where the models are looked for: `$NOVA_MODELS` alone when it is set, else `models/` beside the
+/// executable and then the [`shared_dirs`].
+pub fn search_dirs() -> Vec<PathBuf> {
     if let Some(dir) = std::env::var_os("NOVA_MODELS") {
-        return model_of_in(kind, Path::new(&dir));
+        return vec![PathBuf::from(dir)];
     }
     let mut dirs = Vec::new();
     if let Some(exe) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
         dirs.push(exe.join("models"));
     }
     dirs.extend(shared_dirs());
-    model_of_in_any(kind, &dirs)
+    dirs
 }
 
 /// The first known model of `kind` in the first of `dirs` that has one.

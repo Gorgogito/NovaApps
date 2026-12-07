@@ -59,6 +59,9 @@ fn kind_label(s: &MaskShape) -> (&'static str, Icon) {
     }
 }
 
+/// The parts of a person the People mask can select, as the model tells them apart.
+const PEOPLE_PARTS: &[&str] = &["Face Skin", "Body Skin", "Eyebrows", "Eyes", "Lips", "Teeth", "Hair", "Clothes", "Glasses"];
+
 const TILE: f32 = 52.0;
 const TILE_GAP: f32 = 6.0;
 /// Room left and right of a tile's label.
@@ -93,11 +96,12 @@ pub fn show(app: &mut LightnovaApp, ui: &mut egui::Ui, id: PhotoId) {
     egui::Frame::NONE.inner_margin(egui::Margin { left: 24, right: 22, top: 0, bottom: 10 }).show(ui, |ui| {
         ui.label(egui::RichText::new(crate::i18n::tr("Create New Mask")).color(t.text_dim));
         ui.add_space(6.0);
-        let tiles: [(&str, &str, Icon); 10] = [
+        let tiles: [(&str, &str, Icon); 11] = [
             ("object", "Object", Icon::Subject),
             ("prompt", "Describe", Icon::Subject),
             ("subject", "Subject", Icon::Subject),
             ("sky", "Sky", Icon::Sky),
+            ("people", "People", Icon::Subject),
             ("background", "Background", Icon::Subject),
             ("brush", "Brush", Icon::Brush),
             ("linear", "Linear", Icon::Linear),
@@ -626,6 +630,29 @@ fn range_controls(app: &mut LightnovaApp, ui: &mut egui::Ui, comp: usize, shape:
                 app.run("mask.update", json!({"component": comp, "shape": s}))
             });
             ui.label(egui::RichText::new(crate::i18n::tr("− harder border · + softer border")).color(t.text_dim).size(11.0));
+        }
+        MaskShape::People { person, parts } => {
+            // The parts to select; none checked is the whole person. (Facial hair is not offered:
+            // the model has no class for it.)
+            ui.label(egui::RichText::new(crate::i18n::tr("Parts")).color(t.text_dim).size(11.5));
+            let mut now = parts.clone();
+            let mut changed = false;
+            for name in PEOPLE_PARTS {
+                let mut on = now.iter().any(|p| p.eq_ignore_ascii_case(name));
+                let r = ui.checkbox(&mut on, crate::i18n::tr(name));
+                register(ui.ctx(), format!("check:peoplePart{comp}:{name}"), r.rect);
+                if r.changed() {
+                    now.retain(|p| !p.eq_ignore_ascii_case(name));
+                    if on {
+                        now.push((*name).to_string());
+                    }
+                    changed = true;
+                }
+            }
+            if changed {
+                let _ = app.run("mask.update", json!({"component": comp, "shape": MaskShape::People { person: *person, parts: now }}));
+            }
+            ui.label(egui::RichText::new(crate::i18n::tr("None checked: the whole person")).color(t.text_dim).size(11.0));
         }
         MaskShape::ColorRange { samples, refine } => {
             ui.horizontal(|ui| {
