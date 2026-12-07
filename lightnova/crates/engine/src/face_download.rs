@@ -1,6 +1,6 @@
 //! Downloading a face model the user asked for (Settings ▸ Faces ▸ Download).
 //!
-//! The transfer is [`lightnova_fetch`] (pure-Rust HTTPS with resume, size and SHA-256 checks), on a background thread,
+//! The transfer is [`nova_fetch`] (pure-Rust HTTPS with resume, size and SHA-256 checks), on a background thread,
 //! so the UI never waits for the network. Only a model listed in [`lightnova_faces::known::download`] can be fetched:
 //! the address is a pinned constant, never something typed or passed in, and no token is ever sent with it. What arrives
 //! matches the model's recorded size and SHA-256 or it is thrown away; it then waits in a staging folder until the model
@@ -190,8 +190,8 @@ impl Drop for Downloads {
 
 /// What went wrong, in words the user can act on.
 #[cfg(not(target_arch = "wasm32"))]
-fn explain(e: &lightnova_fetch::DownloadError) -> String {
-    use lightnova_fetch::DownloadError;
+fn explain(e: &nova_fetch::DownloadError) -> String {
+    use nova_fetch::DownloadError;
     match e {
         DownloadError::AllMirrorsFailed { errors, .. } => {
             let detail: String = errors.join("; ").chars().take(300).collect();
@@ -203,9 +203,9 @@ fn explain(e: &lightnova_fetch::DownloadError) -> String {
 
 /// Fetch `spec` from `mirror` (the address without the file name) into `staging`, check it and leave it there.
 #[cfg(not(target_arch = "wasm32"))]
-fn fetch(spec: &Download, mirror: &str, staging: &Path, shared: &Shared) -> Result<(), lightnova_fetch::DownloadError> {
-    let file = lightnova_fetch::FileSpec { name: &spec.file_name, size: Some(spec.size_bytes), sha256: Some(&spec.sha256), max: spec.size_bytes };
-    lightnova_fetch::download(&[file], &[mirror.to_string()], staging, &lightnova_fetch::Options::default(), &shared.cancel, &mut |p| {
+fn fetch(spec: &Download, mirror: &str, staging: &Path, shared: &Shared) -> Result<(), nova_fetch::DownloadError> {
+    let file = nova_fetch::FileSpec { name: &spec.file_name, size: Some(spec.size_bytes), sha256: Some(&spec.sha256), max: spec.size_bytes };
+    nova_fetch::download(&[file], &[mirror.to_string()], staging, &nova_fetch::Options::default(), &shared.cancel, &mut |p| {
         shared.set(State::Running { bytes: p.done.min(spec.size_bytes), total: spec.size_bytes });
     })
 }
@@ -222,7 +222,7 @@ fn run(spec: &Download, mirror: &str, staging: &Path, shared: &Shared) {
     match fetch(spec, mirror, staging, shared) {
         Ok(()) => shared.set(State::Done { path: target, sha256: spec.sha256.to_string() }),
         #[cfg(not(target_arch = "wasm32"))]
-        Err(lightnova_fetch::DownloadError::Cancelled) => {
+        Err(nova_fetch::DownloadError::Cancelled) => {
             let _ = std::fs::remove_file(&part);
             shared.set(State::Cancelled);
         }

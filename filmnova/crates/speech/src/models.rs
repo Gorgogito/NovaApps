@@ -216,10 +216,10 @@ pub fn shared_tokenizer_sha() -> &'static str {
 #[cfg(feature = "download")]
 pub type DownloadProgress<'a> = &'a mut dyn FnMut(u64, u64, &str) -> bool;
 
-/// Download the missing files of `m` into `models_dir/<id>/`: each file streams into `<name>.part`,
-/// its SHA-256 is checked, then it is renamed into place. A wrong checksum deletes the part file
-/// and fails. Pure Rust TLS (rustls + RustCrypto) with the operating system's certificate
-/// verifier.
+/// Download the missing files of `m` into `models_dir/<id>/`: each file streams into `<name>.part`
+/// (resuming after an interruption), its SHA-256 and size are checked, then it is renamed into
+/// place. A wrong checksum deletes the part file and fails. The transfer is the shared
+/// `nova-fetch` client (pure-Rust HTTPS).
 #[cfg(feature = "download")]
 pub fn download(models_dir: &Path, m: &ModelInfo, progress: DownloadProgress) -> Result<(), crate::SpeechError> {
     download_files(&model_dir(models_dir, m), m.files, progress)
@@ -231,66 +231,29 @@ pub fn download(models_dir: &Path, m: &ModelInfo, progress: DownloadProgress) ->
 #[cfg(feature = "download")]
 pub fn download_files(dir: &Path, files: &[ModelFile], progress: DownloadProgress) -> Result<(), crate::SpeechError> {
     use crate::SpeechError;
-    use sha2::Digest;
-    use std::io::{Read, Write};
+    use std::sync::atomic::{AtomicBool, Ordering};
     std::fs::create_dir_all(dir)?;
-    let total: u64 = files.iter().filter(|f| !std::fs::metadata(dir.join(f.name)).is_ok_and(|md| md.len() == f.size)).map(|f| f.size).sum();
-    let agent = agent();
+    let missing = |f: &ModelFile| !std::fs::metadata(dir.join(f.name)).is_ok_and(|md| md.len() == f.size);
+    let total: u64 = files.iter().filter(|f| missing(f)).map(|f| f.size).sum();
+    let cancel = AtomicBool::new(false);
     let mut done = 0u64;
-    for f in files {
-        let dest = dir.join(f.name);
-        if std::fs::metadata(&dest).is_ok_and(|md| md.len() == f.size) {
-            continue;
-        }
-        let part = dir.join(format!("{}.part", f.name));
-        let resp = agent.get(f.url).call().map_err(|e| SpeechError::Download(format!("{}: {e}", f.url)))?;
-        let mut body = resp.into_body();
-        let mut reader = body.as_reader();
-        let mut out = std::io::BufWriter::new(std::fs::File::create(&part)?);
-        let mut hasher = sha2::Sha256::new();
-        let mut buf = vec![0u8; 1 << 20];
-        let mut got = 0u64;
-        loop {
-            let n = reader.read(&mut buf).map_err(|e| SpeechError::Download(format!("{}: {e}", f.name)))?;
-            if n == 0 {
-                break;
+    for f in files.iter().filter(|f| missing(f)) {
+        let spec = nova_fetch::FileSpec { name: f.name, size: Some(f.size), sha256: Some(f.sha256), max: f.size };
+        let before = done;
+        let result = nova_fetch::download_url(&spec, f.url, dir, &nova_fetch::Options::default(), &cancel, &mut |p| {
+            if !progress(before + p.done, total, f.name) {
+                cancel.store(true, Ordering::Relaxed);
             }
-            hasher.update(&buf[..n]);
-            out.write_all(&buf[..n])?;
-            got += n as u64;
-            if !progress(done + got, total, f.name) {
-                drop(out);
-                let _ = std::fs::remove_file(&part);
-                return Err(SpeechError::Cancelled);
-            }
+        });
+        match result {
+            Ok(()) => {}
+            Err(nova_fetch::DownloadError::Cancelled) => return Err(SpeechError::Cancelled),
+            Err(nova_fetch::DownloadError::Disk(e)) => return Err(SpeechError::Download(e)),
+            Err(e) => return Err(SpeechError::Download(format!("{}: {e}", f.name))),
         }
-        out.flush()?;
-        drop(out);
-        let sha: String = hasher.finalize().iter().map(|b| format!("{b:02x}")).collect();
-        if sha != f.sha256 || got != f.size {
-            let _ = std::fs::remove_file(&part);
-            return Err(SpeechError::Download(format!("{}: checksum mismatch (got {sha}, {got} bytes; expected {}, {} bytes)", f.name, f.sha256, f.size)));
-        }
-        std::fs::rename(&part, &dest)?;
         done += f.size;
     }
     Ok(())
-}
-
-#[cfg(feature = "download")]
-fn agent() -> ureq::Agent {
-    let provider = std::sync::Arc::new(rustls_rustcrypto::provider());
-    ureq::Agent::config_builder()
-        .tls_config(
-            ureq::tls::TlsConfig::builder()
-                .provider(ureq::tls::TlsProvider::Rustls)
-                .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-                .unversioned_rustls_crypto_provider(provider)
-                .build(),
-        )
-        .timeout_connect(Some(std::time::Duration::from_secs(30)))
-        .build()
-        .into()
 }
 
 #[cfg(test)]
@@ -320,6 +283,35 @@ mod tests {
         let m = find("whisper-tiny").unwrap();
         assert!(!installed(&dir, m));
         assert_eq!(missing_bytes(&dir, m), m.size());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Fetches the smallest pinned file (the tokenizer) from Hugging Face and checks the store.
+    #[cfg(feature = "download")]
+    #[test]
+    #[ignore = "downloads from huggingface.co"]
+    fn the_tokenizer_downloads_verified_and_a_bad_checksum_is_refused() {
+        let dir = std::env::temp_dir().join(format!("filmnova-speech-download-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let f = find("whisper-tiny").unwrap().files.iter().find(|f| f.name == "tokenizer.json").unwrap();
+        let mut last = 0;
+        download_files(&dir, std::slice::from_ref(f), &mut |done, total, _| {
+            assert!(done <= total);
+            last = done;
+            true
+        })
+        .unwrap();
+        assert_eq!((last, std::fs::metadata(dir.join(f.name)).unwrap().len()), (f.size, f.size));
+        assert!(!dir.join("tokenizer.json.part").exists());
+        // Cancelling stops it and leaves nothing under the real name.
+        let other = dir.join("cancelled");
+        assert!(matches!(download_files(&other, std::slice::from_ref(f), &mut |_, _, _| false), Err(crate::SpeechError::Cancelled)));
+        assert!(!other.join(f.name).exists());
+        // A pinned checksum that doesn't match deletes the file.
+        let wrong = ModelFile { sha256: "0000000000000000000000000000000000000000000000000000000000000000", ..*f };
+        let bad = dir.join("bad");
+        assert!(download_files(&bad, &[wrong], &mut |_, _, _| true).is_err());
+        assert!(!bad.join(f.name).exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

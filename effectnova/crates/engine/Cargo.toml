@@ -21,6 +21,7 @@ effectnova-text = { workspace = true }
 effectnova-effects = { workspace = true }
 effectnova-render = { workspace = true }
 effectnova-segment = { workspace = true }
+nova-fetch = { path = "../../../nova-libs/crates/fetch" }
 effectnova-track = { workspace = true }
 effectnova-model = { workspace = true }
 effectnova-lottie = { workspace = true }

@@ -173,8 +173,8 @@ mod download {
 
     fn get(name: &str, base: &str, dir: &Path, cancel: &AtomicBool, task: &crate::activity::TaskHandle) -> std::result::Result<(), String> {
         let _ = std::fs::remove_file(dir.join(name));
-        let file = lightnova_fetch::FileSpec { name, size: None, sha256: None, max: MAX_ZIP };
-        lightnova_fetch::download_url(&file, &format!("{base}{name}"), dir, &lightnova_fetch::Options::default(), cancel, &mut |pr| {
+        let file = nova_fetch::FileSpec { name, size: None, sha256: None, max: MAX_ZIP };
+        nova_fetch::download_url(&file, &format!("{base}{name}"), dir, &nova_fetch::Options::default(), cancel, &mut |pr| {
             task.progress(pr.done, pr.total.max(pr.done))
         })
         .map_err(|e| e.to_string())

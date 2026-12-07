@@ -28,7 +28,7 @@ finish-args:
   # PipeWire's Pulse server).
   - --socket=pulseaudio
   # The optional trained models (Settings ▸ Roto Brush, Settings ▸ Face Tracking) download only
-  # when the user asks, over HTTPS with curl. It also lets host agents reach the optional
+  # when the user asks, over HTTPS. It also lets host agents reach the optional
   # --control server (127.0.0.1). No telemetry: nothing else uses the network.
   - --share=network
   # Open/Save and import dialogs go through the file-chooser portal (rfd's xdg-portal backend) and

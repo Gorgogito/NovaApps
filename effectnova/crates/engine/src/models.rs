@@ -7,10 +7,9 @@
 //! ([`Models::face`]).
 //!
 //! Weights are never bundled: the install stays small and nothing is fetched unless asked for.
-//! Downloads use the system's `curl` (shipped with Windows 10+, macOS and most Linux systems),
-//! so no networking code is linked into EffectNova; without it, the file can be downloaded in a
-//! browser and installed with Install from File. The browser build uses the built-in engines
-//! only, for now.
+//! Downloads use the shared `nova-fetch` client (pure-Rust HTTPS, resumes, checks size and
+//! SHA-256); if one fails, the file can be downloaded in a browser and installed with Install from
+//! File. The browser build uses the built-in engines only, for now.
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -361,19 +360,7 @@ fn download(s: &mut Session, p: &Value, task: Task) -> Result<Value> {
     let wait = b_p(p, "wait").unwrap_or(false);
     spawn(s.models.lane(task), k.label, format!("Downloading {} ({size})…", m.name), wait, move |_| {
         std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
-        let tmp = dir.join(format!("{}.part", m.file_name));
-        let out = std::process::Command::new("curl")
-            .args(["-fsSL", "--retry", "2", "--connect-timeout", "20", "-o"])
-            .arg(&tmp)
-            .arg(m.url)
-            .output()
-            .map_err(|e| format!("downloading needs curl ({e}); or download {} in a browser and use Install from File", m.url))?;
-        if !out.status.success() {
-            let _ = std::fs::remove_file(&tmp);
-            return Err(format!("download failed: {}", String::from_utf8_lossy(&out.stderr).trim()));
-        }
-        let bytes = std::fs::read(&tmp).map_err(|e| format!("cannot read the download: {e}"))?;
-        let _ = std::fs::remove_file(&tmp);
+        let bytes = fetch_weights(&dir, m)?;
         install_bytes(&dir, m, &bytes)?;
         Ok(format!("{}: {} downloaded and verified", k.label, m.name))
     });
@@ -384,6 +371,27 @@ fn download(s: &mut Session, p: &Value, task: Task) -> Result<Value> {
         return Ok(json!({"id": m.id, "installed": true}));
     }
     Ok(json!({"id": m.id, "downloading": true}))
+}
+
+/// The published weights of `m`, downloaded and verified by `nova-fetch` through a staging
+/// folder inside `dir` that is removed afterwards.
+#[cfg(not(target_arch = "wasm32"))]
+fn fetch_weights(dir: &Path, m: &ModelInfo) -> std::result::Result<Vec<u8>, String> {
+    let staging = dir.join(format!("{}.download", m.file_name));
+    let result = (|| {
+        let file = nova_fetch::FileSpec { name: m.file_name, size: Some(m.size), sha256: Some(m.sha256), max: m.size };
+        let cancel = std::sync::atomic::AtomicBool::new(false);
+        nova_fetch::download_url(&file, m.url, &staging, &nova_fetch::Options::default(), &cancel, &mut |_| {})
+            .map_err(|e| format!("download failed: {e}; or download {} in a browser and use Install from File", m.url))?;
+        std::fs::read(staging.join(m.file_name)).map_err(|e| format!("cannot read the download: {e}"))
+    })();
+    let _ = std::fs::remove_dir_all(&staging);
+    result
+}
+
+#[cfg(target_arch = "wasm32")]
+fn fetch_weights(_: &Path, m: &ModelInfo) -> std::result::Result<Vec<u8>, String> {
+    Err(format!("downloading is not available in the browser; download {} and use Install from File", m.url))
 }
 
 fn remove(s: &mut Session, p: &Value, task: Task) -> Result<Value> {
@@ -425,7 +433,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Download Roto Brush Model",
             [],
             None,
-            "{id, wait?} — the official weights, verified (desktop; uses the system curl)",
+            "{id, wait?} — the official weights, verified (desktop; shared HTTPS client)",
             always,
             |s, p| download(s, p, Task::Mask)
         ),
@@ -454,10 +462,29 @@ pub fn specs() -> Vec<CommandSpec> {
             "Download Face Tracking Model",
             [],
             None,
-            "{id, wait?} — the official model, verified (desktop; uses the system curl)",
+            "{id, wait?} — the official model, verified (desktop; shared HTTPS client)",
             always,
             |s, p| download(s, p, Task::Face)
         ),
         cmd!("face.model.remove", "Remove Face Tracking Model", [], None, "{id}", always, |s, p| remove(s, p, Task::Face)),
     ]
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod download_tests {
+    use super::*;
+
+    /// The face model (3.7 MB) comes through `nova-fetch`, verified, and the staging folder is gone.
+    #[test]
+    #[ignore = "downloads from storage.googleapis.com"]
+    fn the_face_model_downloads_verified_through_a_staging_folder() {
+        let dir = std::env::temp_dir().join(format!("effectnova-models-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let m = seg::models(Task::Face).next().unwrap();
+        let bytes = fetch_weights(&dir, m).unwrap();
+        assert_eq!((bytes.len() as u64, seg::sha256::hex(&bytes)), (m.size, m.sha256.to_string()));
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0, "nothing is left in the folder");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

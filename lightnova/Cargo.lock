@@ -3228,7 +3228,6 @@ dependencies = [
  "lightnova-denoise-core",
  "lightnova-develop",
  "lightnova-faces",
- "lightnova-fetch",
  "lightnova-geocode",
  "lightnova-geom",
  "lightnova-gpu",
@@ -3247,6 +3246,7 @@ dependencies = [
  "lightnova-tiff",
  "log",
  "miniz_oxide 0.8.9",
+ "nova-fetch",
  "rayon",
  "serde",
  "serde_json",
@@ -3268,17 +3268,6 @@ dependencies = [
  "sha2",
  "thiserror 2.0.21",
  "web-time",
-]
-
-[[package]]
-name = "lightnova-fetch"
-version = "0.8.0"
-dependencies = [
- "log",
- "rustls",
- "rustls-rustcrypto",
- "sha2",
- "webpki-roots",
 ]
 
 [[package]]
@@ -3464,9 +3453,9 @@ version = "0.8.0"
 dependencies = [
  "candle-core",
  "candle-nn",
- "lightnova-fetch",
  "lightnova-testkit",
  "log",
+ "nova-fetch",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -3854,6 +3843,17 @@ name = "noop_proc_macro"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0676bb32a98c1a483ce53e500a81ad9c3d5b3f7c920c28c24e9cb0980d0b5bc8"
+
+[[package]]
+name = "nova-fetch"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "rustls",
+ "rustls-rustcrypto",
+ "sha2",
+ "webpki-roots",
+]
 
 [[package]]
 name = "nova-matte"

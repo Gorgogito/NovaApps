@@ -20,7 +20,7 @@ for a user-supplied ONNX file with a `denoise-model.json` beside it. The default
 offers no model downloads. The separate `rawnind-model` Cargo feature enables the
 pinned RawNIND offer only when a release's model policy permits it.
 Terms must be acknowledged before installation or
-download. Downloads use the shared pure-Rust `lightnova-fetch` client, with resume,
+download. Downloads use the shared pure-Rust `nova-fetch` client, with resume,
 progress, cancellation, size limits and SHA-256 verification.
 
 RawNIND's optional ONNX weights are **GPL-3.0**, as recorded in the pinned model catalog.

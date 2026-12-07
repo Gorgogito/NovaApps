@@ -783,7 +783,7 @@ measures it against After Effects ([gaps.md](gaps.md)).
   becomes a strong prior for the same graph cut, so strokes stay hard constraints and edges still
   snap to colour. A model whose mask disagrees with the flow (IoU under 0.5) is ignored for that
   frame.
-- Weights are never bundled. Download (verified; uses the system `curl`) or Install from File
+- Weights are never bundled. Download (verified; built-in HTTPS client) or Install from File
   puts them in the settings' `models` folder, and they load in the background.
 - On the moving-disc test sequence it scores IoU 0.989 on the base frame and at worst 0.980 over
   20 propagated frames (classic: 0.973). The encoder takes about 0.7 s a frame on a 32-thread

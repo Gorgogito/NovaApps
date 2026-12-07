@@ -36,7 +36,7 @@ lightnova-merge = { path = "crates/merge" }
 lightnova-engine = { path = "crates/engine" }
 lightnova-ui-egui = { path = "crates/ui-egui" }
 lightnova-mcp = { path = "crates/mcp" }
-lightnova-fetch = { path = "crates/fetch" }
+nova-fetch = { path = "../nova-libs/crates/fetch" }
 lightnova-heif = { path = "crates/heif" }
 lightnova-segment = { path = "crates/segment" }
 lightnova-geocode = { path = "crates/geocode" }
