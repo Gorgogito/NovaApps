@@ -43,7 +43,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export FIGNOVA_MAINTAINER="${FIGNOVA_MAINTAINER:-FigNova maintainers <fignova@storyteller.ai>}"
+export FIGNOVA_MAINTAINER="${FIGNOVA_MAINTAINER:-FigNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="fignova-$VERSION-linux-$ARCH"
 
 echo "==> FigNova $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]})"

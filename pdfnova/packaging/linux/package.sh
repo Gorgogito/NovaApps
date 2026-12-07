@@ -46,7 +46,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export PDFNOVA_MAINTAINER="${PDFNOVA_MAINTAINER:-PdfNova maintainers <pdfnova@storyteller.ai>}"
+export PDFNOVA_MAINTAINER="${PDFNOVA_MAINTAINER:-PdfNova maintainers <noreply@novaapps.invalid>}"
 LABEL_SUFFIX="${PDFNOVA_BUILD_LABEL:+-$PDFNOVA_BUILD_LABEL}"
 BASENAME="pdfnova-$VERSION$LABEL_SUFFIX-linux-$ARCH"
 

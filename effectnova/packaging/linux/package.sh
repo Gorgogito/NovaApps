@@ -41,7 +41,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export EFFECTNOVA_MAINTAINER="${EFFECTNOVA_MAINTAINER:-EffectNova maintainers <effectnova@storyteller.ai>}"
+export EFFECTNOVA_MAINTAINER="${EFFECTNOVA_MAINTAINER:-EffectNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="effectnova-$VERSION-linux-$ARCH"
 
 echo "==> EffectNova $VERSION for Linux $ARCH ($FORMATS)"

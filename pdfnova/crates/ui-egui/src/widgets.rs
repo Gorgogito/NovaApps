@@ -499,7 +499,7 @@ pub fn progress_notice(app: &PdfNovaApp, ctx: &egui::Context) -> bool {
     cancel
 }
 
-/// The NovaApps wordmark (Storyteller's brand, docs/brand/; not open source), sized to `height`.
+/// The NovaApps wordmark (the NovaApps brand, docs/brand/; not open source), sized to `height`.
 pub fn novaapps_logo(ui: &mut egui::Ui, height: f32) -> Response {
     let dark = ui.visuals().dark_mode;
     let (uri, bytes): (&str, &'static [u8]) = if dark {

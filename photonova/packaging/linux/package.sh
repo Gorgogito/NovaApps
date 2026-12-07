@@ -43,7 +43,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export PHOTONOVA_MAINTAINER="${PHOTONOVA_MAINTAINER:-PhotoNova maintainers <photonova@storyteller.ai>}"
+export PHOTONOVA_MAINTAINER="${PHOTONOVA_MAINTAINER:-PhotoNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="photonova-$VERSION-linux-$ARCH"
 
 echo "==> PhotoNova $VERSION for Linux $ARCH ($FORMATS)"

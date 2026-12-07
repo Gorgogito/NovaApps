@@ -40,7 +40,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export LIGHTNOVA_MAINTAINER="${LIGHTNOVA_MAINTAINER:-LightNova maintainers <lightnova@storyteller.ai>}"
+export LIGHTNOVA_MAINTAINER="${LIGHTNOVA_MAINTAINER:-LightNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="lightnova-$VERSION-linux-$ARCH"
 
 echo "==> LightNova $VERSION for Linux $ARCH ($FORMATS)"

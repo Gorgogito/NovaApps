@@ -1,6 +1,6 @@
 # novaapps-common-actions
 
-Reusable GitHub Actions workflows and composite actions for Storyteller / NovaApps desktop and web applications.
+Reusable GitHub Actions workflows and composite actions for NovaApps desktop and web applications.
 
 This repository unifies and eliminates duplicate CI/CD and release workflow definitions across the NovaApps ecosystem into DRY, reusable GitHub Actions.
 

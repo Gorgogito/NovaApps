@@ -39,7 +39,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export CADNOVA_MAINTAINER="${CADNOVA_MAINTAINER:-CADNova maintainers <cadnova@storyteller.ai>}"
+export CADNOVA_MAINTAINER="${CADNOVA_MAINTAINER:-CADNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="cadnova-$VERSION-linux-$ARCH"
 
 echo "==> CADNova $VERSION for Linux $ARCH ($FORMATS)"

@@ -41,7 +41,7 @@ case "$ARCH" in
   riscv64) DEB_ARCH=riscv64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export SOUNDNOVA_MAINTAINER="${SOUNDNOVA_MAINTAINER:-SoundNova maintainers <soundnova@storyteller.ai>}"
+export SOUNDNOVA_MAINTAINER="${SOUNDNOVA_MAINTAINER:-SoundNova maintainers <noreply@novaapps.invalid>}"
 BASENAME="soundnova-$VERSION-linux-$ARCH"
 
 echo "==> SoundNova $VERSION for Linux $ARCH ($FORMATS)"
