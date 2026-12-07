@@ -1,8 +1,9 @@
 //! Subject matting: how much of each pixel belongs to the picture's main subject, from an open
 //! model run on this computer. Nothing is downloaded here and no image leaves the machine.
 //!
-//! The model file is looked for in `$NOVA_MODELS`, then in `models/` beside the executable, which
-//! is where the installers put it. Known models, best first:
+//! The model file is looked for in `$NOVA_MODELS`, or else in `models/` beside the executable (where
+//! the packages that carry it put it) and in the folders the NovaApps apps share, see
+//! [`shared_dirs`] (where the general installer downloads it). Known models, best first:
 //!
 //! - `birefnet-lite.onnx`: BiRefNet general, Swin-tiny (MIT). Crispest edges; slow on a CPU.
 //! - `isnet-general-use.onnx`: IS-Net general use, from DIS (Apache-2.0). About a second.
@@ -109,8 +110,34 @@ pub fn find_model_of(kind: Kind) -> Option<(PathBuf, Spec)> {
     if let Some(dir) = std::env::var_os("NOVA_MODELS") {
         return model_of_in(kind, Path::new(&dir));
     }
-    let exe = std::env::current_exe().ok()?;
-    model_of_in(kind, &exe.parent()?.join("models"))
+    let mut dirs = Vec::new();
+    if let Some(exe) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
+        dirs.push(exe.join("models"));
+    }
+    dirs.extend(shared_dirs());
+    model_of_in_any(kind, &dirs)
+}
+
+/// The first known model of `kind` in the first of `dirs` that has one.
+pub fn model_of_in_any(kind: Kind, dirs: &[PathBuf]) -> Option<(PathBuf, Spec)> {
+    dirs.iter().find_map(|dir| model_of_in(kind, dir))
+}
+
+/// The folders shared by every NovaApps app, where the general installer (or the user) leaves the
+/// models that are downloaded instead of packaged: for all users, then for this user.
+pub fn shared_dirs() -> Vec<PathBuf> {
+    let var = |name: &str| std::env::var_os(name).filter(|v| !v.is_empty()).map(PathBuf::from);
+    let mut dirs = Vec::new();
+    if let Some(all) = var("ProgramData") {
+        dirs.push(all.join("NovaApps").join("models"));
+    }
+    if let Some(user) = var("LOCALAPPDATA") {
+        dirs.push(user.join("NovaApps").join("models"));
+    }
+    if let Some(data) = var("XDG_DATA_HOME").or_else(|| var("HOME").map(|h| h.join(".local").join("share"))) {
+        dirs.push(data.join("novaapps").join("models"));
+    }
+    dirs
 }
 
 /// A loaded model.
@@ -240,6 +267,23 @@ fn resize(source: &[f32], width: usize, height: usize, to_width: usize, to_heigh
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_model_is_found_in_the_first_folder_that_has_one() {
+        let base = std::env::temp_dir().join(format!("nova-matte-dirs-{}", std::process::id()));
+        let (empty, second, third) = (base.join("a"), base.join("b"), base.join("c"));
+        for dir in [&empty, &second, &third] {
+            std::fs::create_dir_all(dir).expect("folder");
+        }
+        std::fs::write(second.join("skyseg.onnx"), b"x").expect("file");
+        std::fs::write(third.join("skyseg.onnx"), b"y").expect("file");
+        let dirs = [empty.clone(), second.clone(), third];
+        let (path, spec) = model_of_in_any(Kind::Sky, &dirs).expect("found");
+        assert_eq!((path, spec.file), (second.join("skyseg.onnx"), "skyseg.onnx"));
+        assert!(model_of_in_any(Kind::Person, &dirs).is_none());
+        assert!(model_of_in_any(Kind::Sky, &[empty]).is_none());
+        std::fs::remove_dir_all(&base).ok();
+    }
 
     #[test]
     fn resizing_keeps_flat_areas_and_the_corners() {

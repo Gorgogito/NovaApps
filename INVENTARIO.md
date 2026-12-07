@@ -105,8 +105,8 @@ Hecho desde la fecha de este inventario (la tabla de la sección 1 describe la s
 - **LightNova:** descarga de SAM 3 con el token de Hugging Face del propio usuario (requiere aceptar
   la licencia de Meta; solo CPU en Windows; sin probar la descarga real).
 - **SoundNova:** transcripción de voz local (falta probarla con una grabación real).
-- **Instalador general** (`installer/windows`): un solo `Instalar NovaApps.exe` (~1,2 GB) con los 10 MSI,
-  casillas para instalar o desinstalar varias apps, y accesos directos en Inicio ▸ NovaApps.
+- **Instalador general** (`installer/windows`): un solo `Instalar NovaApps.exe` (~710 MB) con los 10 MSI,
+  casillas para instalar o desinstalar varias apps, y accesos directos en Inicio ▸ NovaApps. Los modelos de IA (sujeto 170 MB; cielo y personas 335 MB) van aparte: el instalador los descarga una vez, con SHA-256, a `%ProgramData%\NovaApps\models` y las apps los comparten.
 
 Pendiente: base común de IA local, máscaras «Cielo»/«Personas» de LightNova (heurísticas), quitar fondo
 de FigNova bloquea la interfaz, revisión humana de las traducciones a otros idiomas, firma del instalador.

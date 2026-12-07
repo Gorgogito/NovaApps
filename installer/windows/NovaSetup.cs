@@ -4,7 +4,8 @@
 //
 // Se compila con el csc.exe de .NET Framework (C# 5), presente en Windows; ver build.ps1.
 // Opciones para pruebas: --simular (no ejecuta msiexec), --captura archivo.png, --lista archivo.txt,
-// --desmarcar id,id, --marcar id,id, --desinstalar, --como-instaladas id,id, --ejecutar.
+// --desmarcar id,id, --marcar id,id, --desinstalar, --como-instaladas id,id, --ejecutar,
+// --sin-modelos, --solo-sujeto, --modelos-en carpeta (descarga de verdad, también con --simular).
 
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,11 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.AccessControl;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -150,8 +153,112 @@ namespace NovaSetup
         }
     }
 
+    /// An AI model the apps use but the packages do not carry: it is downloaded once, for every app,
+    /// into %ProgramData%\NovaApps\models (nova-libs/crates/matte looks there).
+    sealed class Model
+    {
+        public readonly string File, Url, Sha256;
+        public readonly long Size;
+
+        public Model(string file, string url, long size, string sha256)
+        {
+            File = file;
+            Url = url;
+            Size = size;
+            Sha256 = sha256;
+        }
+
+        public static string Hash(string path)
+        {
+            using (var sha = SHA256.Create())
+            using (var stream = System.IO.File.OpenRead(path))
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+        }
+
+        /// True when `folder` already holds this model, intact.
+        public bool Present(string folder)
+        {
+            string path = Path.Combine(folder, File);
+            return System.IO.File.Exists(path) && new FileInfo(path).Length == Size &&
+                string.Equals(Hash(path), Sha256, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// Download into `folder` (resuming a partial file), checking size and SHA-256. Throws on failure.
+        public void Download(string folder, Action<string> say)
+        {
+            string target = Path.Combine(folder, File), part = target + ".part";
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
+            Exception last = null;
+            for (int attempt = 1; attempt <= 3; attempt++)
+            {
+                try
+                {
+                    long have = System.IO.File.Exists(part) ? new FileInfo(part).Length : 0;
+                    if (have > Size) { System.IO.File.Delete(part); have = 0; }
+                    if (have < Size)
+                    {
+                        var request = (HttpWebRequest)WebRequest.Create(Url);
+                        request.UserAgent = "NovaApps-Setup";
+                        request.Timeout = request.ReadWriteTimeout = 30000;
+                        if (have > 0) request.AddRange(have);
+                        using (var response = (HttpWebResponse)request.GetResponse())
+                        {
+                            // A server that ignores the range sends everything again.
+                            if (have > 0 && response.StatusCode != HttpStatusCode.PartialContent) have = 0;
+                            using (var input = response.GetResponseStream())
+                            using (var output = new FileStream(part, have > 0 ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None))
+                            {
+                                var buffer = new byte[1 << 16];
+                                int read, shown = -1;
+                                while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+                                {
+                                    output.Write(buffer, 0, read);
+                                    have += read;
+                                    int percent = (int)(have * 100 / Size);
+                                    if (percent != shown) { shown = percent; say("Descargando " + File + ": " + percent + " %"); }
+                                }
+                            }
+                        }
+                    }
+                    if (new FileInfo(part).Length != Size || !string.Equals(Hash(part), Sha256, StringComparison.OrdinalIgnoreCase))
+                    {
+                        System.IO.File.Delete(part);
+                        throw new IOException(File + " no coincide con lo esperado (tamaño o SHA-256).");
+                    }
+                    if (System.IO.File.Exists(target)) System.IO.File.Delete(target);
+                    System.IO.File.Move(part, target);
+                    return;
+                }
+                catch (Exception error)
+                {
+                    last = error;
+                    System.Threading.Thread.Sleep(1500);
+                }
+            }
+            throw new IOException(File + ": " + last.Message);
+        }
+    }
+
     sealed class Setup : Form
     {
+        const string RembgUrl = "https://github.com/danielgatis/rembg/releases/download/v0.0.0/";
+
+        /// The subject model: PhotoNova, LightNova and FigNova cut out what stands out with it.
+        static readonly Model[] SubjectModels =
+        {
+            new Model("isnet-general-use.onnx", RembgUrl + "isnet-general-use.onnx", 178648008L,
+                "60920E99C45464F2BA57BEE2AD08C919A52BBF852739E96947FBB4358C0D964A"),
+        };
+
+        /// The sky and people models: LightNova's Sky and People masks.
+        static readonly Model[] SceneModels =
+        {
+            new Model("skyseg.onnx", "https://huggingface.co/JianyuanWang/skyseg/resolve/main/skyseg.onnx", 175997079L,
+                "AB9C34C64C3D821220A2886A4A06DA4642FFA14D5B30E8D5339056A089AA1D39"),
+            new Model("u2net_human_seg.onnx", RembgUrl + "u2net_human_seg.onnx", 175997641L,
+                "01EB6A29A5C4D8EDB30B56ADAD9BB3A2A0535338E480724A213E0ACFD2D1C73C"),
+        };
+
         static readonly Product[] Products =
         {
             new Product("photonova", "PhotoNova", "Edición de imágenes (como Photoshop)", "D9660F32-2D0A-4ABE-B73D-17BE25F1542C"),
@@ -172,21 +279,24 @@ namespace NovaSetup
         readonly ProgressBar progress = new ProgressBar();
         readonly Button all = new Button(), none = new Button(), action = new Button(), close = new Button();
         readonly RadioButton installing = new RadioButton(), removing = new RadioButton();
+        readonly CheckBox subjectModel = new CheckBox(), sceneModels = new CheckBox();
+        string modelsFolder;
         readonly Label hint = new Label();
         readonly BackgroundWorker worker = new BackgroundWorker();
         bool finished, filling, unattended;
 
         bool Removing { get { return removing.Checked; } }
 
-        Setup(string exe, bool simulate, string[] pretend)
+        Setup(string exe, bool simulate, string[] pretend, string modelsFolder)
         {
             this.simulate = simulate;
+            this.modelsFolder = modelsFolder;
             SuspendLayout();
             Text = "Instalador de NovaApps";
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleDimensions = new SizeF(96, 96);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(760, 500);
+            ClientSize = new Size(760, 540);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -206,7 +316,7 @@ namespace NovaSetup
             removing.Bounds = new Rectangle(140, 80, 130, 24);
             removing.CheckedChanged += (s, e) => Fill();
 
-            list.Bounds = new Rectangle(20, 110, 720, 254);
+            list.Bounds = new Rectangle(20, 110, 720, 236);
             list.View = View.Details;
             list.CheckBoxes = true;
             list.FullRowSelect = true;
@@ -241,17 +351,26 @@ namespace NovaSetup
             };
             list.ItemChecked += (s, e) => Summarize();
 
-            Place(all, "Marcar todas", 20, 376, 120);
-            Place(none, "Desmarcar todas", 148, 376, 130);
+            // The AI models are not inside the packages (they are most of the weight): they are downloaded.
+            subjectModel.Text = "Descargar el modelo de IA para recortar sujetos (PhotoNova, LightNova y FigNova, " +
+                Megabytes(SubjectModels.Sum(m => m.Size)) + ")";
+            sceneModels.Text = "Descargar los modelos de IA de cielo y personas (LightNova, " +
+                Megabytes(SceneModels.Sum(m => m.Size)) + ")";
+            subjectModel.Bounds = new Rectangle(22, 352, 716, 24);
+            sceneModels.Bounds = new Rectangle(22, 378, 716, 24);
+            subjectModel.Checked = sceneModels.Checked = true;
+
+            Place(all, "Marcar todas", 20, 414, 120);
+            Place(none, "Desmarcar todas", 148, 414, 130);
             all.Click += (s, e) => CheckAll(true);
             none.Click += (s, e) => CheckAll(false);
 
-            status.Bounds = new Rectangle(20, 414, 720, 22);
-            progress.Bounds = new Rectangle(20, 440, 480, 10);
+            status.Bounds = new Rectangle(20, 452, 720, 22);
+            progress.Bounds = new Rectangle(20, 478, 480, 10);
             progress.Visible = false;
 
-            Place(action, "Instalar", 500, 450, 120);
-            Place(close, "Cerrar", 630, 450, 110);
+            Place(action, "Instalar", 500, 490, 120);
+            Place(close, "Cerrar", 630, 490, 110);
             action.Click += (s, e) => Start();
             close.Click += (s, e) => Close();
 
@@ -266,7 +385,7 @@ namespace NovaSetup
                 status.Text = "Espera a que termine la operación en curso.";
             };
 
-            Controls.AddRange(new Control[] { logo, title, hint, installing, removing, list, all, none, status, progress, action, close });
+            Controls.AddRange(new Control[] { logo, title, hint, installing, removing, list, subjectModel, sceneModels, all, none, status, progress, action, close });
             // Windows scales the controls to the screen's DPI; the list's columns are ours to scale.
             using (var screen = CreateGraphics())
                 foreach (ColumnHeader column in list.Columns) column.Width = (int)(column.Width * screen.DpiX / 96);
@@ -306,6 +425,7 @@ namespace NovaSetup
             hint.Text = Removing ? "Marca las aplicaciones que quieres quitar de este equipo."
                 : "Marca las aplicaciones que quieres instalar en este equipo.";
             action.Text = Removing ? "Desinstalar" : "Instalar";
+            subjectModel.Visible = sceneModels.Visible = !Removing;
             foreach (ListViewItem item in list.Items)
             {
                 var product = (Product)item.Tag;
@@ -347,7 +467,7 @@ namespace NovaSetup
 
         sealed class Job
         {
-            public bool Remove;
+            public bool Remove, Subject, Scene;
             public List<Tuple<int, Product>> Rows;
         }
 
@@ -363,12 +483,13 @@ namespace NovaSetup
                 if (answer != DialogResult.Yes) return;
             }
             all.Enabled = none.Enabled = action.Enabled = close.Enabled = installing.Enabled = removing.Enabled = false;
+            subjectModel.Enabled = sceneModels.Enabled = false;
             progress.Maximum = chosen.Count;
             progress.Value = 0;
             progress.Visible = true;
             finished = false;
             foreach (var item in chosen) item.SubItems[3].Text = "En espera";
-            worker.RunWorkerAsync(new Job { Remove = Removing, Rows = chosen.Select(i => Tuple.Create(i.Index, (Product)i.Tag)).ToList() });
+            worker.RunWorkerAsync(new Job { Remove = Removing, Subject = subjectModel.Checked, Scene = sceneModels.Checked, Rows = chosen.Select(i => Tuple.Create(i.Index, (Product)i.Tag)).ToList() });
         }
 
         sealed class Step
@@ -435,12 +556,72 @@ namespace NovaSetup
                     catch (UnauthorizedAccessException) { }
                 }
             }
+            string models = job.Remove ? null : Models(job);
             string result = failed.Count > 0
                 ? (job.Remove ? "No se desinstaló: " : "No se instaló: ") + string.Join(", ", failed) + ". Registros en " + logs
                 : job.Remove ? "Listo. Se desinstalaron las aplicaciones marcadas."
                 : "Listo. Las aplicaciones están en el menú Inicio, carpeta NovaApps.";
+            if (models != null) result += " " + models;
             if (restart) result += " Reinicia el equipo para completar.";
             e.Result = result;
+        }
+
+        /// Download the chosen AI models, once for every app. Returns what to tell the user, or null.
+        /// A model that cannot be had does not fail the installation: the apps use their classical method.
+        string Models(Job job)
+        {
+            var wanted = new List<Model>();
+            if (job.Subject) wanted.AddRange(SubjectModels);
+            if (job.Scene) wanted.AddRange(SceneModels);
+            if (wanted.Count == 0) return null;
+            // Tests only: without a folder of their own, the simulated run downloads nothing.
+            if (simulate && modelsFolder == null) return "Modelos de IA: simulados.";
+            var failed = new List<string>();
+            string folder = modelsFolder;
+            try
+            {
+                if (folder == null) folder = SharedModels();
+                else Directory.CreateDirectory(folder);
+                foreach (var model in wanted)
+                {
+                    try
+                    {
+                        worker.ReportProgress(0, new Step { Row = -1, Text = "Comprobando " + model.File + "…" });
+                        if (!model.Present(folder))
+                            model.Download(folder, text => worker.ReportProgress(0, new Step { Row = -1, Text = text }));
+                    }
+                    catch (Exception error)
+                    {
+                        failed.Add(model.File);
+                        File.AppendAllText(Path.Combine(Path.GetTempPath(), "NovaApps-instalacion", "modelos.log"), error + "\r\n");
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                failed.AddRange(wanted.Select(m => m.File));
+                File.AppendAllText(Path.Combine(Path.GetTempPath(), "NovaApps-instalacion", "modelos.log"), error + "\r\n");
+            }
+            return failed.Count == 0 ? "Modelos de IA descargados."
+                : "No se pudo descargar: " + string.Join(", ", failed.Distinct()) +
+                  ". Las aplicaciones funcionan sin ellos; vuelve a ejecutar el instalador con internet para descargarlos.";
+        }
+
+        /// %ProgramData%\NovaApps\models, which every NovaApps app reads. Only administrators and the system
+        /// can write there, so what the apps load is what was downloaded here.
+        static string SharedModels()
+        {
+            string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "NovaApps", "models");
+            if (Directory.Exists(path)) return path;
+            var security = new DirectorySecurity();
+            security.SetAccessRuleProtection(true, false);
+            const InheritanceFlags both = InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit;
+            foreach (var who in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+                security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(who, null), FileSystemRights.FullControl,
+                    both, PropagationFlags.None, AccessControlType.Allow));
+            security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null),
+                FileSystemRights.ReadAndExecute, both, PropagationFlags.None, AccessControlType.Allow));
+            return Directory.CreateDirectory(path, security).FullName;
         }
 
         /// Where packages are taken out to. msiexec runs with administrator rights, so nobody without
@@ -511,6 +692,11 @@ namespace NovaSetup
         void Progressed(object sender, ProgressChangedEventArgs e)
         {
             var step = (Step)e.UserState;
+            if (step.Row < 0)
+            {
+                status.Text = step.Text;
+                return;
+            }
             var item = list.Items[step.Row];
             item.SubItems[3].Text = step.Text;
             item.EnsureVisible();
@@ -521,6 +707,7 @@ namespace NovaSetup
         void Completed(object sender, RunWorkerCompletedEventArgs e)
         {
             all.Enabled = none.Enabled = action.Enabled = close.Enabled = installing.Enabled = removing.Enabled = true;
+            subjectModel.Enabled = sceneModels.Enabled = true;
             progress.Visible = false;
             // What is installed now decides what the other mode offers.
             if (!simulate)
@@ -546,7 +733,7 @@ namespace NovaSetup
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            var form = new Setup(Application.ExecutablePath, args.Contains("--simular"), Ids(args, "--como-instaladas"));
+            var form = new Setup(Application.ExecutablePath, args.Contains("--simular"), Ids(args, "--como-instaladas"), Ids(args, "--modelos-en").FirstOrDefault());
 
             int capture = Array.IndexOf(args, "--captura");
             int dump = Array.IndexOf(args, "--lista");
@@ -568,6 +755,8 @@ namespace NovaSetup
                     if (args.Contains("--desinstalar")) form.removing.Checked = true;
                     form.CheckFor(Ids(args, "--marcar"), true);
                     form.CheckFor(Ids(args, "--desmarcar"), false);
+                    if (args.Contains("--sin-modelos")) form.subjectModel.Checked = form.sceneModels.Checked = false;
+                    if (args.Contains("--solo-sujeto")) form.sceneModels.Checked = false;
                     if (args.Contains("--ejecutar")) form.Start();
                     else form.finished = true;
                     return;
